@@ -344,6 +344,7 @@ def _read_band_styled(band, cfg, expect_w=None):
 
 
 import os as _os
+import time as _time_mod
 _LUM_RULE = _os.environ.get("RG_LUM", "1") == "1"
 _PALE = _os.environ.get("RG_PALE", "1") == "1"
 
@@ -362,7 +363,12 @@ class Decor:
         self.out_hit = None          # ...and still looked like bar
         self.mask = None
 
-    def note(self, band, r):
+    def note(self, band, r, now=None):
+        # count at most ~50 times a second, so it learns at the same pace on fast screens
+        _t = _time_mod.monotonic() if now is None else now
+        if _t - getattr(self, "_last_note", 0.0) < 0.014:     # (60 looks/s and slower: unchanged)
+            return
+        self._last_note = _t
         w = band.shape[1]
         if self.w != w:
             self.w, self.out_n, self.out_hit, self.mask = w, np.zeros(w), np.zeros(w), None
@@ -424,7 +430,12 @@ class Scenery:
         self.n = self.hit = self.at = None
         self.cols = None
 
-    def note(self, band, r):
+    def note(self, band, r, now=None):
+        # count at most ~50 times a second, so it learns at the same pace on fast screens
+        _t = _time_mod.monotonic() if now is None else now
+        if _t - getattr(self, "_last_note", 0.0) < 0.014:     # (60 looks/s and slower: unchanged)
+            return
+        self._last_note = _t
         # learned and checked on Ruinous Oath reels only: the macro switches it on per rod
         # (self.on), so every other rod reads exactly as before
         if not _SCEN or not self.on or r is None or r.fish is None:

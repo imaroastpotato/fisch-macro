@@ -45,6 +45,8 @@ SECTIONS = [
     ("Learning & recording", [
         ("self_tune", "Self-tuning", "bool", None,
          "Tries small changes to its steering now and then, keeps what works.", False),
+        ("reader_audit", "Pick the best reader per rod", "bool", None,
+         "Checks its other ways of reading the reel against the game's progress bar and switches if one suits your rod better.", False),
         ("flight_recorder", "Save reel recordings", "bool", None,
          "Keeps pictures of recent reels in the debug folder (helps fix problems).", False),
         ("auto_update", "Check for updates", "bool", None,

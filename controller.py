@@ -18,6 +18,20 @@ DT = 1 / 60
 PLAN_STEPS = (0, 1, 2, 4, 7, 11, 16, 22)
 
 
+
+def _recent(h, span, ti):
+    """Entries of the last `span` seconds (time at index ti), newest first; walks back only
+    as far as needed, so a long history costs nothing at high look rates."""
+    out = []
+    if not h:
+        return out
+    end = h[-1][ti] - span
+    for x in reversed(h):
+        if x[ti] < end:
+            break
+        out.append(x)
+    return out
+
 class RLS:
     """Recursive least squares with a forgetting factor (fast online model fitting)."""
 
@@ -83,7 +97,7 @@ class ReelController:
         self.vf = 0.0
         self.hold = False
         self.track_l = self.track_r = None
-        self.history = deque(maxlen=60)
+        self.history = deque(maxlen=2400)   # ~1.5 s even at 1000+ looks/s
         self.frames = 0
         self.pinned_l = self.pinned_r = False
 
@@ -100,12 +114,12 @@ class ReelController:
     def unresponsive(self):
         """True if the bar has sat at the LEFT end (where it rests with no input) for ~1.5 s
         while we kept holding the mouse -> our input isn't reaching the game."""
-        hist = self.history
-        if len(hist) < 45:
+        hist = _recent(self.history, 0.9, 3)
+        if len(hist) < 20 or hist[0][3] - hist[-1][3] < 0.85:     # ~0.9 s, any look rate (newest first)
             return False
-        holds = sum(h for h, _, _ in hist)
-        bs = [b for _, b, _ in hist]
-        at_left = all(bl - self.track_l < 0.01 for _, _, bl in hist)
+        holds = sum(h for h, _, _, _ in hist)
+        bs = [b for _, b, _, _ in hist]
+        at_left = all(bl - self.track_l < 0.01 for _, _, bl, _ in hist)
         return holds >= 0.8 * len(hist) and max(bs) - min(bs) < 0.004 and at_left
 
     # ------------------------------------------------------------------ main
@@ -122,7 +136,7 @@ class ReelController:
                 self.v = 0.5 * self.v + 0.5 * v_raw
                 vf_raw = (fish - self.prev_f) / dt
                 self.vf = 0.6 * self.vf + 0.4 * vf_raw
-                self.history.append((self.hold, b, bar_l))
+                self.history.append((self.hold, b, bar_l, t))
                 # the bar is pinned against an end of the track: physics model doesn't apply
                 stalled = abs(v_raw) < 0.003 and (bar_l - self.track_l < 0.004 or
                                                   self.track_r - bar_r < 0.004)
@@ -273,7 +287,7 @@ class ProTapper:
         self.hold = False
         self.acc = 0.0
         self.t_press = self.t_release = -1.0
-        self.history = deque(maxlen=60)
+        self.history = deque(maxlen=2400)   # ~1.5 s even at 1000+ looks/s
         self.track_l = None
         self.mode = "spam"
         self.rest_f, self.rest_t = None, None      # where/since when the fish sits still
@@ -289,10 +303,10 @@ class ProTapper:
         h = self.history
         if len(h) < 20 or h[-1][0] - h[0][0] < 1.2:
             return False
-        recent = [x for x in h if x[0] >= h[-1][0] - 1.2]
+        recent = _recent(h, 1.2, 0)
         held = sum(x[1] for x in recent) / len(recent)
         bs = [x[2] for x in recent]
-        resting_left = recent[-1][3] - 2 * (recent[-1][3] - recent[-1][2]) < 0.03   # bar_l ~ 0
+        resting_left = recent[0][3] - 2 * (recent[0][3] - recent[0][2]) < 0.03   # bar_l ~ 0
         return held >= 0.6 and max(bs) - min(bs) < 0.015 and resting_left
 
     def update(self, t, fish, bar_l, bar_r):
@@ -395,7 +409,7 @@ class PredictiveReel:
         self.vb = self.vf = 0.0
         self.sent = deque()           # (time, hold) inputs, for replaying the delay window
         self.hold = False
-        self.history = deque(maxlen=60)
+        self.history = deque(maxlen=2400)   # ~1.5 s even at 1000+ looks/s
         self.mode = "mpc"
         self.darts = 0
 
@@ -406,10 +420,10 @@ class PredictiveReel:
         h = self.history
         if len(h) < 20 or h[-1][0] - h[0][0] < 1.2:
             return False
-        recent = [x for x in h if x[0] >= h[-1][0] - 1.2]
+        recent = _recent(h, 1.2, 0)
         held = sum(x[1] for x in recent) / len(recent)
         bs = [x[2] for x in recent]
-        resting_left = recent[-1][3] - 2 * (recent[-1][3] - recent[-1][2]) < 0.03
+        resting_left = recent[0][3] - 2 * (recent[0][3] - recent[0][2]) < 0.03
         return held >= 0.6 and max(bs) - min(bs) < 0.015 and resting_left
 
     def update(self, t, fish, bar_l, bar_r):
@@ -574,7 +588,7 @@ class OathMPC:
         self.t_est = None
         self.prev_t = self.prev_f = None
         self.vf = 0.0
-        self.history = deque(maxlen=60)
+        self.history = deque(maxlen=2400)   # ~1.5 s even at 1000+ looks/s
         self.half = None
         self.frame_dt = 0.02
         self.meas = deque()                 # (t, bar centre, half width) for physics learning
@@ -592,10 +606,10 @@ class OathMPC:
         h = self.history
         if len(h) < 20 or h[-1][0] - h[0][0] < 1.2:
             return False
-        recent = [x for x in h if x[0] >= h[-1][0] - 1.2]
+        recent = _recent(h, 1.2, 0)
         held = sum(x[1] for x in recent) / len(recent)
         bs = [x[2] for x in recent]
-        resting_left = recent[-1][3] - 2 * (recent[-1][3] - recent[-1][2]) < 0.03
+        resting_left = recent[0][3] - 2 * (recent[0][3] - recent[0][2]) < 0.03
         return held >= 0.6 and max(bs) - min(bs) < 0.015 and resting_left
 
     def _plan_costs(self, t, fish, b0, v0, half, lo, hi):
@@ -831,8 +845,14 @@ class OathMPC:
             if abs(e) > 0.12:                     # misread or model badly off: re-sync
                 self.b, self.v = b_meas, pv
             else:
-                self.b = pb + 0.6 * e
-                self.v = pv + 0.25 * e / max(t - self.t_est, 0.01)
+                dt_o = max(t - self.t_est, 1e-4)
+                if dt_o >= 0.02:                  # ~50 looks/s or slower: as measured/tuned
+                    self.b = pb + 0.6 * e
+                    self.v = pv + 0.25 * e / max(dt_o, 0.01)
+                else:                             # faster screens / Macs: same correction per SECOND
+                    r_ = dt_o / 0.02
+                    self.b = pb + (1 - 0.4 ** r_) * e
+                    self.v = pv + 0.25 * e * r_ / 0.02
         self.t_est = t
         # -- fish speed (smoothed, ignores teleports)
         if self.prev_t is not None:
@@ -844,7 +864,8 @@ class OathMPC:
                 else:
                     a = min(dt / self.fish_tc, 1.0)
                     self.vf += a * (jump / dt - self.vf)
-        self.prev_t, self.prev_f = t, fish
+        if self.prev_t is None or not (0 <= t - self.prev_t <= 0.004):
+            self.prev_t, self.prev_f = t, fish    # (very fast screens: measure over >= 4 ms)
         self._fish_obs = fish
         while self.sent and self.sent[0][0] < t - self.delay - 0.2:
             self.sent.popleft()

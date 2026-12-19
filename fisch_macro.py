@@ -42,6 +42,7 @@ if sys.platform == "darwin":
 else:
     import linux_io as platform_io
 from platform_io_names import *  # noqa: F401,F403  (click, key_tap, mouse_down, ...)
+import reader_audit
 import reel_green
 from vision import Screen, find_shake_button, locate_reel, read_reel, thumb
 
@@ -76,6 +77,7 @@ DEFAULTS = {
     # Olympian Devil hunt (Godbreaker unlock): its reel is a different, wider picture
     # higher up the screen; looked for (a few times a second) only while no normal reel shows
     "olymp_reels": True,
+    "reader_audit": True,         # check the other reel readers against the progress bar, switch if one fits the rod better
     "self_tune": True,            # learn while fishing: measure the click delay, try small setting
                                   # changes on EASY fish ('+N% Progress Speed'), keep what's better
     "bf_special": True,           # Black Fairy: press the Special Action key on its popup
@@ -194,6 +196,7 @@ def load_config():
 
 # ----------------------------------------------------------------------------- macro
 _HOME_PREF = os.environ.get("FM_HOME_PREF", "1") == "1"
+_STICK_IN_BAR = os.environ.get("FM_STICK_IN_BAR", "1") == "1"
 
 
 class Macro:
@@ -244,7 +247,9 @@ class Macro:
         self.rod_checked = 0.0
         self.perfects = 0
         last = rods.profile(self.learned.get("rod", "")) if self.learned.get("rod") else None
-        reel_green.STYLE = (last or {}).get("stats", {}).get("bar_style", "auto")
+        self.audit = reader_audit.ReaderAudit(self.learned, log)
+        reel_green.STYLE = self.audit.style_for(self.learned.get("rod"),
+                                                (last or {}).get("stats", {}).get("bar_style", "auto"))
         self.reel_dy = 0.0            # (old follower; unused)
         self.track_y = None           # where the track was last seen (fraction of window)
         self.track_row = None
@@ -834,6 +839,25 @@ class Macro:
                         r.fish = f
             except Exception:
                 log.exception("boss fish check")
+        elif (r is not None and r.fish is not None and r.bar_l is not None and not strict
+              and _STICK_IN_BAR and "Oath" in (self.rod or "")
+              and getattr(self, "track_tb", None) is not None and getattr(self, "reel_t0", None)):
+            # regular Oath reels: over pale/snowy scenery the finders sometimes pick a scenery
+            # line while the fish (grey stick) is inside the bar. Look for the stick INSIDE the
+            # bar only (scenery poles elsewhere can't fool it); if it's there, it wins.
+            # Recorded reels 19 Dec: misread frames 318 -> 220, no reel made worse.
+            try:
+                t, b = self.track_tb
+                W = rgb.shape[1]
+                x0, x1 = max(int(r.bar_l * W) - 8, 0), min(int(r.bar_r * W) + 8, W)
+                if x1 - x0 > 20 and t >= 32 and b + 8 <= rgb.shape[0]:
+                    f, _, _ = reel_green.read_oath_boss(rgb[:, x0:x1], t, b, None)
+                    if f is not None:
+                        f = (x0 + f * (x1 - x0)) / W
+                        if abs(f - r.fish) > 0.02:
+                            r.fish = f
+            except Exception:
+                log.exception("stick check")
         return r
 
     def _boss_time(self):
@@ -883,8 +907,8 @@ class Macro:
                     self.cur_w = 0.7 * self.cur_w + 0.3 * (r.bar_r - r.bar_l)
                     self.track_t = time.time()
                     if not strict:
-                        reel_green.DECOR.note(band, r)      # learn fixed decorations
-                        reel_green.SCENERY.note(band, r)    # ...and scenery lines
+                        reel_green.DECOR.note(band, r, time.time())      # learn fixed decorations
+                        reel_green.SCENERY.note(band, r, time.time())    # ...and scenery lines
                     return r
         # the bar's size changes per fish (and shrinks after the first ~2.5 s of a reel),
         # so accept any sensible width and follow THIS reel's bar from frame to frame
@@ -950,8 +974,8 @@ class Macro:
             if not strict:
                 self.reel_ys.append(self.track_y)
                 bb = rgb[t + 1:b - 1] if b - t > 6 else rgb[t:b]
-                reel_green.DECOR.note(bb, r)
-                reel_green.SCENERY.note(bb, r)
+                reel_green.DECOR.note(bb, r, time.time())
+                reel_green.SCENERY.note(bb, r, time.time())
             return r
         return self._boss_read(rgb, strict)
 
@@ -1073,7 +1097,9 @@ class Macro:
             self.bar_width_n = 0
             self.bite_times = deque(maxlen=20)
         old, self.rod, self.rod_profile = self.rod, name, prof
-        reel_green.STYLE = (prof or {}).get("stats", {}).get("bar_style", "auto")
+        reel_green.STYLE = self.audit.style_for(name, (prof or {}).get("stats", {}).get("bar_style", "auto"))
+        if reel_green.STYLE != (prof or {}).get("stats", {}).get("bar_style", "auto"):
+            log.info("reader for %s: '%s' (picked by the reader check)", name, reel_green.STYLE)
         if hasattr(self, "ctrl"):
             self.ctrl = self._make_ctrl()
             log.info("reel controller: %s", type(self.ctrl).__name__)
@@ -1412,9 +1438,9 @@ class Macro:
         t0 = last_seen = time.time()
         frame, fixes, saw_bar = 0, 0, False
         unread, diag, last_read = 0, 0, time.time()
-        progress, last_fish, odd_fish = None, None, 0
-        jump_to = None
-        prog_hist = deque(maxlen=200)
+        progress, last_fish, odd_t = None, None, None
+        jump_to, jump_t = None, 0.0
+        prog_hist = deque(maxlen=4000)            # pruned by time where used (2.5 s)
         prog_max = 0.0
         cap_s = 0.0
         out_s, out_last = 0.0, None             # time the fish spent outside the bar
@@ -1427,6 +1453,8 @@ class Macro:
         fish_seen = 0.0
         self._boss_said = False
         tune = self._tune_reel_start()
+        self.audit.start(self.rod, cfg.get("reader_audit", True) and cfg["reel_mode"] == "green"
+                         and not getattr(self, "olymp", False))
         colors = {"fish_color": [], "bar_color": []}
         hist = deque()                # (time, fish, bar centre) over the last ~1.2 s
         while self.active.is_set():
@@ -1449,6 +1477,13 @@ class Macro:
             cap_s += time.time() - tg
             r = self.read(rgb)
             now = time.time()
+            if r is not None and r.fish is not None and self.audit.on and not boss_on:
+                try:                                   # other readers, a few times a second
+                    tb_ = self.track_tb
+                    if tb_ is not None and tb_[1] - tb_[0] > 6 and tb_[0] >= 0:
+                        self.audit.sample(now, rgb[tb_[0] + 1:tb_[1] - 1], cfg, self.cur_w)
+                except Exception:
+                    self.audit.on = False
             if rec is not None:
                 rec["rows"].append((round(now - t0, 4), int(self.holding),
                                     None if r is None or r.fish is None else round(r.fish, 4),
@@ -1459,9 +1494,12 @@ class Macro:
                     if now - t0 >= rec["next_img"] and len(rec["imgs"]) < 360:
                         rec["next_img"] = now - t0 + 0.5
                         rec["imgs"].append((round(now - t0, 4), np.ascontiguousarray(rgb[::2, ::2]).copy()))
-                elif frame % 2 == 0 and len(rec["imgs"]) < 400:
+                elif now - t0 >= rec["next_img"] and len(rec["imgs"]) < 400:
+                    # a picture every ~40 ms (= every 2nd look at 50 looks/s), any screen speed
+                    rec["next_img"] = now - t0 + 0.036
                     rec["imgs"].append((round(now - t0, 4), np.ascontiguousarray(rgb).copy()))
-                elif frame % 30 == 0 and len(rec["imgs"]) < 760:
+                elif len(rec["imgs"]) >= 400 and now - t0 >= rec["next_img"] + 0.56 and len(rec["imgs"]) < 760:
+                    rec["next_img"] = now - t0
                     # long reels (bosses, hunts): keep watching, about twice a second
                     rec["imgs"].append((round(now - t0, 4), np.ascontiguousarray(rgb).copy()))
             if cfg["reel_mode"] == "green":
@@ -1499,16 +1537,20 @@ class Macro:
                 if r.fish is None:
                     pass                           # fish hidden this frame (god fights): no jump test
                 elif last_fish is not None and abs(r.fish - last_fish) > 0.15:
-                    if jump_to is not None and abs(r.fish - jump_to) < 0.05:
+                    # (in TIME, not frames, so it works the same at 30 or 300+ looks/s:
+                    #  confirm after ~12 ms at the new place, never hold an old one > 80 ms)
+                    if jump_to is not None and abs(r.fish - jump_to) < 0.05 and now - jump_t >= 0.012:
                         jump_to = None             # confirmed: the fish really moved
-                    elif odd_fish < 4:
-                        odd_fish += 1
-                        jump_to = r.fish
+                    elif odd_t is None or now - odd_t < 0.08:
+                        if odd_t is None:
+                            odd_t = now
+                        if jump_to is None or abs(r.fish - jump_to) >= 0.05:
+                            jump_to, jump_t = r.fish, now
                         r.fish = last_fish
                     else:
                         jump_to = None
                 else:
-                    odd_fish = 0
+                    odd_t = None
                     jump_to = None
                 if r.fish is not None:
                     last_fish = r.fish
@@ -1659,6 +1701,13 @@ class Macro:
                 progress = 1.0                 # it reached full: caught (UI lingers after)
         outcome = ("caught" if progress is None or progress >= 0.6 else "lost")
         self.reel_t0 = None                # boss helpers only inside a reel
+        try:
+            new_style = self.audit.finish(prog_hist) if not dodges else None
+            if new_style:
+                reel_green.STYLE = new_style
+                save_json(LEARNED_PATH, self.learned)
+        except Exception:
+            log.exception("reader check")
         if dodges:
             log.info("   boss fight: stepped aside %d times for attack warnings", dodges)
         self._rec_save(rec, outcome)
