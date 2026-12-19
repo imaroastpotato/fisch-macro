@@ -1,0 +1,144 @@
+{
+  "cast_hold": 0.25,
+  "shake_mode": "none",
+  "shake_interval": 0.1,
+  "shake_timeout": 15.0,
+  "shake_white_min": 245,
+  "reel_mode": "green",
+  "reel_rect": [
+    0.2973,
+    0.8482,
+    0.702,
+    0.8698
+  ],
+  "progress_rect": [
+    0.3891,
+    0.8991,
+    0.6109,
+    0.9046
+  ],
+  "bar_min_g": 185,
+  "track_max": 75,
+  "fish_color": [
+    67,
+    75,
+    91
+  ],
+  "fish_tol": 10,
+  "bar_color": [
+    241,
+    241,
+    241
+  ],
+  "bar_tol": 18,
+  "adapt_colors": true,
+  "light_track_extra": 30,
+  "reel_search": [
+    0.1,
+    0.12
+  ],
+  "olymp_reels": true,
+  "self_tune": true,
+  "bf_special": true,
+  "bf_special_key": "shift",
+  "bf_special_lat": 0.045,
+  "olymp_rect": [
+    0.04,
+    0.58,
+    0.96,
+    0.92
+  ],
+  "blind_keep": 0.25,
+  "blind_coast": 1.2,
+  "track_jump_px": 30,
+  "pro_dart": 0.01,
+  "home_tol": 0.03,
+  "pro_teleport": 0.1,
+  "mpc_vh": 0.61,
+  "mpc_vr": -0.66,
+  "mpc_tau": 0.6,
+  "mpc_delay": 0.15,
+  "mpc_horizon": 1.0,
+  "mpc_fish_look": 0.3,
+  "mpc_focus": 0.4,
+  "mpc_out": 4.0,
+  "mpc_margin": 0.85,
+  "reel_vpad": 0.6,
+  "reel_end_grace": 1.5,
+  "reel_min_y": 0.7,
+  "snapshots": true,
+  "flight_recorder": true,
+  "reel_timeout": 600.0,
+  "loop_delay": 1.2,
+  "after_catch_delay": 0.2,
+  "controller": "auto",
+  "oath_acc": 1.2,
+  "oath_drag": 0.6,
+  "oath_delay": 0.135,
+  "oath_horizon": 0.8,
+  "oath_fish_look": 0.35,
+  "oath_fish_tc": 0.035,
+  "oath_margin": 0.6,
+  "pro_kp": 5.0,
+  "pro_kv": 7.576,
+  "pro_dash": 9,
+  "pro_tap": 0.07,
+  "pro_gap": 0.025,
+  "pro_zone": 0.275,
+  "pro_exit": 0.374,
+  "pro_coast": 0.0,
+  "pro_min_duty": 0.092,
+  "pro_max_press": 9.0,
+  "pro_smooth": 0.045,
+  "horizon": 0.8,
+  "latency": "auto",
+  "fish_vel_decay": 0.25,
+  "learn_forget": 0.999,
+  "rod_key": "3",
+  "reequip_after_fails": 2,
+  "frozen_secs": 90,
+  "rejoin": false,
+  "rejoin_after_fails": 10,
+  "place_id": 16732694052,
+  "rejoin_load_secs": 60,
+  "click_spots": [
+    [
+      0.5,
+      0.72
+    ],
+    [
+      0.2,
+      0.72
+    ],
+    [
+      0.8,
+      0.72
+    ],
+    [
+      0.5,
+      0.6
+    ],
+    [
+      0.3,
+      0.35
+    ],
+    [
+      0.7,
+      0.35
+    ]
+  ],
+  "anti_idle_secs": 240,
+  "ai_can_pause": false,
+  "ai_watch_secs": 180,
+  "max_hours": 0,
+  "corner_failsafe": true,
+  "ai_enabled": true,
+  "ai_provider": "ollama",
+  "ollama_model": "gemma3:4b",
+  "ollama_url": "http://localhost:11434",
+  "ai_after_fails": 3,
+  "ai_max_calls_per_hour": 90,
+  "ai_can_rejoin": true,
+  "auto_update": true,
+  "update_url": "https://github.com/imaroastpotato/fisch-macro/releases/latest/download/latest.json"
+}

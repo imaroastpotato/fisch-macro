@@ -1,0 +1,13 @@
+.venv/
+.buildenv/
+__pycache__/
+learned.json
+catches.csv
+macro.log
+doctor.txt
+debug/
+teach/
+bigdata/
+dist/
+.setup-done
+.update-backup/

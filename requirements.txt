@@ -1,0 +1,7 @@
+mss
+numpy
+pillow
+pyobjc-framework-Quartz
+pyobjc-framework-Cocoa
+pyobjc-framework-Vision
+anthropic
