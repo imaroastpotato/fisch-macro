@@ -38,6 +38,7 @@
     0.12
   ],
   "olymp_reels": true,
+  "reader_audit": true,
   "self_tune": true,
   "bf_special": true,
   "bf_special_key": "shift",

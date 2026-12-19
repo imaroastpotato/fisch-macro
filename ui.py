@@ -95,6 +95,7 @@ class Overlay:
         self.fold_btn = FlatButton(top, "–", self.toggle_compact, bg=BG, fg=DIM)
         self.fold_btn.pack(side="right")
         FlatButton(top, "⚙", self.open_settings, bg=BG, fg=DIM).pack(side="right")
+        FlatButton(top, "📖", self.open_guide, bg=BG, fg=DIM).pack(side="right")
 
         self.detail = tk.Label(self.card, text="", fg=DIM, bg=BG, font=(SANS, 11), anchor="w",
                                width=34)
@@ -161,6 +162,13 @@ class Overlay:
             settings_ui.SettingsWindow(self.root, self.m)
         except Exception as ex:                       # never let the settings break fishing
             self.popup(f"Settings couldn't open:\n{ex}")
+
+    def open_guide(self):
+        try:
+            import guide_ui
+            guide_ui.GuideWindow(self.root, self.m)
+        except Exception as ex:                       # never let the guide break fishing
+            self.popup(f"The guide couldn't open:\n{ex}")
 
     def popup(self, text, final=False):
         """Window with what was caught. final=True: closing it quits."""
