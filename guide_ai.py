@@ -26,8 +26,14 @@ If a bait or item is marked HARD TO GET, say so, and also give the best easier o
 Only call a stat low or high if the facts say so (each rod stat says how it compares with other rods).
 If asked to choose between options for a rod, answer the choice, then also mention the rod's [Best]
 enchant build from the facts if it is different.
+For quest questions, explain every step in order in detail: who gives it, where they are (with the
+coordinates if given), what to catch or bring, which rod, bait, weather or time is needed, and the tips.
+Use numbered steps for quests instead of bullet points, as many as the quest needs. For quests the
+first line is a one-line summary (e.g. "Get it from RoRed's 3-part quest at Roslit Bay."), not a pick.
 For money or XP questions, name the specific fish to catch and where they are.
 Recommended enchantments come from the wiki community; mention when something needs a rare relic.
+If the question asks for everything or all about something, use up to 10 bullet points and cover the
+WIKI notes too (abilities during the reel, how to get it, trivia).
 Only if the facts truly don't cover the question, say so in one sentence at the end."""
 
 STAT_WORDS = {
@@ -130,6 +136,187 @@ def _fish_fact(d, fish):
     return f"FISH {fish}: " + "; ".join(b for b in bits if b)
 
 
+def _fish_full(d, fish, quips=False, cap=2200):
+    """Everything the wiki has on one fish (for fish the question names)."""
+    f = d["fish"][fish]
+    line = _fish_fact(d, fish)
+    extra = []
+    if f.get("not_a_fish"):
+        extra.append("not a fish (an item or other catch)")
+    for k, label in (("difficulty", "difficulty"), ("resilience", "resilience"), ("behavior", "moves"),
+                     ("true_progress", "true progress speed"), ("base_chance", "base catch chance %"),
+                     ("luck_effect", "luck"), ("set_chance", "set chance"), ("passive_block", "passive-blocked level"),
+                     ("source", "caught with"), ("weight", "base weight kg"), ("weight_range", "weight range kg"),
+                     ("recommended_rod", "wiki's recommended rod"), ("tier", "tier"), ("type", "type")):
+        v = f.get(k)
+        if v not in (None, "", []):
+            extra.append(f"{label}: {v:g}" if isinstance(v, float) else f"{label}: {v}")
+    if f.get("progress_locked"):
+        extra.append("progress speed is locked (most boosts don't change it)")
+    for k, label in (("spots", "spots"), ("crab_cages", "crab cages"), ("admin_events", "admin events"),
+                     ("radar", "radar")):
+        if f.get(k):
+            extra.append(f"{label}: " + "; ".join(f[k]))
+    if f.get("removed"):
+        extra.append("removed from the game")
+    if extra:
+        line += "; " + "; ".join(extra)
+    for head, body in (f.get("wiki") or {}).items():
+        if head == "Catch Quips" and not quips:
+            continue
+        line += f"\n  WIKI {head}: " + body.replace("\n", " ")
+    return line[:cap]
+
+
+_STOP = set("""a an and are as at be best but by can could do does for from get got have how i if in into is it its
+just like make me my of on or so some than that the their them then there these they this to up use using was
+what when where which who why will with would you your fish fishes catch catching caught rod rods bait
+want need fast good most tell everything about give gives any all one find whats does should
+night day spring summer autumn fall winter rain foggy fog windy clear aurora""".split())
+_INDEX = {}
+
+
+def _toks(text):
+    """Words, with a light stem so "stuns", "stunned" and "stun" match."""
+    out = []
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        for suf in ("ing", "ed", "es", "s"):
+            if len(w) > 4 and w.endswith(suf):
+                w = w[:-len(suf)]
+                break
+        out.append(w)
+    return out
+
+
+def _search_fish(d, question, n=4, skip=()):
+    """Fish whose wiki pages match the question's words (for questions that describe, not name, a fish)."""
+    import math
+    if not _INDEX:
+        _INDEX["__txt__"] = {}
+        for name, f in d["fish"].items():
+            txt = " ".join([name, f.get("behavior", ""), " ".join(f.get("spots", [])),
+                            " ".join(f.get("admin_events", []))] + list((f.get("wiki") or {}).values())).lower()
+            tk = _toks(txt)
+            _INDEX[name] = set(tk)
+            _INDEX["__txt__"][name] = " ".join(tk)
+        df = {}
+        for k, ws in _INDEX.items():
+            if k.startswith("__"):
+                continue
+            for w in ws:
+                df[w] = df.get(w, 0) + 1
+        _INDEX["__df__"] = df
+    df = _INDEX["__df__"]
+    skipw = set(_toks(" ".join(skip)))
+    for ws in STAT_WORDS.values():
+        skipw.update(_toks(" ".join(ws)))
+    stop = set(_toks(" ".join(_STOP)))
+    toks = _toks(question)
+    words = [w for w in toks if len(w) > 2 and w not in stop and w not in skipw]
+    content = [w for w in toks if len(w) > 2 and w not in stop]   # place words count in phrases
+    if not words:
+        return []
+    phrases = set()                          # runs of 2-5 words, e.g. "terror of the depths"
+    for k in range(5, 1, -1):
+        for i in range(len(toks) - k + 1):
+            run = toks[i:i + k]
+            if sum(1 for w in run if w in content) >= 2 and any(w in words for w in run):
+                phrases.add(" ".join(run))
+    total = len(d["fish"])
+    scores = []
+    _INDEX["__strong__"] = set()
+    txts = _INDEX["__txt__"]
+    for name, ws in _INDEX.items():
+        if name.startswith("__"):
+            continue
+        sc = sum(math.log(total / df[w]) for w in set(words) if w in ws and w in df)
+        if sc > 0 and phrases:
+            t = " " + txts[name] + " "
+            hit = [ph for ph in phrases if " " + ph + " " in t]
+            sc += sum(4.0 * len(ph.split()) for ph in hit)
+            if any(len(ph.split()) >= 3 and any(w in skipw for w in ph.split()) for ph in hit):
+                _INDEX.setdefault("__strong__", set()).add(name)
+        if sc > 0:
+            scores.append((sc, name))
+    scores.sort(reverse=True)
+    if not scores:
+        return []
+    best = scores[0][0]
+    return [nm for sc, nm in scores[:n] if sc >= max(4.0, best * 0.6)]
+
+
+_QUEST_WORDS = ("quest", "quests", "questline", "task", "tasks", "npc", "unlock", "obtain", "get", "complete",
+                "finish", "how do i", "how to", "steps", "step")
+
+
+def _quest_base(name):
+    return re.sub(r"\s*\[(?:part|step|stage)[^\]]*\]|\s*\((?:part|step)[^)]*\)|\s*\([^)]*\)$", "", name,
+                  flags=re.I).strip()
+
+
+def _quest_fact(d, key):
+    q = d["quests"][key]
+    line = f"QUEST {key} (from {q['npc']}" + (f" at {q['where']}" if q.get("where") else "") + \
+           (f" {q['gps']}" if q.get("gps") else "") + "):"
+    for i, st in enumerate(q.get("steps", []), 1):
+        line += f"\n  step {i}: {st}"
+    for t in q.get("tips", []):
+        line += f"\n  tip: {t}"
+    return line
+
+
+def _quest_facts(d, question, rods, low_q):
+    """The quests a question is about: by quest name, by NPC, or by the rod they unlock."""
+    qs = d.get("quests") or {}
+    if not qs:
+        return []
+    asks = any(w in low_q for w in _QUEST_WORDS)
+    bases = {}
+    for k in qs:
+        bases.setdefault(_quest_base(k), []).append(k)
+    hit_bases = [b for b in _mentions(question, [b for b in bases if len(b) >= 6], 3)]
+    npcs = sorted({q["npc"] for q in qs.values()})
+    hit_npcs = _mentions(question, [n for n in npcs if len(n) >= 6 or asks], 3) if asks or True else []
+    hit_npcs = [n for n in hit_npcs if len(n) >= 6 or asks]
+    out, keys = [], []
+    for r in rods:                                   # "how do I get <rod>": its page, and its quest NPC
+        ob = d["rods"].get(r, {}).get("obtain")
+        if ob and asks:
+            out.append(f"HOW TO GET {r}: " + ob.replace("\n", " "))
+            for n in _mentions(ob, npcs, 2):
+                if n not in hit_npcs:
+                    hit_npcs.append(n)
+            for b in _mentions(ob, list(bases), 2):
+                if b not in hit_bases:
+                    hit_bases.append(b)
+    for b in hit_bases:
+        keys += [k for k in bases[b] if k not in keys]
+    for n in hit_npcs:
+        keys += [k for k, q in qs.items() if q["npc"] == n and k not in keys]
+    if not keys and "quest" in low_q:                # no name: search the quests' text
+        qw = set(_toks(question)) - set(_toks(" ".join(_STOP))) - {"quest", "questline"}
+        scored = []
+        for k, q in qs.items():
+            txt = set(_toks(" ".join([k, q["npc"], q.get("where", "")] + q.get("steps", []) + q.get("tips", []))))
+            sc = len(qw & txt)
+            if sc:
+                scored.append((sc, k))
+        scored.sort(key=lambda x: -x[0])
+        if scored and scored[0][0] >= min(2, len(qw)):
+            keys = [k for sc, k in scored[:6] if sc >= scored[0][0] - 1]
+    seen_npc = set()
+    for k in keys[:10]:
+        q = qs[k]
+        if q["npc"] not in seen_npc:
+            seen_npc.add(q["npc"])
+            about = q.get("npc_about", "")
+            if about or q.get("notes"):
+                out.append(f"NPC {q['npc']}: " + about.replace("\n", " ") +
+                           (" NOTES: " + q["notes"].replace("\n", " ") if q.get("notes") else ""))
+        out.append(_quest_fact(d, k))
+    return out
+
+
 def _bait_fact(d, b):
     x = d["baits"][b]
     bits = [x.get("rarity", "")]
@@ -152,7 +339,7 @@ def _ench_fact(d, e):
             + x["effect"].replace("• ", "").replace("\n", ", ") + (f". Tip: {x['tip']}" if x.get("tip") else ""))
 
 
-def facts_for(question, rod=None, last_fish=None, max_chars=7000):
+def facts_for(question, rod=None, last_fish=None, max_chars=12000):
     d = guide_ui.data()
     out = []
     named_rods = _mentions(question, d["rods"], 4)
@@ -179,11 +366,35 @@ def facts_for(question, rod=None, last_fish=None, max_chars=7000):
             for e in b["enchants"]:
                 if e in d["enchants"] and e not in enchs:
                     enchs.append(e)
+    quips = any(w in low_q for w in ("quip", "say", "says", "shout"))
+    found = []
+    if not fish:
+        found = _search_fish(d, question, skip=list(named_rods) + list(baits) + list(enchs) + list(where)
+                             + ([rod] if rod else []))
+        if where:                                    # a place was named: only fish from there
+            at = lambda n: any(p.lower() in (d["fish"][n].get("where", "") + " " +
+                                             " ".join(d["fish"][n].get("spots", []))).lower() for p in where)
+            found = [n for n in found if at(n) or n in _INDEX.get("__strong__", ())]
     for f in fish:
-        out.append(_fish_fact(d, f))
+        out.append(_fish_full(d, f, quips, cap=3500 if len(fish) == 1 else 1800))
         for b in d["fish"][f].get("bait", []):
             if b in d["baits"] and b not in baits:
                 baits.append(b)
+    out += _quest_facts(d, question, named_rods, low_q)
+    if found:
+        out.append("FISH WHOSE WIKI PAGES MATCH THE QUESTION (matching wiki text first):")
+        qw = set(_toks(question)) - set(_toks(" ".join(_STOP)))
+        for f in found:
+            pieces = []
+            for head, body in (d["fish"][f].get("wiki") or {}).items():
+                for ln in re.split(r"\n|(?<=[.!?])\s+", body):
+                    hits = len(qw & set(_toks(ln)))
+                    if hits:
+                        pieces.append((hits, f"[{head}] {ln.strip(' -')}"))
+            pieces.sort(key=lambda x: -x[0])
+            match = " | ".join(p for _, p in pieces[:3])
+            out.append(f"  {f} (wiki text): {match}" if match else f"  {f}:")
+            out.append("  " + _fish_full(d, f, quips, cap=1500))
     for p in where:                                  # fish of a place the question names
         here = [n for n, f in d["fish"].items() if f.get("where") == p and n not in fish]
         key = (lambda n: -(d["fish"][n].get("value") or 0)) if "money" in wants else \
@@ -222,7 +433,7 @@ def facts_for(question, rod=None, last_fish=None, max_chars=7000):
     if last_fish and last_fish in d["fish"] and last_fish not in fish:
         out.append("LAST FISH THE PLAYER CAUGHT: " + _fish_fact(d, last_fish))
     text = "\n".join(out)
-    return text[:max_chars], (rods, fish, baits, enchs, where)
+    return text[:max_chars], (rods, fish + found, baits, enchs, where)
 
 
 def quick_facts(question, rod=None):
@@ -249,6 +460,16 @@ def quick_facts(question, rod=None):
                 ln += f", {x[k].replace(';', '/')}"
         ln += f", bait: {', '.join(bs)}" if bs else ", no preferred bait (use a luck bait)"
         lines.append(ln)
+    for blk in _quest_facts(d, question, named, low_q):  # quests: every step, word for word
+        if blk.startswith("NPC "):
+            continue
+        for i, ln in enumerate(blk.split("\n")):
+            ln = ln.strip()
+            if blk.startswith("HOW TO GET"):
+                ln = ln[:400]
+            lines.append(ln if i == 0 else "   " + ln)
+        if len(lines) > 40:
+            break
     return lines
 
 

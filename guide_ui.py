@@ -111,6 +111,8 @@ def fish_advice(fish):
     out = []
     bits = [x for x in (f.get("rarity"), f.get("where")) if x]
     out.append(("fishline", f.get("rarity", ""), "  ·  ".join(bits[1:]) if len(bits) > 1 else ""))
+    if f.get("not_a_fish"):
+        out.append(("dim", "Not a fish: an item or other catch"))
     when = []
     for k, label in (("season", "Season"), ("weather", "Weather"), ("time", "Time"), ("event", "Event")):
         if f.get(k):
@@ -142,9 +144,75 @@ def fish_advice(fish):
         top = sorted((b for b in baits if baits[b].get("univ_luck")), key=lambda b: -baits[b]["univ_luck"])
         for b in top[:4]:
             out.append(("bait", b, baits[b], False))
+    out += fish_details(f)
+    return out
+
+
+def _n(v):
+    if v is None:
+        return ""
+    return f"{v:,.0f}" if abs(v) >= 100 else f"{v:g}"
+
+
+def fish_details(f):
+    """Everything else the wiki says about a fish."""
+    out = []
+    pct = lambda p: p if p.endswith("%") else p + "%"
+    rows = []
+    if f.get("difficulty"):
+        rows.append(f"Difficulty: {f['difficulty']} (resilience {_n(f.get('resilience'))})")
+    if f.get("behavior"):
+        rows.append("Moves: " + f["behavior"])
     if f.get("progress"):
-        p = f["progress"].strip()
-        out.append(("dim", f"Reel progress speed: {p}{'' if p.endswith('%') else '%'}"))
+        rows.append("Reel progress speed: " + pct(f["progress"].strip())
+                    + (" (locked: most boosts don't change it)" if f.get("progress_locked") else ""))
+    if f.get("true_progress"):
+        rows.append("True progress speed: " + pct(f["true_progress"].strip()))
+    if f.get("base_chance") is not None:
+        rows.append(f"Base catch chance: {f['base_chance']:g}% ({f.get('luck_effect', '')})")
+    if f.get("set_chance"):
+        rows.append("Set chance: " + f["set_chance"])
+    if f.get("passive_block"):
+        rows.append(f"Passive-blocked: level {f['passive_block']} (some rod passives don't work on it)")
+    if f.get("source"):
+        rows.append("Caught with: " + f["source"])
+    if rows:
+        out.append(("h2", "Catching it"))
+        out += [("text", r) for r in rows]
+    rows = []
+    if f.get("spots"):
+        rows.append("Spots: " + "; ".join(f["spots"]))
+    if f.get("crab_cages"):
+        rows.append("Crab cages: " + "; ".join(f["crab_cages"]))
+    if f.get("admin_events"):
+        rows.append("Admin events: " + "; ".join(f["admin_events"]))
+    if f.get("radar"):
+        rows.append("Radar: " + "; ".join(f["radar"]))
+    if f.get("recommended_rod"):
+        rows.append("Wiki's recommended rod: " + f["recommended_rod"])
+    if f.get("removed"):
+        rows.append("Removed from the game.")
+    if rows:
+        out.append(("h2", "Where to find it"))
+        out += [("text", r) for r in rows]
+    rows = []
+    if f.get("value") is not None:
+        rows.append(f"Base value: C${_n(f['value'])}")
+    if f.get("weight") is not None:
+        rows.append(f"Base weight: {_n(f['weight'])} kg" + (f" (range {_n(f['weight_range'])} kg)" if f.get("weight_range") else ""))
+    if f.get("xp") is not None:
+        rows.append(f"XP: {_n(f['xp'])}")
+    for k, label in (("tier", "Tier"), ("type", "Type"), ("value_type", "Value type"), ("chance_group", "Luck group")):
+        if f.get(k):
+            rows.append(f"{label}: {f[k]}")
+    if rows:
+        out.append(("h2", "Worth"))
+        out += [("text", r) for r in rows]
+    for head, body in (f.get("wiki") or {}).items():
+        if head == "About":
+            continue
+        out.append(("h2", head))
+        out.append(("text" if head != "Catch Quips" else "dim", body))
     return out
 
 
@@ -315,10 +383,13 @@ class GuideWindow:
         for ex in ("I have the Ruinous Oath and want money fast",
                    "What bait for Megalodon?",
                    "Should I put Hasty or Mystical on Blade of Glorp?",
-                   "I'm at Terrapin Island in autumn, what's best for xp?"):
+                   "I'm at Terrapin Island in autumn, what's best for xp?",
+                   "What does the Megalodon do during the reel?",
+                   "Which fish shrinks my bar?",
+                   "How do I get the Tryhard Rod? (any quest, step by step)"):
             t.insert("end", "   " + ex + "\n", "alt")
         t.insert("end", "\nIt runs on this Mac (free, private) and answers from the Fisch wiki's facts, "
-                        "so it says so when it doesn't know. Name the rod, fish or place for the best answer.",
+                        "including every fish page (abilities, how to get it, trivia) and every quest, so it says so when it doesn't know. Name the rod, fish or place for the best answer.",
                  "tip")
         t.config(state="disabled")
 
