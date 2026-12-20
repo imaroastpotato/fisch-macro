@@ -4,7 +4,54 @@ Version numbers work like Minecraft's: **major.minor.patch**. The middle number 
 something new is added, the last one for small fixes. The version is shown at the bottom of
 the macro's window (e.g. `v1.4.0`).
 
-## 1.4.1 (not released yet)
+## 1.5.0
+- A cosy new look: warm colours, soft rounded buttons, friendly words ("Waiting for a bite…").
+- The fishing scene is bigger and cosier: the sky follows your real clock (sunrise, day, golden
+  evening, stars at night), a lantern glows on the dock after dark, fireflies, drifting leaves,
+  a cat that perks up when a fish bites, and a bucket your catches go into. Perfect catches are
+  gold. Uses under 1% of the fish-reading speed.
+- New History window (📊 at the top): fish caught per day and your perfect % for the last two
+  weeks, per rod, with your best day. It fills in your past fishing from the macro's log.
+- Guide: new "Right now" tab. Tap the time, weather and season the game shows, and it lists the
+  best places to fish and the most valuable fish you can catch in those conditions.
+- Guide, Ask tab: "How do I get the … rod?" and "What bait for …?" now answer instantly with the
+  wiki's own line and the price, before the AI adds the details.
+- When a fish gets away, the window says why in plain words ("So close – it got away at 80%",
+  "A fast fish – it kept escaping the bar"), and a not-perfect catch says what happened.
+- After an update, a "What's new" window shows once with what changed.
+- Session > Make tuning file now has an "Email it" button: it opens a new Mail message with the
+  file attached and the subject filled in – you just type the address and press Send.
+- Optional soft "pop" on a perfect catch (Settings > Look; off unless you turn it on).
+- The Guide and Settings windows got the same cosy colours.
+- Fixed: the game holds the bar still for 2-6 s at the start of a reel, and the macro sometimes
+  took that for a fake reel, walked away and picked the fish up late (often losing the perfect,
+  sometimes the fish). It now waits 7 s before deciding a reel is fake.
+- Fixed: a moment where the progress bar couldn't be read (an effect over it, or Glorp's lime
+  bar over lime grass) at 60-90% could end a reel as "caught" while the fish was still on – the
+  fish went unsteered until the macro found the reel again, and was counted twice. About 1 in 80
+  reels. It now only counts the catch once the reel really goes.
+- Fixed: the macro could read Blade of Glorp's progress bar on only about 1 look in 9 (its
+  glowing bar is taller than the track, so it looked in the wrong place). Now about 8 in 10,
+  and the Ruinous Oath's a little more often too. This makes "caught" / "lost" and the
+  fake-reel check right for Glorp.
+- Fixed: a real fish resting at the right edge, with the bar held against the wall, could be
+  thrown away as a "fake reel" (the check pushed the bar the one way it couldn't go). It now
+  lets go to test it instead.
+- Fixed: right after a catch, the old reel fading out could be taken for a new one and counted
+  as a lost fish (or an extra catch). It no longer counts.
+- Fixed a mix-up in the fish reader: its sanity check could look at the wrong strip of the
+  screen. In the simulator, Ruinous Oath perfect catches went from 86% to 91%.
+- Ruinous Oath: when the bar turns see-through dark red it also gets wider; the macro used to
+  cut it back to its old size and misread it. It now reads the wider bar properly (on 11,000
+  real reel pictures: 18% fewer fish misreads, 40% fewer bar misreads).
+- Ruinous Oath: the perfect count is more accurate. One too-narrow reading of the bar could make a
+  perfect catch count as "lost at 3s" (simulator: right on 64 of 65 catches, was 59).
+- History leaves out the perfect % of Ruinous Oath days before 20 December, when the macro's own
+  check called about a third of real perfects "not perfect".
+- On Macs, the macro now tells macOS not to slow it down (App Nap) while Roblox is in front.
+- The log notes where the time between reels goes (every 25 reels), to find more speed later.
+
+## 1.4.1
 - If an update ever fails to start on your Mac, the next start puts the previous version back
   by itself, tells you, and waits for the next update.
 - Every release is now checked by an automatic test suite first (reels, Black Fairy SHIFT,

@@ -529,6 +529,10 @@ class OathMPC:
         self.edge_k = float(cfg.get("oath_edge_k", 20.0))
         # fish near a track edge tend to dart back toward the middle: lean the bar that way
         self.center_bias = float(cfg.get("oath_center_bias", 0.0))
+        # bar model shape (fitted from real reels, sim/physics.json "brake_cap"): an extra push
+        # while the button fights the bar's motion, and a top speed. 0 = the plain model.
+        self.brake = float(cfg.get("oath_brake", 0.0))
+        self.vmax = float(cfg.get("oath_vmax", 0.0))
         self.fish_tc = float(cfg.get("oath_fish_tc", 0.05))
         # optional: plan over possible fish darts (fishmodel.py); risk = weight of those futures
         self.risk = float(cfg.get("oath_risk", 1.0))
@@ -649,9 +653,15 @@ class OathMPC:
             sg = self._sign()
             u = np.where(np.isnan(u), sg * fb, u)
             if self.mods:
-                v = v + (sg * A * self._mult(u, b, fpred[i], half) * u - k * v) * S
+                acc = sg * A * self._mult(u, b, fpred[i], half) * u - k * v
             else:
-                v = v + (sg * A * u - k * v) * S
+                acc = sg * A * u - k * v
+            if self.brake:
+                push = np.sign(sg * u)
+                acc = acc + np.where(push != np.sign(v), push * self.brake, 0.0)
+            v = v + acc * S
+            if self.vmax:
+                v = np.clip(v, -self.vmax, self.vmax)
             b = b + v * S
             low, high = b < lo, b > hi
             b = np.where(low, lo, np.where(high, hi, b))
@@ -696,7 +706,13 @@ class OathMPC:
             u = 1.0 if self._held_at(t + h / 2 - d) else -1.0
             m = self._mult(u, b, f, lo) if self.mods and f is not None else 1.0
             a = self._sign() * A * m * u - k * v
+            if self.brake:
+                push = 1.0 if self._sign() * u > 0 else -1.0
+                if push != np.sign(v):
+                    a += push * self.brake
             v += a * h
+            if self.vmax:
+                v = min(max(v, -self.vmax), self.vmax)
             b += v * h
             if b < lo:
                 b, v = lo, max(v, 0.0)

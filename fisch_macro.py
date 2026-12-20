@@ -53,8 +53,46 @@ CATCHES_PATH = os.path.join(HERE, "catches.csv")      # every fish ever caught, 
 DEBUG_DIR = os.path.join(HERE, "debug")
 LOG_PATH = os.path.join(HERE, "macro.log")
 
+_OATH_WIDE = os.environ.get("FM_OATH_WIDE", "0") == "1"   # see Macro._w_err (tested 2026-12-20: worse, off)
+_LIVE = False                     # set by main(): only the real app writes history.csv
+# where to look for the progress bar under the track (px from where it normally is). Glorp's
+# glowing bar is taller than its track, so its track row reads ~12 px low and the strip sits
+# above the old -4..8 window: live Glorp progress was read only 2.6x/s (Oath 33x/s), 19 Dec
+# Searched in two steps: the usual window first, and only if the bar isn't there, further up
+# (one search over both let a wrong row outscore the real bar on some Oath pictures)
+_PROG_DYS = list(range(-4, 9))
+_PROG_DYS_UP = list(range(int(os.environ.get("FM_PROG_DY0", "-16")), -4))   # (FM_PROG_DY0=-4: old way)
+_FAKE_STILL = float(os.environ.get("FM_FAKE_STILL", "7.0"))  # s of stillness before a fake check
+_OATH_MED = os.environ.get("FM_OATH_MED", "1") == "1"     # see oath["ws"] in the reel loop
+_CHECK_NORM = os.environ.get("RG_CHECKNORM", "0") == "1"   # see Macro._checks_ok (tested 2026-12-20: Oath 0.909 -> 0.879, off)
+
+
+def why_lost(dur, out_s, prog_max, boss):
+    """A short, friendly reason for a lost fish (shown in the window and the log)."""
+    if boss:
+        return "A boss fight – those are tough ones"
+    if dur < 3.5 and prog_max < 0.15:
+        return "It slipped away right at the start"
+    if prog_max >= 0.6:
+        return f"So close – it got away at {prog_max:.0%}"
+    if dur > 0 and out_s / dur > 0.5:
+        return "A fast fish – it kept escaping the bar"
+    return "It wriggled out of the bar too often"
+
+
+def why_not_perfect(oath, out_s, dur):
+    """Why a catch wasn't perfect, in a few words."""
+    if oath.get("on") and oath.get("lost") is not None:
+        return f"Caught – it slipped out once at {oath['lost']:.1f}s"
+    if oath.get("on") and not oath.get("shrunk"):
+        return "Caught – it slipped out in the first 2s"
+    if out_s >= 0.02:
+        return f"Caught – it was out of the bar for {out_s:.1f}s"
+    return "Caught"
+
 DEFAULTS = {
     "ui_scene": True,             # the little fishing animation in the status window
+    "ui_sound": False,            # a soft sound on a perfect catch (macOS)
     # --- casting ---
     "cast_hold": 0.25,            # seconds to hold the cast click (auto-lengthens after misses)
     # --- shaking ---
@@ -479,7 +517,8 @@ class Macro:
         kgs = "?" if kg is None else f"{kg:,.1f} kg"
         log.info("   fish: %s (%s)%s", name, kgs, f"  +{got_xp:,.0f} xp" if got_xp else "")
         if self.state == "Caught" or self.active.is_set():
-            self.detail = f"{name} {kgs}"[:32]
+            why = self.detail[len("Caught – "):] if (self.detail or "").startswith("Caught – ") else ""
+            self.detail = (f"{name} – {why}" if why else f"{name} {kgs}")[:46]
         try:
             if os.path.exists(CATCHES_PATH):
                 with open(CATCHES_PATH) as f:
@@ -496,6 +535,16 @@ class Macro:
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{name.replace(',', ' ')},"
                         f"{'' if kg is None else kg},{'' if got_xp is None else got_xp}\n")
         except OSError:
+            pass
+
+    def _history(self, result, perfect):
+        """One line per reel in history.csv (the History window). Never in tests/sims."""
+        if not _LIVE or os.environ.get("FM_NO_HISTORY") == "1":
+            return
+        try:
+            import history
+            history.record(self.rod, result, perfect)
+        except Exception:
             pass
 
     def summary_text(self):
@@ -906,9 +955,9 @@ class Macro:
                 r = reel_green.read_band(band, self.cfg, self.cur_w)
                 cb = reel_green.checked_band(band)
                 if (r is not None and r.fish is not None
-                        and abs((r.bar_r - r.bar_l) - self.cur_w) <= 0.12 * self.cur_w + 0.01
-                        and self._solid_bar(cb, r) and self._track_ok(cb, r)):
-                    self.cur_w = 0.7 * self.cur_w + 0.3 * (r.bar_r - r.bar_l)
+                        and self._w_err(r.bar_r - r.bar_l)[0] <= 0.12 * self.cur_w + 0.01
+                        and self._checks_ok(band, cb, r)):
+                    self._w_follow(r.bar_r - r.bar_l)
                     self.track_t = time.time()
                     if not strict:
                         reel_green.DECOR.note(band, r, time.time())      # learn fixed decorations
@@ -935,8 +984,7 @@ class Macro:
             band = rgb[t + 1:b - 1] if b - t > 6 else rgb[t:b]
             r = reel_green.read_band(band, self.cfg, self.cur_w)
             cb = reel_green.checked_band(band)
-            if r is None or r.fish is None or not self._solid_bar(cb, r) \
-                    or not self._track_ok(cb, r):
+            if r is None or r.fish is None or not self._checks_ok(band, cb, r):
                 continue
             width = r.bar_r - r.bar_l
             if not 0.06 <= width <= 0.75:
@@ -957,7 +1005,7 @@ class Macro:
                 allow = self.cfg["track_jump_px"] + 300 * since
                 if since < 0.5 and abs((t + b) / 2 - self.track_row) > allow:
                     continue                               # the track can't teleport mid-reel
-            score = 0.0 if self.cur_w is None else abs(width - self.cur_w)
+            score = 0.0 if self.cur_w is None else self._w_err(width)[0]
             if self.track_row is not None:                 # prefer where the track just was
                 score += 0.002 * abs((t + b) / 2 - self.track_row)
             elif _HOME_PREF:                               # ...else where reels usually sit
@@ -969,7 +1017,7 @@ class Macro:
         if best is not None:
             _, r, t, b = best
             width = r.bar_r - r.bar_l
-            self.cur_w = width if self.cur_w is None else 0.7 * self.cur_w + 0.3 * width
+            self._w_follow(width)
             a = self.cfg["reel_search"][0]
             self.track_y = (y0 - a) + ((t + b) / 2) / H
             self.track_row = (t + b) / 2
@@ -982,6 +1030,36 @@ class Macro:
                 reel_green.SCENERY.note(bb, r, time.time())
             return r
         return self._boss_read(rgb, strict)
+
+    def _checks_ok(self, band, cb, r):
+        """The solid-bar and track checks. A dim picture can fail them only because it's dark:
+        then they're tried once more on its brightness-corrected copy (RG_CHECKNORM)."""
+        if self._solid_bar(cb, r) and self._track_ok(cb, r):
+            return True
+        if not _CHECK_NORM or cb is not band:
+            return False
+        nb = reel_green._normalised(band)
+        return nb is not None and self._solid_bar(nb, r) and self._track_ok(nb, r)
+
+    def _w_err(self, width):
+        """How far a read bar width is from this reel's bar. Ruinous Oath's bar widens ~1.5x
+        (and turns see-through dark red) while the fish is out of it, then shrinks back: both
+        sizes are the same bar. Returns (error, factor the read width is of the base width)."""
+        e = abs(width - self.cur_w)
+        if _OATH_WIDE and "oath" in (self.rod or "").lower():
+            for f in (1.5, 1 / 1.5):
+                e2 = abs(width - f * self.cur_w) + 0.01
+                if e2 < e:
+                    return e2, f
+        return e, 1.0
+
+    def _w_follow(self, width):
+        """Follow this reel's bar width (in its base size)."""
+        if self.cur_w is None:
+            self.cur_w = width
+            return
+        _, f = self._w_err(width)
+        self.cur_w = 0.7 * self.cur_w + 0.3 * (width / f)
 
     def _boss_read(self, rgb, strict):
         """Backup reader for boss / hunt fights with the Oath (Wrath of Olympus): beams,
@@ -1041,7 +1119,9 @@ class Macro:
         # the bar sits a few px higher/lower with some rods: find it, then stick to it
         dy = getattr(self, "prog_dy", None)
         if dy is None or ok(dy) <= 0:
-            best = max(range(-4, 9), key=ok)
+            best = max(_PROG_DYS, key=ok)
+            if ok(best) <= 0 and _PROG_DYS_UP:
+                best = max(_PROG_DYS_UP, key=ok)
             if ok(best) > 0:
                 self.prog_dy = dy = best
             elif _PROG_FIX:
@@ -1334,12 +1414,30 @@ class Macro:
         med = float(np.median(self.bite_times))
         return min(max(4 * med + 2, 6.0), self.cfg["shake_timeout"])
 
+    def _cycle_note(self, bite):
+        """Where the time between two reels goes (a log line every 25 reels): the old reel
+        lingering on screen, reel end -> cast, and cast -> the next reel (bite + shake)."""
+        linger, to_cast = getattr(self, "_cyc_linger", None), getattr(self, "_cyc_cast", None)
+        self._cyc_linger = self._cyc_cast = None
+        if linger is None or to_cast is None:
+            return
+        c = self.__dict__.setdefault("_cyc", [])
+        c.append((linger, to_cast, bite))
+        if len(c) >= 25:
+            a = np.median(np.array(c), axis=0)
+            log.info("between reels (median of %d): old reel gone after %.2fs, cast %.2fs after "
+                     "the reel, bite + shake %.2fs", len(c), a[0], a[1], a[2])
+            c.clear()
+
     def cast_hold_now(self):
         """Cast click length; grows after misses in case the game didn't register the cast."""
         base = self.cfg["cast_hold"]
         return min(base * (1.5 ** min(self.fail_streak, 4)), 1.5)
 
     def cast(self, win):
+        if getattr(self, "_t_reel_end", None) is not None:
+            self._cyc_cast = time.time() - self._t_reel_end
+            self._t_reel_end = None
         self.last_input = time.time()
         self.set("Casting")
         self.nav(False)
@@ -1445,6 +1543,7 @@ class Macro:
         self.set("Reeling")
         if self.cast_at:
             self.bite_times.append(time.time() - self.cast_at)
+            self._cycle_note(time.time() - self.cast_at)
         self.ctrl.cfg = self._ctrl_cfg()
         self.ctrl.reset()
         reel_green.DECOR.reset()
@@ -1473,12 +1572,13 @@ class Macro:
         jump_to, jump_t = None, 0.0
         prog_hist = deque(maxlen=4000)            # pruned by time where used (2.5 s)
         prog_max = 0.0
+        full_t = None          # progress strip suddenly read empty at a high progress: caught?
         cap_s = 0.0
         out_s, out_last = 0.0, None             # time the fish spent outside the bar
         # Ruinous Oath shows its perfect catch: the bar shrinks while it lasts and snaps back
         # to full size when it's lost (the game's own verdict, not our fish reading)
         oath = {"on": self.rod == "Ruinous Oath" and _OATH_TRUTH, "min": 1.0, "shrunk": False,
-                "big": 0, "lost": None}
+                "big": 0, "lost": None, "ws": deque(maxlen=5)}
 
         prog_reg = self.progress_rect(win) if cfg["reel_mode"] == "green" else None
         rec = self._rec_start()
@@ -1486,12 +1586,14 @@ class Macro:
         self._dif_fresh = False
         boss_on, boss_broken, dodges, dodging = False, False, 0, False
         fish_seen = 0.0
+        n_fish = 0                                 # looks where the fish was read
         self._boss_said = False
         tune = self._tune_reel_start()
         self.audit.start(self.rod, cfg.get("reader_audit", True) and cfg["reel_mode"] == "green"
                          and not getattr(self, "olymp", False))
         colors = {"fish_color": [], "bar_color": []}
         hist = deque()                # (time, fish, bar centre) over the last ~1.2 s
+        still_t0 = None               # since when nothing has moved (fake-reel check)
         while self.active.is_set():
             ts = time.time()
             if ts - t0 > cfg["reel_timeout"] or self.failsafe():
@@ -1561,16 +1663,31 @@ class Macro:
                         self.hold(self.ctrl.coast(now, last_fish))
                     elif now - last_read > cfg["blind_keep"]:
                         self.hold(False)          # blind for a while: stop pushing
+                    if full_t is not None and now - last_read > 0.2:
+                        prog_max = 1.0            # strip emptied, then the reel went: caught
+                        break
                     if now - last_read > cfg["reel_end_grace"]:
                         break                     # reel gone (caught / lost)
                     time.sleep(0.003)
                     continue                      # brief glitch: keep the last input
                 last_read = last_seen = self.last_change = now
                 pr = self.progress_from_strip(rgb)
-                if pr is not None:
-                    if progress is not None and progress >= 0.75 and pr <= 0.15:
-                        prog_max = 1.0             # filled up between two looks: caught
+                if pr is not None and progress is not None and progress >= 0.6 and pr <= 0.15:
+                    # filled up between two looks (caught) - or a misread: the strip covered for
+                    # a moment by an effect or a message (19 Dec: 19 of 81 "catches" that ended
+                    # at 75-90% were the same fish carrying on, unsteered). Near full it is a
+                    # catch; lower down it only counts once the reel (or its fish) goes: the strip
+                    # can read empty for seconds on a same-colour background (Glorp's lime fill
+                    # over lime grass) while the reel goes on. (A still fish/bar is no sign: both
+                    # sit still for 0.4 s on 14% of live looks.)
+                    if progress >= 0.9:
+                        prog_max = 1.0
                         break
+                    full_t = full_t or now
+                    pr = None                      # (don't take the empty reading as progress)
+                elif pr is not None:
+                    full_t = None
+                if pr is not None:
                     progress = pr
                     if hasattr(self.ctrl, "progress"):
                         self.ctrl.progress = pr        # some rods flip controls at a progress
@@ -1618,9 +1735,13 @@ class Macro:
                     # boss fights: fish hidden under an effect but the bar is seen - keep
                     # steering the real bar toward where the fish just was
                     self.hold(self.ctrl.update(now, last_fish, r.bar_l, r.bar_r))
+                if full_t is not None and now - max(fish_seen, full_t) > 0.3:
+                    prog_max = 1.0                 # strip emptied, then the fish went: caught
+                    break
                 time.sleep(0.003)
                 continue  # bar/fish momentarily hidden: keep the previous input
             fish_seen = now
+            n_fish += 1
             hist.append((now, r.fish, (r.bar_l + r.bar_r) / 2))
             while now - hist[0][0] > 2.5:
                 hist.popleft()
@@ -1628,11 +1749,18 @@ class Macro:
             bar_range = max(h[2] for h in hist) - min(h[2] for h in hist)
             recent_prog = [p for t_, p in prog_hist if now - t_ < 2.5]
             progressing = len(recent_prog) >= 2 and max(recent_prog) - min(recent_prog) > 0.01
-            if (now - hist[0][0] > 2.4 and fish_range < 0.003 and bar_range < 0.003
-                    and not progressing):          # progress moving = it's real, keep going
-                # nothing has moved for 2.5 s: probe by pressing the mouse briefly.
+            still = (now - hist[0][0] > 2.4 and fish_range < 0.003 and bar_range < 0.003
+                     and not progressing)          # progress moving = it's real, keep going
+            if not still:
+                still_t0 = None
+            elif still_t0 is None:
+                still_t0 = hist[0][0]
+            # the game itself freezes a real bar at the start of a reel (median 2.3-2.5 s, up to
+            # 6.3 s in 1,330 recorded reels): only a longer stillness can mean a fake reel
+            if still and now - still_t0 > _FAKE_STILL:
+                # nothing has moved for a long time: probe by pressing the mouse briefly.
                 # A real catch bar moves; look-alike pixels don't.
-                fake = self.probe_is_fake(screen, reg, hist[-1][2])
+                fake = self.probe_is_fake(screen, reg, hist[-1][2], at_right=r.bar_r > 0.97)
                 if (fake and cfg["reel_mode"] == "green"
                         and r.bar_l < 0.03 and fixes < len(cfg["click_spots"])):
                     # a real reel whose bar ignores us: the clicks aren't landing
@@ -1662,7 +1790,11 @@ class Macro:
             saw_bar = True
             if oath["on"] and oath["lost"] is None and not boss_on:
                 w_ = r.bar_r - r.bar_l
-                oath["min"] = min(oath["min"], w_)
+                oath["ws"].append(w_)
+                # the smallest width so far, from the median of the last 5 looks: one too-narrow
+                # misread would otherwise make the normal width look "snapped back" (tested
+                # 2026-12-20 in game_sim: 7 of 60 perfect Oath catches were called lost)
+                oath["min"] = min(oath["min"], float(np.median(oath["ws"])) if _OATH_MED else w_)
                 if oath["min"] < 0.355:
                     oath["shrunk"] = True
                 if oath["shrunk"] and w_ > oath["min"] + 0.06:
@@ -1758,6 +1890,14 @@ class Macro:
             if prog_max >= 0.97:
                 progress = 1.0                 # it reached full: caught (UI lingers after)
         outcome = ("caught" if progress is None or progress >= 0.6 else "lost")
+        # the last reel's picture fades out slowly and can be taken for a new reel: a "reel"
+        # that starts right after the last one went and never shows the fish is that, not a
+        # lost fish (19 Dec 20:03:58: logged as lost while "You caught a Salmon" was showing)
+        gone_at = getattr(self, "_last_reel_gone", None)
+        if (saw_bar and gone_at is not None and t0 - gone_at < 2.0
+                and n_fish < 10 and time.time() - t0 < 3.0 and not boss_on):
+            log.info("old reel still fading out (taken for a new one) - not counted")
+            outcome = "phantom"
         self.reel_t0 = None                # boss helpers only inside a reel
         try:
             new_style = self.audit.finish(prog_hist) if not dodges else None
@@ -1790,7 +1930,7 @@ class Macro:
                                  "a menu, inventory or popup may be covering the screen")
         elif outcome == "caught":
             self.quick_losses = 0
-        if saw_bar and time.time() - t0 > 1.5:
+        if saw_bar and time.time() - t0 > 1.5 and outcome != "phantom":
             try:
                 self._rod_learning(outcome)
             except Exception:
@@ -1799,9 +1939,14 @@ class Macro:
             self.lost += 1
             log.info("fish LOST (progress ran out at %.0f%%)  (learned: %s)", (progress or 0) * 100,
                      self.ctrl.learned())
-            self.set("Lost", f"lost {self.lost}")
+            self._history("lost", None)
+            why = why_lost(time.time() - t0, out_s, prog_max, boss_on or dodges > 0)
+            log.info("   why: %s", why)
+            self.set("Lost", why)
             self.learned.update(self.ctrl.learned())
             save_json(LEARNED_PATH, self.learned)
+        elif outcome == "phantom":
+            self._wait_gone(screen, reg)
         elif saw_bar and time.time() - t0 > 1.5:
             self.catches += 1
             self.fail_streak = 0
@@ -1818,7 +1963,8 @@ class Macro:
             self.perfects += perfect
             log.info("CAUGHT #%d in %.1fs (final progress %s) %s", self.catches,
                      time.time() - t0, "?" if progress is None else f"{progress:.0%}", verdict)
-            self.set("Caught", f"#{self.catches}")
+            self._history("caught", perfect)
+            self.set("Caught", "Perfect!" if perfect else why_not_perfect(oath, out_s, time.time() - t0))
             if self.can_read_names and self.win:
                 threading.Thread(target=self._read_catch, args=(dict(self.win),),
                                  daemon=True).start()
@@ -1838,13 +1984,7 @@ class Macro:
             save_json(LEARNED_PATH, self.learned)
             if self.unresponsive_reels >= 2:
                 self.consult("during the last reels, holding the mouse did not move the catch bar")
-            # the finished reel lingers a moment: wait until it's gone, so it isn't taken for
-            # a new reel (and casting now would be wasted)
-            end = time.time() + 3.0
-            while time.time() < end and self.active.is_set():
-                if self.read(screen.grab(reg)[0]) is None:
-                    break
-                time.sleep(0.05)
+            self._wait_gone(screen, reg)
         else:
             self.reel_region = None
         if self.last_cast_quick and saw_bar:
@@ -1855,13 +1995,16 @@ class Macro:
         self.cast_at = None
         # after a catch, recast quickly (the old reel is already gone); if quick casts ever
         # stop getting bites, fall back to the slow pause for the rest of the session
-        quick = outcome == "caught" and self.quick_recast
+        quick = outcome in ("caught", "phantom") and self.quick_recast   # (a phantom follows a catch)
         self.last_cast_quick = quick
         self.wait(cfg["after_catch_delay"] if quick else cfg["loop_delay"])
 
-    def probe_is_fake(self, screen, reg, centre_before):
-        self.hold(True)
-        time.sleep(0.2)
+    def probe_is_fake(self, screen, reg, centre_before, at_right=False):
+        """Push the bar and see if it moves. Pushed the way it CAN move: a bar held against the
+        right wall can't go further right (19 Dec 20:07:30: a real 32 s Glorp fish, bar pinned
+        right with the fish inside it, was thrown away as fake), so there let go instead."""
+        self.hold(not at_right)
+        time.sleep(0.4 if at_right else 0.2)
         r = self.read(screen.grab(reg)[0])
         self.hold(False)
         if r is None or r.bar_l is None:
@@ -1878,8 +2021,29 @@ class Macro:
             # god fights (Wrath of Olympus) last minutes: keep a half-size picture every 0.5 s
             # for up to 3 min, filed apart so the picture clean-up keeps them
             rod += "-GODFIGHT"
-        return {"rows": [], "imgs": [], "start": time.strftime("%Y%m%d_%H%M%S") + "_" + rod,
+        self._rec_n = getattr(self, "_rec_n", 0) + 1
+        return {"rows": [], "imgs": [], "start": time.strftime("%Y%m%d_%H%M%S") + "_" + rod, "n": self._rec_n,
                 "god": god, "next_img": 0.0, "pops": [], "t0": time.time()}
+
+    def _wait_gone(self, screen, reg, most=3.0, need=0.0):
+        """The finished reel lingers a moment (fading out): wait until it's gone, so it isn't
+        taken for a new reel (and casting now would be wasted). Gone = not readable for `need`
+        seconds in a row. (0: the first unreadable look. Waiting 0.12 s would cost ~180 s per
+        1,500 fish to save the ~3 s two phantom reels wasted; the phantom rule in reel() keeps
+        them from being counted anyway.)"""
+        t_start = time.time()
+        end, since = t_start + most, None
+        while time.time() < end and self.active.is_set():
+            now = time.time()
+            if self.read(screen.grab(reg)[0]) is None:
+                since = since or now
+                if now - since >= need:
+                    break
+            else:
+                since = None
+            time.sleep(0.03)
+        self._cyc_linger = time.time() - t_start
+        self._t_reel_end = self._last_reel_gone = time.time()
 
     def _rec_save(self, rec, outcome):
         if rec is None or len(rec["rows"]) < 10:
@@ -1925,6 +2089,17 @@ class Macro:
                 old_csv = sorted(os.listdir(arch))
                 for old in old_csv[:-20000]:
                     os.remove(os.path.join(arch, old))
+                # long-term sample (developer setting, off unless config.json sets it): every
+                # Nth reel's pictures are copied to a folder of its own, newest K kept, so tests
+                # can later cover every fishing spot, not just the latest session
+                every, keep_n = int(self.cfg.get("sample_reels_every", 0)), int(self.cfg.get("sample_reels_keep", 100))
+                sdir = self.cfg.get("sample_reels_dir")
+                if every > 0 and sdir and rec.get("n", 0) % every == 0 and len(rec["imgs"]) >= 40:
+                    sdir = os.path.expanduser(sdir)
+                    os.makedirs(sdir, exist_ok=True)
+                    shutil.copytree(d, os.path.join(sdir, os.path.basename(d)), dirs_exist_ok=True)
+                    for old in sorted(os.listdir(sdir))[:-keep_n]:
+                        shutil.rmtree(os.path.join(sdir, old), ignore_errors=True)
                 # pictures: keep the newest 200 reels, but never fewer than 40 of any one rod
                 runs = sorted(os.listdir(base))
                 rod_of = lambda n: n.split("_", 2)[2].rsplit("_", 1)[0] if n.count("_") >= 3 else ""
@@ -2418,6 +2593,8 @@ def _self_update():
 
 
 def main():
+    global _LIVE
+    _LIVE = True                      # the real app (history.csv is written only then)
     if "--doctor" in sys.argv:
         doctor()
         return

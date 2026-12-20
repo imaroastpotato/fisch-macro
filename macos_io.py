@@ -138,7 +138,19 @@ def start_input_listener(on_key, on_click):
     return True
 
 
+_NO_NAP = None
+
+
 def keep_awake(pid):
+    # also tell macOS this app is doing time-critical work, so App Nap never slows it down
+    # while Roblox is in front or the macro's window is hidden (a packaged .app can be napped)
+    global _NO_NAP
+    try:
+        import Foundation
+        _NO_NAP = Foundation.NSProcessInfo.processInfo().beginActivityWithOptions_reason_(
+            0x00FFFFFF | 0xFF00000000, "reeling in fish (screen timing matters)")
+    except Exception:
+        pass
     return subprocess.Popen(["caffeinate", "-dimsu", "-w", str(pid)])
 
 

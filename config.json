@@ -1,4 +1,6 @@
 {
+  "ui_scene": true,
+  "ui_sound": false,
   "cast_hold": 0.25,
   "shake_mode": "none",
   "shake_interval": 0.1,

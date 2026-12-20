@@ -1,5 +1,5 @@
 {
-"source": "fischipedia.org (the Fisch wiki), 20 Dec 2026",
+"source": "fischipedia.org (the Fisch wiki), 21 Dec 2026",
 "enchants": {
 "Abyssal": {
 "type": "Regular",
@@ -6268,6 +6268,10 @@
 "Gemstone Rod": {
 "builds": [],
 "obtain": "Journal Hint: Crafted at Ancient Archives after helping the Frost-Born Smith.\nObtaining the Gemstone Rod rewards 5000 in the Rod Journal. \n(To be added.)"
+},
+"Gift Rod": {
+"builds": [],
+"obtain": "Journal Hint: Obtainable from Day 25 of the Fischmas 3 Advent Calendar.\nThe Nutcracker Caster can be obtained by claiming the day 25 reward from the Advent Calendar."
 }
 },
 "baits": {
@@ -43776,7 +43780,7 @@
 "wiki": {
 "About": "Northstar Present is a Limited fish found in the waters of Fischmas 3.",
 "Description": "Bestiary Entry: A star-adorned gift box brimming with rare winter treats and holiday fortune.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nNorthstar Presents can be bought at the following location for 135 each during Fischmas 3:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Northstar Present Location\n! Location !! Image\n|-\n| Outside of Santas Workshop at North Pole\n(17569, 172, -14605)\n| \n|}",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nNorthstar Presents can be bought at the following location for 150 each during Fischmas 3:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Northstar Present Location\n! Location !! Image\n|-\n| Outside of Santa's Workshop at North Pole\n(17569, 172, -14605)\n| \n|}",
 "Catch Quips": "A Northstar Present! / Shining prize! / Starry gift!"
 }
 },
@@ -48231,7 +48235,7 @@
 "Description": "Bestiary Entry: A fish so cold it gave itself brain freeze. Lick it quickly before it melts into a sticky puddle. Tastes like regret and sugar.",
 "Obtainment": "Bestiary Hint: Only can be caught by fishing during Fischfest 2.",
 "Catch Quips": "Woah, a Popsicle Pike! / Lick! / It's melting!",
-"Trivia": "- When interacted with Popsicle Pike, it plays a licking sound effect.\n- The Shiny variant of the Popsicle Pike resembles to 🐟 fish."
+"Trivia": "- When interacted with Popsicle Pike, it plays a licking sound effect.\n- The Shiny variant of the Popsicle Pike resembles the 🐟 fish."
 }
 },
 "Populi Blind Catfish": {
@@ -67994,7 +67998,7 @@
 "progress_locked": true,
 "passive_block": "3",
 "spots": [
-"Permafrost Hydra Hunt"
+"Zero Pocket - Permafrost Hydra Hunt"
 ],
 "wiki": {
 "About": "Permafrost Hydra is a Secret fish found in Zero Pocket.",
@@ -74460,14 +74464,23 @@
 "npc_about": "Smurfette was an Event-exclusive NPC located at Moosewood during the Smurf Event.",
 "notes": "- -->"
 },
+"Halo of Divinity": {
+"npc": "Sno",
+"where": "Snowcap Island",
+"steps": [
+"Sno wants to see you handle both light and dark. Catch Blessed or Nice fish, then Sunken or Naughty fish, then fish up the Halo of Divinity. [tasks: Directly Catch 25 Blessed or Nice fish (0/25); Perfect Catch 25 Sunken or Naughty fish (0/25); Obtain 1 Halo of Divinity for Sno (0/1)]"
+],
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
+},
 "Snowblade": {
 "npc": "Sno",
 "where": "Snowcap Island",
 "steps": [
 "Find the Manatee Sno asked for [tasks: Bring a Frozen \"Manatee\" to Sno]"
 ],
-"gps": "(coordinates 2878, 349, 2708)",
-"npc_about": "NPC\nNot to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant.\nSno is an NPC located at Snowcap Island. They can be found on south-west side of the mountain under the tree. As well as being an NPC, Sno is also one of the developers for the game.\nSno also can be found Underground Music Venue while sitting on the barrel next to Fayelie NPC."
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
 },
 "Snowblade (Sno)": {
 "npc": "Sno",
@@ -74475,8 +74488,8 @@
 "steps": [
 "Find the Blobfish Sno asked for [tasks: Bring a Shiny OR Sparkling, Blessed “Blobfish\" to Sno]"
 ],
-"gps": "(coordinates 2878, 349, 2708)",
-"npc_about": "NPC\nNot to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant.\nSno is an NPC located at Snowcap Island. They can be found on south-west side of the mountain under the tree. As well as being an NPC, Sno is also one of the developers for the game.\nSno also can be found Underground Music Venue while sitting on the barrel next to Fayelie NPC."
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
 },
 "Sno's Shenanigans": {
 "npc": "Sno",
@@ -74484,8 +74497,8 @@
 "steps": [
 "Find the Tiki Mask Sno asked for [tasks: Bring a Tiki Mask to Sno]"
 ],
-"gps": "(coordinates 2878, 349, 2708)",
-"npc_about": "NPC\nNot to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant.\nSno is an NPC located at Snowcap Island. They can be found on south-west side of the mountain under the tree. As well as being an NPC, Sno is also one of the developers for the game.\nSno also can be found Underground Music Venue while sitting on the barrel next to Fayelie NPC."
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
 },
 "Sno's Shenanigans (Sno)": {
 "npc": "Sno",
@@ -74493,8 +74506,8 @@
 "steps": [
 "Find the Sandslasher Sno asked for [tasks: Bring a Sandslasher to Sno.]"
 ],
-"gps": "(coordinates 2878, 349, 2708)",
-"npc_about": "NPC\nNot to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant.\nSno is an NPC located at Snowcap Island. They can be found on south-west side of the mountain under the tree. As well as being an NPC, Sno is also one of the developers for the game.\nSno also can be found Underground Music Venue while sitting on the barrel next to Fayelie NPC."
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
 },
 "Fischmas Snowball Sam": {
 "npc": "Snowball Sam",
@@ -75817,6 +75830,73 @@
 "\"Hehehe! You want a real goblin stick? You gotta run the gauntlet first! No slackers allowed!\" [tasks: Complete 3 Goblin quests of Normal difficulty or higher; Bring 10 of any Witch's Ingredients to the Youngster Goblin; Obtain a Boglin Skull for Youngster Goblin; Obtain a Boglin Twig for Youngster Goblin; Obtain a Boglin Wraps for Youngster Goblin]"
 ],
 "npc_about": "NPC\nYoungster Goblin was an NPC located at Caustic Hallow. They could be found near Gumshoe Gus."
+},
+"Fischmas 2026: Ginger Grandpa": {
+"npc": "Ginger Grandpa",
+"where": "",
+"steps": [
+" [tasks: Obtain 1 Ginger Snapper for Ginger Grandpa]"
+],
+"npc_about": "Ginger Grandpa is an NPC located at Gingerbread Town. They can be found on the right side of the train station.",
+"notes": "- -->"
+},
+"Fischmas 2026: Lumberjack Larch": {
+"npc": "Lumberjack Larch",
+"where": "",
+"steps": [
+" [tasks: Obtain 3 Christmas Tree Trout for Lumberjack Larch]"
+],
+"npc_about": "Lumberjack Larch is an NPC located at Tinsel Timberlands. They can be found standing next to the campfire."
+},
+"Nevermoor: Dead of Night": {
+"npc": "Yorick",
+"where": "",
+"steps": [
+"Witness the nights Yorick once saw, and return the heirlooms they leave behind. [tasks: Witness a Moonlit Mirage; Catch and return 1 Moonfish; Witness a Blue Moon; Catch and return one Moon Idol; Witness Absolute Darkness in The Depths]",
+"Talk to Yorick."
+],
+"npc_about": "Yorick is an NPC located at Nevermoor.",
+"notes": "- -->"
+},
+"Nevermoor: Art Imitates Art": {
+"npc": "Yorick",
+"where": "",
+"steps": [
+"Solve Yorick's riddles and return what each one describes. [tasks: \"No more; and by a sleep to say we end, The heart-ache and the thousand natural shocks, That flesh is heir to.\"; \"Neither a borrower nor a lender be, For loan oft loses both itself and friend\"; \"Goodnight, sweet prince, And flights of angels sing thee to thy rest!\"; \"Alas, poor Yorick! I knew him, Horatio. A fellow of infinite jest, of most excellent fancy.\"]",
+"Talk to Yorick."
+],
+"npc_about": "Yorick is an NPC located at Nevermoor.",
+"notes": "- -->"
+},
+"Nevermoor: The Light That Seeps Through": {
+"npc": "Yorick",
+"where": "",
+"steps": [
+"Show Yorick how the light has changed with Nevermoor Chunks carrying ten different mutations. [tasks: Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk; Catch and return 1 Nevermoor Chunk]",
+"Talk to Yorick."
+],
+"npc_about": "Yorick is an NPC located at Nevermoor.",
+"notes": "- -->"
+},
+"Nevermoor: Orchestra of Icy Hierarchy": {
+"npc": "Yorick",
+"where": "",
+"steps": [
+"Fill Yorick's quiet world with an orchestra of the fish his riddles describe. [tasks: \"Mistaken for a frozen gemstone, which shines bright under the oath of the night. Lend its willingness to the cosmos, so it may glitter fully like a star.\"; \"Crescent moons pattern its body, bless its devotion with further insight.\"; \"Like its airborne cousins, it too knocked on a chamber door. None the less hollow was the expression, Nevermore.\"; \"A pike left empty, stripped bare by the cold. Return to it, what winter once clothed it in.\"; \"A challenger to the testimony of time, its frigid body a flurry of winter's bite.\"; \"Rich in deep purple cracks, It swims in the essence of relics, enhance it further with greater enrichment.\"; \"Celestial water gardens are its home, although now it's far from it, return it to its wintery bed amongst the moon.\"; \"Etched with ancient ice, its body frost ripples with the shine of starfall.\"; \"Abhorrent by looks and by heart, its many eyes see all but rest none for its gifted with the deathly curse of eternity.\"]",
+"Talk to Yorick."
+],
+"npc_about": "Yorick is an NPC located at Nevermoor.",
+"notes": "- -->"
+},
+"Nevermoor: Layers Beneath": {
+"npc": "Yorick",
+"where": "",
+"steps": [
+"Awaken the challenger sleeping beneath the ice and return it to Yorick. [tasks: \"This challenger lies Deep under water, awakening it needs Volcanic-like Vents that spew hot lava.\"]",
+"Talk to Yorick."
+],
+"npc_about": "Yorick is an NPC located at Nevermoor.",
+"notes": "- -->"
 }
 }
 }

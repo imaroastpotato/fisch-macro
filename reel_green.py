@@ -308,7 +308,9 @@ def read_band(band, cfg, expect_w=None):
             r2 = _read_band_styled(nb, cfg, expect_w)
             if r2 is not None and r2.fish is not None:
                 global LAST_NORM
-                LAST_NORM = (id(band), nb)        # the macro's checks use the corrected picture
+                LAST_NORM = (band, nb)            # the macro's checks use the corrected picture
+                # (kept as the picture itself, not id(band): ids are reused once a picture is
+                # freed, and a later picture could then get this old corrected one)
                 return r2
     return r
 
@@ -318,7 +320,7 @@ LAST_NORM = (None, None)
 
 def checked_band(band):
     """The picture the last reading actually used (brightness-corrected if it was)."""
-    return LAST_NORM[1] if LAST_NORM[0] == id(band) else band
+    return LAST_NORM[1] if LAST_NORM[0] is band else band
 
 
 import os as _os2
@@ -587,7 +589,10 @@ def _read_band(band, cfg, expect_w, ext):
         # through the track can also look green/warm)
         W = expect_w * w
         span = min(spans, key=lambda sp: abs(len(sp) - W))
-        if len(span) > 1.25 * W and not _clean_edges(a, span):
+        if len(span) > 1.25 * W and not _clean_edges(a, span) \
+                and not (ext and _UNIFORM and _uniform_block(a, span, w)):
+            # (Ruinous Oath: the bar widens ~1.5x and turns see-through dark red when the
+            # perfect is lost; one even colour end to end is that wider bar, not scenery)
             # (a span with crisp bar edges at both ends is the real bar that has grown,
             # e.g. Ruinous Oath's bar re-growing after its shrink: keep it whole)
             span = _cut_to_bar(a, span, W)
@@ -705,6 +710,25 @@ def _clean_edges(a, span, need=0.75):
         lo, hi = max(i - 2, 0), min(i + 2, len(s))
         return float(s[lo:hi].max()) if hi > lo else 0.0
     return best(l) >= need and best(r) >= need
+
+
+_UNIFORM = _os.environ.get("RG_UNIFORM", "1") == "1"
+
+
+def _uniform_block(a, span, w):
+    """The span is one even colour from end to end (a bar), not bar + scenery: nearly every
+    column's mean colour is close to the span's median colour, and the columns just outside
+    it are clearly different (so it isn't the whole track tinted)."""
+    cols = a[:, span].mean(axis=0)                      # (n, 3) mean colour per column
+    med = np.median(cols, axis=0)
+    near = (np.abs(cols - med).max(axis=1) <= 16).mean()
+    if near < 0.9:
+        return False
+    out = [x for x in (np.arange(max(span[0] - 12, 0), max(span[0] - 2, 0)),
+                       np.arange(min(span[-1] + 3, w), min(span[-1] + 13, w))) if x.size >= 4]
+    if not out:
+        return False
+    return all(np.abs(a[:, x].mean(axis=(0, 1)) - med).max() >= 14 for x in out)
 
 
 def _cut_to_bar(a, span, W):

@@ -498,17 +498,74 @@ def _where_line(question):
     return f"Fish for {fish[0]} at {v['where']}" + (f", with {bait[0]} bait." if bait else ".")
 
 
+_GET_Q = re.compile(r"\b(how|where)\b.*\b(get|obtain|buy|unlock|craft|find|purchase)\b", re.I)
+_BAIT_Q = re.compile(r"\bbait\b", re.I)
+
+
+def _rod_line(question):
+    """'How do I get the X?' about ONE rod: the wiki's own journal hint, plus the price."""
+    if not _GET_Q.search(question):
+        return None
+    d = guide_ui.data()
+    if _mentions(question, d["fish"], 2):
+        return None
+    rods = _mentions(question, d["rods"], 2)
+    if len(rods) != 1:
+        return None
+    text = re.sub(r"\s+", " ", d["rods"][rods[0]].get("obtain", "")).strip()
+    hint = re.match(r"Journal Hint:\s*(.+?\.)(\s|$)", text)
+    if not hint:
+        return None
+    line = hint.group(1).strip()
+    price = re.search(r"(C\$\s?[\d,]{3,}|[\d,]+ S\$)", text)
+    if price and price.group(1).replace(" ", "") not in line.replace(" ", ""):
+        p = price.group(1).replace(" ", "")
+        num = re.sub(r"[^\d]", "", p)
+        p = f"C${int(num):,}" if p.startswith("C$") and num else p
+        line = line[:-1] + f" ({p})."
+    return f"{rods[0]}: {line}"
+
+
+def _bait_line(question):
+    """'What bait for X?' about ONE fish: its preferred bait from the wiki."""
+    if not _BAIT_Q.search(question):
+        return None
+    d = guide_ui.data()
+    fish = _mentions(question, d["fish"], 2)
+    if len(fish) != 1:
+        return None
+    v = d["fish"][fish[0]]
+    bait = [b for b in v.get("bait", []) if b]
+    if not bait:
+        return f"{fish[0]} has no preferred bait – any bait works" + (f" (found at {v['where']})." if v.get("where") else ".")
+    line = f"Use {bait[0]} bait for {fish[0]}" + (f" (found at {v['where']})." if v.get("where") else ".")
+    about = (v.get("wiki") or {}).get("About", "").lower()
+    if v.get("rarity") == "Extinct" or "no longer be caught" in about or "unobtainable" in about:
+        line += " It can no longer be caught, though."
+    elif v.get("rarity") == "Limited":
+        line += " It's event-only (Limited)."
+    return line
+
+
+def first_line(question):
+    """The answer's first line straight from the wiki, when the question is a simple fact."""
+    for f in (_bait_line, _where_line, _rod_line):
+        try:
+            line = f(question)
+        except Exception:
+            line = None
+        if line:
+            return line
+    return None
+
+
 def ask(question, model="gemma3:12b", url="http://localhost:11434", rod=None, last_fish=None,
         on_text=None, timeout=240):
     """Streams the answer: on_text(piece) for every bit. Returns the whole answer."""
     facts, _ = facts_for(question, rod, last_fish)
     if not facts.strip():
         facts = "(nothing in the wiki data matched this question)"
-    first = None
-    try:
-        first = _where_line(question)
-    except Exception:
-        first = None
+    first = first_line(question)
     if first:
         if on_text:
             on_text(first + "\n")

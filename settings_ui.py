@@ -10,9 +10,9 @@ import tkinter as tk
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PATH = os.path.join(HERE, "config.json")
 
-BG, PANEL, LINE, FG, DIM, FAINT = "#121418", "#1b1e24", "#262a32", "#e8eaee", "#8b919c", "#5d636e"
-ACCENT = "#3ddc84"
-SANS = "Helvetica Neue" if sys.platform == "darwin" else "DejaVu Sans"
+BG, PANEL, LINE, FG, DIM, FAINT = "#231b19", "#30251f", "#3d2f27", "#f6ead8", "#c4ae99", "#8f7a69"
+ACCENT = "#93d69a"                                          # the same cosy colours as the window
+SANS = "Avenir Next" if sys.platform == "darwin" else "DejaVu Sans"
 
 # (key, label, kind, extra, help, needs_restart)
 SECTIONS = [
@@ -54,7 +54,9 @@ SECTIONS = [
     ]),
     ("Look", [
         ("ui_scene", "Fishing animation", "bool", None,
-         "The little stick figure fishing at the bottom of the window. Uses almost no power.", False),
+         "The little cosy fishing scene in the window. Uses almost no power.", False),
+        ("ui_sound", "Sound on a perfect catch", "bool", None,
+         "A soft pop when a fish is caught perfectly.", False),
     ]),
 ]
 
@@ -98,15 +100,15 @@ class SettingsWindow:
         left.pack(side="left", fill="y", anchor="n")
         right.pack(side="left", fill="y", anchor="n")
         for n, (title, items) in enumerate(SECTIONS):
-            box = tk.Frame(left if n == 0 else right, bg=PANEL, padx=14, pady=10)
-            box.pack(fill="x", padx=6, pady=6)
+            box = tk.Frame(left if title in ("Fishing", "Look") else right, bg=PANEL, padx=14, pady=8)
+            box.pack(fill="x", padx=6, pady=5)
             tk.Label(box, text=title, fg=ACCENT, bg=PANEL, font=(SANS, 12, "bold")).grid(
                 row=0, column=0, columnspan=2, sticky="w", pady=(0, 6))
             for i, (key, label, kind, extra, help_, restart) in enumerate(items, start=1):
                 tk.Label(box, text=label + ("  ↻" if restart else ""), fg=FG, bg=PANEL,
                          font=(SANS, 12), anchor="w").grid(row=2 * i - 1, column=0, sticky="w")
                 tk.Label(box, text=help_, fg=FAINT, bg=PANEL, font=(SANS, 10), anchor="w",
-                         wraplength=290, justify="left").grid(row=2 * i, column=0, sticky="w", pady=(0, 6))
+                         wraplength=330, justify="left").grid(row=2 * i, column=0, sticky="w", pady=(0, 3))
                 val = cfg.get(key)
                 if kind == "bool":
                     v = tk.BooleanVar(value=bool(val) if val is not None else key == "auto_update")
@@ -124,7 +126,7 @@ class SettingsWindow:
                 else:
                     v = tk.StringVar(value=str(val if val is not None else extra[0]))
                     e = tk.Entry(box, textvariable=v, width=7, justify="right",
-                                 bg="#0e1014", fg=FG, insertbackground=FG, relief="flat",
+                                 bg="#1a1412", fg=FG, insertbackground=FG, relief="flat",
                                  highlightthickness=1, highlightbackground=LINE)
                     e.grid(row=2 * i - 1, column=1, sticky="e")
                 box.grid_columnconfigure(0, weight=1)
@@ -134,8 +136,14 @@ class SettingsWindow:
         self.msg.pack(anchor="w", padx=18, pady=(6, 0))
         row = tk.Frame(w, bg=BG)
         row.pack(fill="x", padx=18, pady=14)
-        tk.Button(row, text="Save", command=self.save, highlightbackground=BG, width=10).pack(side="right")
-        tk.Button(row, text="Cancel", command=self.close, highlightbackground=BG, width=10).pack(side="right", padx=8)
+        try:
+            from ui import RoundButton
+            RoundButton(row, "Save", self.save, bg="#5f9e6a", fg="#1d2a1f", width=96, height=30,
+                        bold=True).pack(side="right")
+            RoundButton(row, "Cancel", self.close, width=96, height=30).pack(side="right", padx=8)
+        except Exception:
+            tk.Button(row, text="Save", command=self.save, highlightbackground=BG, width=10).pack(side="right")
+            tk.Button(row, text="Cancel", command=self.close, highlightbackground=BG, width=10).pack(side="right", padx=8)
         w.protocol("WM_DELETE_WINDOW", self.close)
         if self.own_root:
             w.mainloop()
@@ -148,7 +156,7 @@ class SettingsWindow:
                 try:
                     num = float(raw)
                 except ValueError:
-                    self.msg.config(text=f"'{raw}' isn't a number", fg="#ff6b6b")
+                    self.msg.config(text=f"'{raw}' isn't a number", fg="#ef8a7a")
                     return
                 lo, hi = extra
                 num = min(max(num, lo), hi)
@@ -162,7 +170,7 @@ class SettingsWindow:
             if self.macro is not None:
                 self.macro.cfg.update(changes)           # live for everything read each time
         self.msg.config(text=("Saved. Restart the macro for the ↻ ones." if restart else "Saved.")
-                        if changes else "Nothing changed.", fg="#3ddc84")
+                        if changes else "Nothing changed.", fg=ACCENT)
         self.win.after(900, self.close)
 
     def close(self):

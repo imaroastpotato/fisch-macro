@@ -22,7 +22,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEEP = {"config.json", "learned.json", "catches.csv", "macro.log", "doctor.txt", "debug", "teach",
-        ".venv", "bigdata", "VERSION.local"}
+        ".venv", "bigdata", "VERSION.local", "history.csv"}
 CODE_EXT = (".py", ".json", ".txt", ".sh", ".command", ".md", "VERSION")
 
 

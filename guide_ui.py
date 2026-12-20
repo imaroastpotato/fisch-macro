@@ -12,10 +12,12 @@ import time
 import tkinter as tk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BG, PANEL, LINE = "#121418", "#1b1e24", "#262a32"
-FG, DIM, FAINT = "#e8eaee", "#8b919c", "#5d636e"
-ACCENT, GOLD, BLUE, PINK = "#3ddc84", "#ffd166", "#6cb6ff", "#ff7eb6"
-SANS = "Helvetica Neue" if sys.platform == "darwin" else "DejaVu Sans"
+BG, PANEL, LINE = "#231b19", "#30251f", "#3d2f27"          # the same cosy colours as the window
+FG, DIM, FAINT = "#f6ead8", "#c4ae99", "#8f7a69"
+ACCENT, GOLD, BLUE, PINK = "#93d69a", "#ffd36b", "#8cc4f0", "#f5a3c2"
+SANS = "Avenir Next" if sys.platform == "darwin" else "DejaVu Sans"
+ROUND = "Arial Rounded MT Bold" if sys.platform == "darwin" else "DejaVu Sans"
+PICK = "#5f9e6a"
 
 RELIC = {"Regular": "Enchant Relic", "Exalted": "Exalted Relic", "Cosmic": "Cosmic Relic",
          "Twisted": "Twisted Relic", "Sovereign": "Sovereign (Keeper's Altar)",
@@ -242,6 +244,32 @@ def _auto_refresh(days=3.0):
         pass
 
 
+def right_now(time_, weather, season="Any"):
+    """Fish you can catch now: their time / weather / season fit (empty in the wiki = any),
+    not extinct / limited / event-only. Returns ([(name, fish)] by value, [(place, n, best)])."""
+    def fits(field, want):
+        if not field or field == "None" or want == "Any":
+            return True
+        return want in [x.strip() for x in field.split(";")]
+    out = []
+    for name, v in data()["fish"].items():
+        where = v.get("where") or ""
+        if not where or v.get("event") or v.get("rarity") in ("Extinct", "Limited", "Special") \
+                or "admin" in where.lower() or "event" in where.lower() or "hunt" in where.lower():
+            continue
+        if fits(v.get("time"), time_) and fits(v.get("weather"), weather) and fits(v.get("season"), season):
+            out.append((name, v))
+    out.sort(key=lambda kv: -(kv[1].get("value") or 0))
+    places = {}
+    for name, v in out:
+        p = places.setdefault("Anywhere" if v["where"] == "Regionless" else v["where"], [0, 0.0, 0.0])
+        p[0] += 1
+        p[1] = max(p[1], v.get("value") or 0)
+        p[2] += v.get("value") or 0
+    best = sorted(((w, n, top, tot) for w, (n, top, tot) in places.items()), key=lambda x: -x[3])
+    return out, [(w, n, top) for w, n, top, _ in best]
+
+
 class GuideWindow:
     def __init__(self, parent=None, macro=None):
         _auto_refresh()
@@ -259,24 +287,41 @@ class GuideWindow:
             return
         head = tk.Frame(w, bg=BG)
         head.pack(fill="x", padx=18, pady=(14, 4))
-        tk.Label(head, text="Guide", bg=BG, fg=FG, font=(SANS, 20, "bold")).pack(side="left")
+        tk.Label(head, text="Guide", bg=BG, fg=FG, font=(ROUND, 20)).pack(side="left")
         tabs = tk.Frame(head, bg=BG)
         tabs.pack(side="right")
         self.tab_btns = {}
-        for key, label in (("rod", "Rod → enchants"), ("fish", "Fish → bait"), ("ask", "Ask ✦")):
-            b = tk.Label(tabs, text=label, bg=PANEL, fg=DIM, padx=12, pady=5, cursor="hand2",
+        for key, label in (("rod", "Rod → enchants"), ("fish", "Fish → bait"), ("now", "Right now"),
+                           ("ask", "Ask ✦")):
+            b = tk.Label(tabs, text=label, bg=PANEL, fg=DIM, padx=8, pady=5, cursor="hand2",
                          font=(SANS, 12))
-            b.pack(side="left", padx=(6, 0))
+            b.pack(side="left", padx=(5, 0))
             b.bind("<ButtonRelease-1>", lambda e, k=key: self.set_tab(k))
             self.tab_btns[key] = b
 
-        box = tk.Frame(w, bg=LINE)
+        box = self.box = tk.Frame(w, bg=LINE)
         box.pack(fill="x", padx=18, pady=(8, 0))
+        # "Right now": pick the in-game time, weather and season (chips), shown only on that tab
+        self.now = {"time": "Day", "weather": "Clear", "season": "Any"}
+        self.now_bar = tk.Frame(w, bg=BG)
+        self.now_chips = {}
+        for field, opts in (("time", ("Day", "Night")),
+                            ("weather", ("Clear", "Rain", "Foggy", "Windy", "Stormy")),
+                            ("season", ("Any", "Spring", "Summer", "Autumn", "Winter"))):
+            row = tk.Frame(self.now_bar, bg=BG)
+            row.pack(anchor="w", pady=2)
+            tk.Label(row, text=field.capitalize(), bg=BG, fg=FAINT, width=8, anchor="w",
+                     font=(SANS, 11)).pack(side="left")
+            for o in opts:
+                b = tk.Label(row, text=o, bg=PANEL, fg=DIM, padx=10, pady=3, cursor="hand2", font=(SANS, 11))
+                b.pack(side="left", padx=(0, 5))
+                b.bind("<ButtonRelease-1>", lambda e, f=field, v=o: self._now_pick(f, v))
+                self.now_chips[(field, o)] = b
         self.q = tk.StringVar()
         self.entry = tk.Entry(box, textvariable=self.q, bg=PANEL, fg=FG, insertbackground=FG,
                               relief="flat", font=(SANS, 15), highlightthickness=0)
         self.entry.pack(fill="x", padx=1, pady=1, ipady=7, ipadx=8)
-        self.sugg = tk.Listbox(w, bg=PANEL, fg=FG, selectbackground="#2d6a4f", relief="flat",
+        self.sugg = tk.Listbox(w, bg=PANEL, fg=FG, selectbackground=PICK, relief="flat",
                                highlightthickness=0, font=(SANS, 13), height=6, activestyle="none")
         self.q.trace_add("write", lambda *a: self._suggest())
         self.entry.bind("<Return>", lambda e: self._ask() if self.tab == "ask" else self._pick_first())
@@ -288,7 +333,7 @@ class GuideWindow:
                            padx=4, pady=6, font=(SANS, 13), cursor="arrow", spacing1=2, spacing3=2)
         self.out.pack(fill="both", expand=True, padx=16, pady=(10, 4))
         t = self.out
-        t.tag_configure("h1", font=(SANS, 19, "bold"), spacing1=4, spacing3=2)
+        t.tag_configure("h1", font=(ROUND, 19), spacing1=4, spacing3=2)
         t.tag_configure("h2", font=(SANS, 14, "bold"), foreground=ACCENT, spacing1=14, spacing3=4)
         t.tag_configure("kind", font=(SANS, 11, "bold"), foreground=GOLD, spacing1=10)
         t.tag_configure("combo", font=(SANS, 16, "bold"), foreground=FG)
@@ -326,8 +371,17 @@ class GuideWindow:
     def set_tab(self, key):
         self.tab = key
         for k, b in self.tab_btns.items():
-            b.config(bg="#2d6a4f" if k == key else PANEL, fg=FG if k == key else DIM)
+            b.config(bg=PICK if k == key else PANEL, fg="#1d2a1f" if k == key else DIM)
         start = None
+        if key == "now":
+            self.q.set("")
+            self._hide_sugg()
+            self.box.pack_forget()
+            self.now_bar.pack(fill="x", padx=18, pady=(8, 0), before=self.out)
+            return self._now_show()
+        self.now_bar.pack_forget()
+        if not self.box.winfo_ismapped():
+            self.box.pack(fill="x", padx=18, pady=(8, 0), before=self.out)
         if key == "ask":
             self.q.set("")
             self._hide_sugg()
@@ -399,6 +453,40 @@ class GuideWindow:
             except Exception:
                 c = {}
         return c.get("ollama_model", "gemma3:12b"), c.get("ollama_url", "http://localhost:11434")
+
+    def _now_pick(self, field, value):
+        self.now[field] = value
+        self._now_show()
+
+    def _now_show(self):
+        for (f, o), b in self.now_chips.items():
+            on = self.now[f] == o
+            b.config(bg=PICK if on else PANEL, fg="#1d2a1f" if on else DIM)
+        fish, places = right_now(self.now["time"], self.now["weather"], self.now["season"])
+        t = self.out
+        t.config(state="normal")
+        t.delete("1.0", "end")
+        cond = f"{self.now['time'].lower()}, {self.now['weather'].lower()}" + (
+            f", {self.now['season'].lower()}" if self.now["season"] != "Any" else "")
+        t.insert("end", "Best fish right now\n", "h1")
+        t.insert("end", f"Most valuable fish you can catch in these conditions ({cond}). Pick what the "
+                        f"game shows at the top of your screen.\n", "dim")
+        t.insert("end", "Best places\n", "h2")
+        for where, n, top in places[:5]:
+            t.insert("end", f"   {where}", "ename")
+            t.insert("end", f"   {n} fish, up to C${top:,.0f} each\n", "dim")
+        t.insert("end", "Top fish\n", "h2")
+        for name, v in fish[:14]:
+            t.insert("end", "   " + name, "r_" + v.get("rarity", "") if v.get("rarity") in RARITY_COL else "ename")
+            bait = [b for b in v.get("bait", []) if b]
+            where = "anywhere" if v.get("where") == "Regionless" else v.get("where", "")
+            t.insert("end", f"   {where}" + (f" · {bait[0]} bait" if bait else "") +
+                     f" · C${v.get('value') or 0:,.0f}\n", "dim")
+        if not fish:
+            t.insert("end", "   Nothing in the wiki matches all of these – try Any season.\n", "dim")
+        t.insert("end", "\nValues are the wiki's base price; bigger fish sell for more. Event and extinct "
+                        "fish are left out.", "tip")
+        t.config(state="disabled")
 
     def _ask_welcome(self):
         t = self.out
