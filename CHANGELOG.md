@@ -4,6 +4,20 @@ Version numbers work like Minecraft's: **major.minor.patch**. The middle number 
 something new is added, the last one for small fixes. The version is shown at the bottom of
 the macro's window (e.g. `v1.4.0`).
 
+## 1.4.1 (not released yet)
+- If an update ever fails to start on your Mac, the next start puts the previous version back
+  by itself, tells you, and waits for the next update.
+- Every release is now checked by an automatic test suite first (reels, Black Fairy SHIFT,
+  updates, the tuning file, the Guide).
+- Guide, Ask tab: "Where can I catch …?" now starts with the place and the right bait straight
+  from the wiki (the small AI model sometimes named a wrong bait, or the rod as the bait), and
+  says when a fish can no longer be caught.
+- Guide: 276 bits of leftover wiki page code ("<!--") removed from rod, fish and bait texts.
+- New: a little fishing animation at the bottom of the window. A stick figure casts, the bobber
+  shakes on a bite, a fish gets hooked and reeled in, and jumps into their hands on a catch
+  (gold "+1 perfect!"); the line snaps on a lost fish. Settings > Look > Fishing animation turns
+  it off. Tested: no slowdown of the fish reading.
+
 ## 1.4.0
 - The macro checks for updates every time it starts, however you start it (app, Start
   command or run.sh), installs them and restarts itself. Your settings are kept.

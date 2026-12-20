@@ -473,17 +473,58 @@ def quick_facts(question, rod=None):
     return lines
 
 
+_WHERE_Q = re.compile(r"\bwhere\b.*\b(catch|find|get|fish)\b|\bhow (do|can) i (catch|get|find)\b", re.I)
+
+
+def _where_line(question):
+    """'Where can I catch X?' about ONE fish: the first line comes straight from the wiki data
+    (place + preferred bait), so a small model can't pick a wrong bait or the rod as bait."""
+    if not _WHERE_Q.search(question):
+        return None
+    d = guide_ui.data()
+    fish = _mentions(question, d["fish"], 2)
+    if len(fish) != 1:
+        return None
+    v = d["fish"][fish[0]]
+    if not v.get("where"):
+        return None
+    bait = [b for b in v.get("bait", []) if b]
+    about = (v.get("wiki") or {}).get("About", "").lower()
+    with_bait = f" with {bait[0]} bait." if bait else "."
+    if v.get("rarity") == "Extinct" or "no longer be caught" in about or "unobtainable" in about:
+        return f"{fish[0]} can no longer be caught ({v.get('rarity') or 'unobtainable'}); it was found at {v['where']}" + with_bait
+    if v.get("rarity") == "Limited":
+        return f"{fish[0]} is an event-only (Limited) fish, found at {v['where']}" + with_bait
+    return f"Fish for {fish[0]} at {v['where']}" + (f", with {bait[0]} bait." if bait else ".")
+
+
 def ask(question, model="gemma3:12b", url="http://localhost:11434", rod=None, last_fish=None,
         on_text=None, timeout=240):
     """Streams the answer: on_text(piece) for every bit. Returns the whole answer."""
     facts, _ = facts_for(question, rod, last_fish)
     if not facts.strip():
         facts = "(nothing in the wiki data matched this question)"
+    first = None
+    try:
+        first = _where_line(question)
+    except Exception:
+        first = None
+    if first:
+        if on_text:
+            on_text(first + "\n")
+        rest = ask_body(question, facts, model, url, on_text, timeout,
+                        extra=f"\n\nThe first line is already written: \"{first}\". Write ONLY the "
+                              "2-5 bullet points with the reasons (no first line).")
+        return first + "\n" + rest
+    return ask_body(question, facts, model, url, on_text, timeout)
+
+
+def ask_body(question, facts, model, url, on_text, timeout, extra=""):
     body = json.dumps({
         "model": model, "stream": True, "think": False, "keep_alive": "2m",
         "options": {"temperature": 0.2, "num_ctx": 8192},
         "messages": [{"role": "system", "content": SYSTEM},
-                     {"role": "user", "content": f"FACTS:\n{facts}\n\nQUESTION: {question}"}],
+                     {"role": "user", "content": f"FACTS:\n{facts}\n\nQUESTION: {question}{extra}"}],
     }).encode()
     req = urllib.request.Request(url.rstrip("/") + "/api/chat", data=body,
                                  headers={"Content-Type": "application/json"})

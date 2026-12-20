@@ -54,6 +54,7 @@ DEBUG_DIR = os.path.join(HERE, "debug")
 LOG_PATH = os.path.join(HERE, "macro.log")
 
 DEFAULTS = {
+    "ui_scene": True,             # the little fishing animation in the status window
     # --- casting ---
     "cast_hold": 0.25,            # seconds to hold the cast click (auto-lengthens after misses)
     # --- shaking ---
@@ -2448,6 +2449,11 @@ def main():
         log.exception("new status window failed - using the classic one")
         ui = Overlay(macro)
     start_hotkeys(macro)
+    try:                                  # the window is up: a fresh update works on this Mac
+        import update
+        ui.root.after(3000, update.trial_ok)
+    except Exception:
+        pass
     threading.Thread(target=macro.run, daemon=True).start()
     log.info("ready – AI supervisor: %s – press F6 to start", macro.brain.status)
     if "--start" in sys.argv:            # restart without anyone at the keyboard

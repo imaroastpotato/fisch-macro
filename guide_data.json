@@ -1245,7 +1245,7 @@
 "alt": ""
 }
 ],
-"obtain": "Journal Hint: Obtained from Luka.\nThe Brother's Rod was a reward for completing the The Lost Brother quest located at Isle of New Beginnings. ((coordinates -251, 79, -415))\n<!--"
+"obtain": "Journal Hint: Obtained from Luka.\nThe Brother's Rod was a reward for completing the The Lost Brother quest located at Isle of New Beginnings. ((coordinates -251, 79, -415))"
 },
 "Buddy Bond Rod": {
 "builds": [
@@ -2739,7 +2739,7 @@
 "alt": "Divine if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Purchasable during the Snowstorm admin event.\nThe Frostbane Rod can be found near Frigid Cavern's entrance bridge to Frigid Cavern camp. The rod can be purchased at coordinates (coordinates 19897, 637, 5728) during a Snowstorm or Icestorm admin event.\nLocation Context Frostbane Rod Frigid Cavern.png|Location context \n<!--"
+"obtain": "Journal Hint: Purchasable during the Snowstorm admin event.\nThe Frostbane Rod can be found near Frigid Cavern's entrance bridge to Frigid Cavern camp. The rod can be purchased at coordinates (coordinates 19897, 637, 5728) during a Snowstorm or Icestorm admin event.\nLocation Context Frostbane Rod Frigid Cavern.png|Location context"
 },
 "Frostfire Rod": {
 "builds": [
@@ -3109,7 +3109,7 @@
 "alt": "Abyssal if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Katana Rod can be purchased for C$1,000,000 from the Silver Scalper.\n<!--"
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Katana Rod can be purchased for C$1,000,000 from the Silver Scalper."
 },
 "Kings Rod": {
 "builds": [
@@ -4850,7 +4850,7 @@
 "alt": "Abyssal if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from Fisch Toy Codes.\nThe Rose Rend can be obtained from Legendary Redeemable merch codes, which are obtainable from purchasing Fisch Plushies (4 and 8 inch). \n<!--"
+"obtain": "Journal Hint: Obtained from Fisch Toy Codes.\nThe Rose Rend can be obtained from Legendary Redeemable merch codes, which are obtainable from purchasing Fisch Plushies (4 and 8 inch)."
 },
 "Rose Rod": {
 "builds": [
@@ -4963,7 +4963,7 @@
 "alt": "Hunter if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Corruption admin event.\nThe Sanguine Spire can be purchased from the Underground Music Venue during the Corruption admin event for C$10000000 ((coordinates 2024, -644, 2485)).\n<!--"
+"obtain": "Journal Hint: Obtainable during Corruption admin event.\nThe Sanguine Spire can be purchased from the Underground Music Venue during the Corruption admin event for C$10000000 ((coordinates 2024, -644, 2485))."
 },
 "Santa's Miracle Rod": {
 "builds": [
@@ -5006,7 +5006,7 @@
 "alt": "Abyssal if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from Fisch Toy Codes.\nThe Scarlet Ravager can be obtained from Exotic Redeemable merch codes, which are obtainable from purchasing Fisch Plushies (4 and 8 inch). \n<!--"
+"obtain": "Journal Hint: Obtained from Fisch Toy Codes.\nThe Scarlet Ravager can be obtained from Exotic Redeemable merch codes, which are obtainable from purchasing Fisch Plushies (4 and 8 inch)."
 },
 "Scarlet Spincaster Rod": {
 "builds": [
@@ -5255,7 +5255,7 @@
 "alt": "Controlled if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Craftable at the Ancient Archives at Level 500.\nThe Spiritbinder can be crafted by using the Crafting anvil located inside the Ancient Archives:\nSea Mine = 2\nObtaining the Spiritbinder rewards 2,500 XP in the Rod Journal.\n<!--"
+"obtain": "Journal Hint: Craftable at the Ancient Archives at Level 500.\nThe Spiritbinder can be crafted by using the Crafting anvil located inside the Ancient Archives:\nSea Mine = 2\nObtaining the Spiritbinder rewards 2,500 XP in the Rod Journal."
 },
 "Splitbranch Twig": {
 "builds": [
@@ -6264,6 +6264,10 @@
 }
 ],
 "obtain": "Journal Hint: Purchasable at Zeus's Sanctuary after reaching Level 250.\nThe Zeus Rod can be purchased for C$500,000 after Level 250 behind the locked door of the Zeus Trial, within the Zeus's Sanctuary. It will require the player to have completed both puzzles to get an 8-digit code to unlock the main door, where the Zeus Rod is located.\nLocation Context Zeus Rod.png|Location context"
+},
+"Gemstone Rod": {
+"builds": [],
+"obtain": "Journal Hint: Crafted at Ancient Archives after helping the Frost-Born Smith.\nObtaining the Gemstone Rod rewards 5000 in the Rod Journal. \n(To be added.)"
 }
 },
 "baits": {
@@ -7012,7 +7016,7 @@
 "lure": 35.0,
 "resilience": 5.0,
 "ability": "50% chance for Marshmallow\n+5% Progress Speed",
-"from": "Codes · <!--crate name,  blank if not from crates-->"
+"from": "Codes"
 },
 "Meteor": {
 "rarity": "Limited",
@@ -7390,7 +7394,7 @@
 "lure": 15.0,
 "resilience": 65.0,
 "ability": "+5% Progress Speed",
-"from": "Oliver's Quest, Codes · <!--crate name,  blank if not from crates-->"
+"from": "Oliver's Quest, Codes"
 },
 "Toxic Jelly Core": {
 "rarity": "Legendary",
@@ -8017,7 +8021,7 @@
 "wiki": {
 "About": "Abyssborn Monstrosity is a Secret fish found in the Cursed Isle, and formerly in The Cursed Shores.",
 "Description": "Bestiary Entry: A colossal terror birthed from the abyss’s cruel heart.",
-"Obtainment": "Bestiary Hint: It rises where the void claims all.\n<!--",
+"Obtainment": "Bestiary Hint: It rises where the void claims all.",
 "Gameplay Notes": "-->",
 "Catch Quips": "AN ABYSSBORN MONSTROSITY?! / BORN OF THE VOID! / MONSTER OF ETERNITY!"
 }
@@ -8286,7 +8290,7 @@
 "wiki": {
 "About": "Aetherfin is a Divine Secret fish found rarely at Roslit Bay.",
 "Description": "Bestiary Entry: A surreal form of manta ray; an extremely rare and unknown catch...",
-"Obtainment": "The Aetherfin can be obtained from fishing in Roslit Bay at a fixed 1/10,000 (0.01%) chance.\n<!--",
+"Obtainment": "The Aetherfin can be obtained from fishing in Roslit Bay at a fixed 1/10,000 (0.01%) chance.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -9281,7 +9285,7 @@
 "wiki": {
 "About": "Ancient Orca is a Secret fish found during the Albine Orca Migration event in the Ocean.",
 "Description": "Bestiary Entry: A rare orca, tend to migrate from time to time.",
-"Obtainment": "Bestiary Hint: Search the ocean for migrating orcas\nDuring the Albine Orca Migration event, the area where the Ancient Orca may be caught will be marked on the Radar. There will also be a path of blue arrows indicating the path the Ancient Orca's will migrate, regardless of whether the user has a Radar enabled.\n<!--",
+"Obtainment": "Bestiary Hint: Search the ocean for migrating orcas\nDuring the Albine Orca Migration event, the area where the Ancient Orca may be caught will be marked on the Radar. There will also be a path of blue arrows indicating the path the Ancient Orca's will migrate, regardless of whether the user has a Radar enabled.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Ancient Orca! IMPOSSIBLE! / The tide bows to its eternal majesty!",
 "Trivia": "- Catching an Ancient Orca will award the player the 'Sea Whisperer' Title."
@@ -9644,7 +9648,6 @@
 "wiki": {
 "About": "Event-only fish (Apex Leviathan).\nApex Leviathan is an Extinct fish found in the Open Ocean during Apex Fish Hunts.",
 "Description": "Bestiary Entry: A shadowed serpent of the abyss, vast and coiling, its pale eyes pierce the darkness as it swallows ships whole.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "An APEX LEVIATHAN!?!?! / I CAN'T BELIEVE IT! / IT WAS REAL?!"
 }
@@ -10000,7 +10003,6 @@
 "wiki": {
 "About": "Ashclaw is an Apex fish found in Roslit Volcano during Eruptions.",
 "Description": "Bestiary Entry: Born from magma and fury, the Ashclaw scuttles through the lowest point of lava within Roslit Bay's volcano. Its shell burns with the heat of a thousand eruptions, and its claws leave trails of ember wherever it walks.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "I SAVED US FROM THE ERUPTION!!! / VOLCANIC CRAB!!! / HOT HOT HOT! / MR. CR-... GIANT CRAB!"
 }
@@ -10033,7 +10035,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nAshcloud Archerfish is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: The guardian of Ashfall, wreathing in plumes of smoke and flickering embers. With masterful precision, the Ashcloud Archerfish shoots scorching lava at its targets with ferocious intent. Nothing is left behind...",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "HOT HOT HOT!!! / IT'S HUGE! / STILL DRIPPING LAVA! / WHAT IS IT AIMING FOR!? / THE ASHCLOUD ARCHERFISH?!? / THE LEGEND IS TRUE!"
 }
@@ -10685,7 +10687,7 @@
 "wiki": {
 "About": "Baby Bloop Fish is an Exotic fish found during a Baby Bloop Fish Hunt, in Bloop Cosmetic Crate, and various Admin Events.",
 "Description": "Bestiary Entry: Potentially cute, likely dangerous!",
-"Obtainment": "The Baby Bloop Fish can be obtained from a Bloop Cosmetic Crate at a 10% chance.\nThe Baby Bloop Fish can be also caught from Baby Bloop Fish Hunts.\n<!--",
+"Obtainment": "The Baby Bloop Fish can be obtained from a Bloop Cosmetic Crate at a 10% chance.\nThe Baby Bloop Fish can be also caught from Baby Bloop Fish Hunts.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A BABY BLOOP FISH!?!?! / BLOOP! / CUTE!"
 }
@@ -10935,7 +10937,7 @@
 "wiki": {
 "About": "Baby Pond Emperor is an Exotic fish found in Snowcap Island.",
 "Description": "Bestiary Entry: It's a mini Pond Emperor!",
-"Obtainment": "Bestiary Hint: Found in Snowcap Pond.\n<!--",
+"Obtainment": "Bestiary Hint: Found in Snowcap Pond.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah! a Baby Pond Emperor! / A Baby Pond Emperor..? / It's so cute!",
 "Trivia": "- The shiny variant will play a squeaking noise when interacted with."
@@ -11092,7 +11094,6 @@
 "wiki": {
 "About": "Banana is a Secret fish found in the Ancient Isle.",
 "Description": "Bestiary Entry: A simple banana, rich in potassium. How did it get in the water?",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A BANANA!! / I CAUGHT A BANANA! / A Banana!",
 "Trivia": "- The Shiny variant of the Banana is a reference to the dancing banana from the 'Peanut Butter Jelly Time' flash animation. \n  - When interacted with, it plays a short snippet of the song used in the meme."
@@ -12059,7 +12060,6 @@
 "wiki": {
 "About": "Beluga is an Apex fish found in the Ocean during Narwhal Hunts.",
 "Description": "Bestiary Entry: A sociable white whale with a rounded forehead, typically known for its vocal chirps and playful personality.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A BELUGA!?! / THIS ONE'S VOCAL! / SILLY WHITE WHALE!"
 }
@@ -12941,7 +12941,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nBlack Grouper is an Extinct fish found in Gilded Arch.",
 "Description": "Bestiary Entry: A shadowy behemoth lurking in wintry depths.",
-"Obtainment": "Bestiary Hint: Lurks in waters favored by pirates.\nThe Black Grouper went extinct during the Continental Drift and can no longer be obtained outside of trading or purchases from the Aquarium.\n<!--",
+"Obtainment": "Bestiary Hint: Lurks in waters favored by pirates.\nThe Black Grouper went extinct during the Continental Drift and can no longer be obtained outside of trading or purchases from the Aquarium.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A BLACK GROUPER! / SHADOW OF THE SEA! / MYSTERIOUS GIANT!"
 }
@@ -13107,7 +13107,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nBlack Veil Ray is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -13593,7 +13592,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nBlistered Eel is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: Despite blistering skin, the Blistered Eel is capable of withstanding extreme temperatures.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, a Blistered Eel! / It comes cooked! / It's well done! / Could use skin care..."
 }
@@ -13659,7 +13658,6 @@
 "wiki": {
 "About": "Blobfish is an Exotic fish found in the Ocean.",
 "Description": "Bestiary Entry: A blobfish is a bottom-dwelling fish that lives in deep waters, with a unique, squishy structure that helps it float effortlessly without expending much energy. Makes for a great best friend!",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A BLOBFISH!!!!!!! / Slimey! / blobbed / Cute! / silly little blob. / Turn that frown upside-down! / Could use a cleaning... / SQUISH!"
 }
@@ -14238,7 +14236,7 @@
 "wiki": {
 "About": "Blue Whale is an Exotic fish found during the Blue Whale Migration event in the Ocean.",
 "Description": "Bestiary Entry: A massive whale, often seen in cold waters during feeding season.",
-"Obtainment": "Bestiary Hint: Known for its rarity and immense size, only the keenest eyes will spot it.\nDuring the Blue Whale Migration event, the area where the Whale may be caught will be marked on the Fish Radar. There will also be a path of blue arrows indicating the path the Whales will migrate, regardless of whether the user has a Fish Radar enabled.\n<!--",
+"Obtainment": "Bestiary Hint: Known for its rarity and immense size, only the keenest eyes will spot it.\nDuring the Blue Whale Migration event, the area where the Whale may be caught will be marked on the Fish Radar. There will also be a path of blue arrows indicating the path the Whales will migrate, regardless of whether the user has a Fish Radar enabled.",
 "Gameplay Notes": "-->",
 "Catch Quips": "BLUE WHALE! / PRETTY BLUE! / I'll need a line replacement! / Extra large!"
 }
@@ -14836,7 +14834,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nBone Lanternfish is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -15083,7 +15080,7 @@
 "wiki": {
 "About": "Boots is an Exotic fish found in the Ocean.",
 "Description": "Bestiary Entry: Boots",
-"Obtainment": "Bestiary Hint: Dr. Crookspine might know what to do with this.\n<!--",
+"Obtainment": "Bestiary Hint: Dr. Crookspine might know what to do with this.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Cool / Found the other one!"
 }
@@ -15183,7 +15180,7 @@
 "wiki": {
 "About": "Boulder is a Divine Secret fish found rarely in Keepers Altar.",
 "Description": "Bestiary Entry: It’s not a boulder, it’s a-... Nevermind.",
-"Obtainment": "The Boulder can be obtained in Keepers Altar at a fixed 1/1,000,000 (0.0001%) chance.\n<!--",
+"Obtainment": "The Boulder can be obtained in Keepers Altar at a fixed 1/1,000,000 (0.0001%) chance.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -16170,7 +16167,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nBurnt Betta is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: With fierce intent, the Burnt Betta thrives in molten lava.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, a Burnt Betta! / How can it survive? / Crispy!"
 }
@@ -17300,7 +17297,7 @@
 "wiki": {
 "About": "Cataclysm Carp is a Divine Secret fish found rarely in Moosewood.",
 "Description": "Bestiary Entry: A carp infested with pure evil!",
-"Obtainment": "The Cataclysm Carp can be obtained from fishing in Moosewood at a 1/10,000 (0.01%) chance.\n<!--",
+"Obtainment": "The Cataclysm Carp can be obtained from fishing in Moosewood at a 1/10,000 (0.01%) chance.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -18937,7 +18934,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nCinder Carp is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: Despite its small size, the Cinder Carp packs incomprehensible heat.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, a Cinder Carp! / I think it's still smoking? / It's glowing! / Everlasting heat!"
 }
@@ -22214,7 +22211,7 @@
 "wiki": {
 "About": "Crowned Anglerfish is an Exotic fish found in the Abyssal Zenith of Mariana's Veil.",
 "Description": "Bestiary Entry: A monstrous kraken-like anglerfish, with a crown shaped lure and teeth sharper than excalibur. It is said to be the ruler of the abyss.",
-"Obtainment": "Bestiary Hint: ???\n<!--",
+"Obtainment": "Bestiary Hint: ???",
 "Gameplay Notes": "-->",
 "Catch Quips": "THE CROWNED ANGLERFISH!?! / THE ABYSSAL KING! / SPOOKY KRAKEN!?"
 }
@@ -22313,7 +22310,7 @@
 "wiki": {
 "About": "Crustal Colossus is a Divine Secret fish found rarely at Sunstone Island.",
 "Description": "Bestiary Entry: An absolutely colossal crab known for being absolutely destructive; yet surprisingly passive to most creatures.",
-"Obtainment": "The Crustal Colossus can be obtained from fishing in Sunstone Island at a fixed 1/15,000 (0.00667%) chance.\n<!--",
+"Obtainment": "The Crustal Colossus can be obtained from fishing in Sunstone Island at a fixed 1/15,000 (0.00667%) chance.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -22406,7 +22403,7 @@
 "wiki": {
 "About": "Cryoskin is a Common fish found in the Challenger's Deep of Mariana's Veil.",
 "Description": "Bestiary Entry: Cyroskin... Used to craft something?",
-"Obtainment": "Bestiary Hint: Its pretty\n<!--",
+"Obtainment": "Bestiary Hint: Its pretty",
 "Gameplay Notes": "-->",
 "Catch Quips": "Thats pretty"
 }
@@ -22718,7 +22715,7 @@
 "wiki": {
 "About": "Crystallized Seadragon is an Exotic fish found in the Calm Zone of Mariana's Veil.",
 "Description": "Bestiary Entry: A majestic, dragon-like creature with crystal scales that shimmer in the light. It is said to be the guardian of the Calm Zone.",
-"Obtainment": "Bestiary Hint: Appears during the calmest days, when the wind is strong.\n<!--",
+"Obtainment": "Bestiary Hint: Appears during the calmest days, when the wind is strong.",
 "Gameplay Notes": "-->",
 "Catch Quips": "THE CRYSTALLIZED SEADRAGON!?! / PRETTY COLORS! / CRYSTAL KRAKEN!?"
 }
@@ -24524,7 +24521,7 @@
 "wiki": {
 "About": "Event-only fish (Secret Storm).\nDogefin is a Special fish found during the Secret Storm Admin Event, and formerly in the Open Ocean.",
 "Description": "Bestiary Entry: hapapa.. hapa patata",
-"Obtainment": "Bestiary Hint: 🐶?\n<!--",
+"Obtainment": "Bestiary Hint: 🐶?",
 "Gameplay Notes": "-->",
 "Catch Quips": "woof woof / bark bark",
 "Trivia": "- Its name and appearance are a reference to Kabosu the Shiba Inu, best known as the originator of the Doge (meme).\n- Its bestiary entry references the Dog of Wisdom."
@@ -25273,7 +25270,7 @@
 "Obtainment": "Bestiary Hint: ???\nDune Relic can be obtained from the following sources:\n- Completing Paleontologist Petri quest (Repeatable)\n- Rod Of The Exalted One Exalted Guardian mastery passive at a 0.48% chance",
 "Usage": "Dune relics can be used at the Keepers Altar to enchant a rod with the Dune Secondary Enchantment.\nThe Dune Enchantment provides the following effects:\n- +inf Max KG\n- Allows fishing in Drylands Sand\n- 5% chance to duplicate with Dune",
 "Catch Quips": "Woah.. a Dune Relic?? / A Dune Relic!! / I caught a Dune Relic! / Like the movie?",
-"Gameplay Notes": "- While Dune Relic is part of the Drylands Bestiary, it is not required to complete it.\n<!--",
+"Gameplay Notes": "- While Dune Relic is part of the Drylands Bestiary, it is not required to complete it.",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
 },
@@ -26155,7 +26152,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nEmber Catfish is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: A faintly glowing body with whiskers that spark indefinitely, the Ember Catfish is a peculiar fish.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, an Ember Catfish! / Why isn't it purring? / Smoldering! / A little fire hazard!"
 }
@@ -27259,7 +27256,7 @@
 "wiki": {
 "About": "Event-only fish (Crates (Admin Event), HEAVENLY SPARKLES, MADNESS, Tidefall Resurgence).\nFischipedia Accurate Pickle is a Special fish found in any body of water during the HEAVENLY SPARKLES and MADNESS Admin Events.",
 "Description": "Bestiary Entry: Just as WoozyNate intended.",
-"Obtainment": "Fischipedia Accurate Pickle has a chance to be obtained from the following Crates:\n- Admin Fish Barrel\n<!--",
+"Obtainment": "Fischipedia Accurate Pickle has a chance to be obtained from the following Crates:\n- Admin Fish Barrel",
 "Gameplay Notes": "-->",
 "Catch Quips": "SO BRIGHT!",
 "Trivia": "- When interacting with the equipped Fischipedia Accurate Pickle, its iconic line \"IM PICKLE RICK!!\" is played.\n- Fischipedia Accurate Pickle is a reference to this wiki, Fischipedia."
@@ -32639,7 +32636,7 @@
 "wiki": {
 "About": "Great Goldcursed Shark is a Secret fish found in Castaway Cliffs.",
 "Description": "Bestiary Entry: A golden titan shrouded in ancient mystery.",
-"Obtainment": "Bestiary Hint: Lurks in waters favored by pirates.\n<!--",
+"Obtainment": "Bestiary Hint: Lurks in waters favored by pirates.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A GREAT GOLDCURSED SHARK! / LEGEND OF THE DEEP! / GOLDEN TERROR!"
 }
@@ -33529,7 +33526,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nHarbinger Koi is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -34236,7 +34232,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nHexeye Snapper is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -36177,7 +36172,7 @@
 "wiki": {
 "About": "Inferno Hide is a Common fish found in Volcanic Vents of Mariana's Veil.",
 "Description": "Bestiary Entry: Inferno Hide.. Used to craft something?",
-"Obtainment": "Bestiary Hint: Its pretty\n<!--",
+"Obtainment": "Bestiary Hint: Its pretty",
 "Gameplay Notes": "-->",
 "Catch Quips": "Thats pretty"
 }
@@ -38026,7 +38021,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nLava Lamprey is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: With a resemblance to a lava lamp, the Lava Lamprey has a stylish color scheme. Don't look too close...",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah. a Lava Lamprey! / Pretty! / Straight out of the '60s! / Trippy!"
 }
@@ -38785,7 +38780,7 @@
 "Description": "Bestiary Entry: An ancient predator from a forgotten age, the Livyatan prowls the deepest reaches of the ocean in search of colossal prey. Possessing immense strength and a ferocious temperament, it views anything entering its territory as a potential target, showing no hesitation in ramming or mauling boats that cross its path. Its thunderous calls echo across the sea, warning all nearby that a true threat is hunting.",
 "Obtainment": "Bestiary Hint: Spotted rarely after large creatures are caught near the isles.",
 "Catch Quips": "A LIVYATAN! / IT ALMOST ATE MY BOAT!",
-"Gameplay Notes": "- Livyatan has a special \"rampage\" ability during the reeling minigame:\n  - There is a 30% chance per fish movement for the Livyatan to go on a \"rampage\". This ability reduces 20% of the current reeling progress, and shrinks the player's Control bar by 30% for 2.2 seconds. This ability has a cooldown period of 5 seconds after it starts.\n<!--",
+"Gameplay Notes": "- Livyatan has a special \"rampage\" ability during the reeling minigame:\n  - There is a 30% chance per fish movement for the Livyatan to go on a \"rampage\". This ability reduces 20% of the current reeling progress, and shrinks the player's Control bar by 30% for 2.2 seconds. This ability has a cooldown period of 5 seconds after it starts.",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
 },
@@ -39051,7 +39046,6 @@
 "wiki": {
 "About": "Long Pike is a Secret fish found in the Ocean.",
 "Description": "Bestiary Entry: Looooooooooooooooooong Piiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiike",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A Long Pike! / I caught a Long Pike! / Woah! a Long Pike! / LONG PIKE!!! / A Long Pike?! / That's a long Pike!"
 }
@@ -39275,7 +39269,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nLovestorm Eel is a Limited fish found in Lovestorms during the Valentides 1 event.",
 "Description": "Bestiary Entry: A lovely yet dangerous creature, striking with unpredictable ruthlessness. It thrives in a rare storm, leaving chaos behind it as it travels through the waters.",
-"Obtainment": "Bestiary Hint: When the storm rages, the passion approaches.\n<!--",
+"Obtainment": "Bestiary Hint: When the storm rages, the passion approaches.",
 "Gameplay Notes": "-->",
 "Trivia": "- The Lovestorm Eel was far more common when it was a Limited fish.",
 "Catch Quips": "THE LOVE EEL? / ELECTRIC LOVE! / A KISS OF THUNDER! / SHOCKINGLY SWEET!"
@@ -39309,7 +39303,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nLovestorm Eel Supercharged is a Limited fish found in Lovestorms during the Valentides 1 event.",
 "Description": "Bestiary Entry: A Love Eel infused with fury of the tempest, with power beyond comprehension.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "SUPERCHARGED? / UNSTOPPABLE LOVE! / INCARNATE OF THUNDER! / DESTRUCTIVE LOVE!",
 "Trivia": "- The Lovestorm Eel Supercharged was far more common when it was a Limited fish."
@@ -39477,7 +39470,7 @@
 "wiki": {
 "About": "Lumilotl is a Divine Secret fish found rarely in Desolate Deep.",
 "Description": "Bestiary Entry: A beautiful and elegant variant of Axolotl; it seems to have evolved?!",
-"Obtainment": "The Lumilotl can be obtained from fishing in Desolate Deep at a fixed 1/15,000 (0.00667%) chance.\n<!--",
+"Obtainment": "The Lumilotl can be obtained from fishing in Desolate Deep at a fixed 1/15,000 (0.00667%) chance.",
 "Gameplay Notes": "- -->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -39729,7 +39722,7 @@
 "wiki": {
 "About": "Lusca is an Apex fish found during an Earthquake, and was formerly found anywhere during Continental Drift.",
 "Description": "Bestiary Entry: A terrifying hybrid of shark and octopus, Lusca is said to guard the sunken passages of the deep. Sailors whisper that it's roar can split coral and drag down entire fleets beneath the waves.",
-"Obtainment": "Additionally, Lusca could be obtained in any body of water when the meteor was close to impact during the beginning of the Continental Drift update.\n<!--",
+"Obtainment": "Additionally, Lusca could be obtained in any body of water when the meteor was close to impact during the beginning of the Continental Drift update.",
 "Gameplay Notes": "-->",
 "Catch Quips": "FROM THE TRENCHES OF THE OCEAN!"
 }
@@ -39912,7 +39905,6 @@
 "wiki": {
 "About": "Magician Narwhal is an Apex fish found in the Ocean during Narwhal Hunts.",
 "Description": "Bestiary Entry: A whimsical narwhal with a neat top hat and an enchanted magician's wand, casting spells beneath waves.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A MAGICIAN NARWHAL!?!?! / I CAN'T BELIEVE IT! / IT WAS REAL?! / PURE MAGIC! / THAT WAS MY CARD! / HOW DID IT DO THAT?!? / THAT'S A NICE HAT!"
 }
@@ -39975,7 +39967,7 @@
 "wiki": {
 "About": "Magma Leviathan is an Exotic fish found in Volcanic Vents of Mariana's Veil.",
 "Description": "Bestiary Entry: A behemoth of the volcanic depths, its scales radiate intense heat, turning the water around it into steam. Some say it sleeps for centuries, only waking during great eruptions.",
-"Obtainment": "Bestiary Hint: Surfaces in thick fog, as if the volcano itself breathes it to life.\n<!--",
+"Obtainment": "Bestiary Hint: Surfaces in thick fog, as if the volcano itself breathes it to life.",
 "Gameplay Notes": "-->",
 "Catch Quips": "THE MAGMA LEVIATHAN!?! / A TITAN OF FLAME AND FURY! / SCORCHING KRAKEN!?"
 }
@@ -40226,7 +40218,6 @@
 "wiki": {
 "About": "Manatee is a Secret fish found in Terrapin Island.",
 "Description": "Bestiary Entry: A manatee is a large, slow-moving marine mammal with a rounded body and paddle-like tail. They are herbivores that graze on underwater plants in warm coastal waters.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A MANATEE! / COW! / GRACEFUL! / BIG! / VERY SLOW! / HEAVY!"
 }
@@ -41440,7 +41431,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nMolten Minnow is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: Leaving behind a trail of glowing embers, the Molten Minnow proves to be threatening.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, a Molten Minnow! / Searing hot! / My hands!"
 }
@@ -41508,7 +41499,7 @@
 "wiki": {
 "About": "Molten Ripple is a Secret fish found in the Volcano in Roslit Bay.",
 "Description": "Bestiary Entry: A round, cheerful fish, its surface rippling with molten charm.",
-"Obtainment": "Bestiary Hint: It bobs where the winds warm the ancient glow.\n<!--",
+"Obtainment": "Bestiary Hint: It bobs where the winds warm the ancient glow.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A MOLTEN RIPPLE?! / SMILING FLAME! / CUTE INFERNO!",
 "Trivia": "- The Molten Ripple is likely based on the Corite from Terraria."
@@ -42263,7 +42254,6 @@
 "wiki": {
 "About": "the Companion\nMosslurker is an Apex fish found in the Ocean during Apex Fish Hunts.",
 "Description": "Bestiary Entry: An ancient, moss-draped titan, its towering shell cradles forests and ruins, moving with the weight of forgotten epochs.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A MOSSLURKER!?!?! / I CAN'T BELIEVE IT! / IT WAS REAL?!"
 }
@@ -42749,7 +42739,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nMushgrove Algae is a Limited fish found in Algae Hunts during the Golden Tide event.",
 "Description": "Bestiary Entry: A testament to the enduring beauty of nature.",
-"Obtainment": "Bestiary Hint: Mushgrove Algae thrives in the damp, shadowy waters of Mushgrove Swamps, a place where life persists even in the darkest corners...\n<!--",
+"Obtainment": "Bestiary Hint: Mushgrove Algae thrives in the damp, shadowy waters of Mushgrove Swamps, a place where life persists even in the darkest corners...",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah a algae!"
 }
@@ -42926,7 +42916,6 @@
 "wiki": {
 "About": "Mustard is a Secret fish found in the Ocean.",
 "Description": "Bestiary Entry: A bulbous and rotund yellow pufferfish.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "Mustard! / I caught Mustard! / Woah! Mustard! / MUSTARD!!! / Mustard?! / Augh...",
 "Trivia": "- Mustard plays the 'Mouse Squeak' sound from Undertale when used.\n- The Shiny variant of Mustard was made to resemble the avatar of Not_Nert."
@@ -43227,7 +43216,6 @@
 "wiki": {
 "About": "Narwhal is an Apex fish found in the Ocean during Narwhal Hunts.",
 "Description": "Bestiary Entry: A peculiar Arctic whale particularly known for its long, spiral tusk that resembles a unicorn horn.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A NARWHAL!?! / LIKE A UNICORN! / CAUSING A COMMOTION!"
 }
@@ -43788,7 +43776,7 @@
 "wiki": {
 "About": "Northstar Present is a Limited fish found in the waters of Fischmas 3.",
 "Description": "Bestiary Entry: A star-adorned gift box brimming with rare winter treats and holiday fortune.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nNorthstar Presents can be bought at the following location for 135 each during Fischmas 3:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Northstar Present Location\n! Location !! Image\n|-\n| Outside of Santas Workshop at North Pole\n(17569, 172, -14605)\n| \n|}",
 "Catch Quips": "A Northstar Present! / Shining prize! / Starry gift!"
 }
 },
@@ -45819,7 +45807,7 @@
 "wiki": {
 "About": "Paradox Piranha is a Divine Secret fish found rarely at Lost Jungle.",
 "Description": "Bestiary Entry: How is this even possible?",
-"Obtainment": "The Paradox Piranha can be obtained from fishing in Lost Jungle at a fixed 1/20,000 (0.005%) chance.\n<!--",
+"Obtainment": "The Paradox Piranha can be obtained from fishing in Lost Jungle at a fixed 1/20,000 (0.005%) chance.",
 "Gameplay Notes": "- -->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -49252,7 +49240,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nPyro Pike is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: A small fish with a strong glow, the Pyro Pike shows unmatched aggression towards its prey.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, a Pyro Pike! / It melted my bobber! / It lunged at me! / Sizzling!"
 }
@@ -50622,7 +50610,7 @@
 "wiki": {
 "About": "Resin is a Secret fish found in Mushgrove Swamp.",
 "Description": "Bestiary Entry: Resin",
-"Obtainment": "Bestiary Hint: pretty\n<!--",
+"Obtainment": "Bestiary Hint: pretty",
 "Gameplay Notes": "-->",
 "Catch Quips": "Thats pretty"
 }
@@ -51110,7 +51098,7 @@
 "wiki": {
 "About": "RocketFuel is an Exotic fish found in Mushgrove Swamp.",
 "Description": "Bestiary Entry: RocketFuel",
-"Obtainment": "Bestiary Hint: Dr. Crookspine might know what to do with this.\n<!--",
+"Obtainment": "Bestiary Hint: Dr. Crookspine might know what to do with this.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Is this fueled?"
 }
@@ -51465,7 +51453,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nRotfin Eel is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -52642,7 +52629,6 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 1), now unobtainable.\nSandslasher is a Limited fish found in the Fischfest 1 island.",
 "Description": "Bestiary Entry: The Sandslasher is a colossal and feared predator of the arid wastes. Its elongated, armored body is lined with jagged, sandstone-like scales that blend seamlessly with the desert dunes. Rows of barbed fins run down its back, kicking up blinding clouds of sand as it moves beneath the surface. Near its head, two massive scythe-like claws extend outward, capable of tearing through prey; or unwary fishing lines; in a single motion. Hooking the Sandslasher is a rare feat; landing it marks an angler as nothing short of a desert legend.",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "A SANDSLASHER!! / IT'S HEAVY! / WHAT IS THIS THING?! / WOAH!!! / SERPENT!!!!! / SCOURGE OF THE SAND!!!",
 "Trivia": "- The Sandslasher was based of the Desert Scourge from Calamity (mod).\n  - The Shiny variant takes an even more similar appearance in terms of color."
@@ -53411,7 +53397,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nScooty Salmon is a Limited fish found in Roslit Bay's saltwater during the Ashfall event.",
 "Description": "Bestiary Entry: Coated in fine soot, the Scooty Salmon exhibits extreme volcanic tolerance.",
-"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.\n<!--",
+"Obtainment": "Bestiary Hint: Only can be caught during Ashfall.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Woah, a Scooty Salmon! / Toasted! / Could use a rinse."
 }
@@ -54532,7 +54518,7 @@
 "wiki": {
 "About": "Seraphfin is a Divine Secret fish found rarely in any body of water.",
 "Description": "Bestiary Entry: A touch of the heavens above...",
-"Obtainment": "The Seraphfin can be obtained anywhere at a fixed 1/250,000 (0.0004%) chance.\n<!--",
+"Obtainment": "The Seraphfin can be obtained anywhere at a fixed 1/250,000 (0.0004%) chance.",
 "Gameplay Notes": "-->",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
@@ -55728,7 +55714,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nSiren’s Guppy is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -55952,7 +55937,7 @@
 "About": "Event-only fish (FischFright 2), now unobtainable.\nSkeletal Nessie is a Limited fish found in Nessie's Catacomb during the FischFright 2025 event.",
 "Description": "Bestiary Entry: The bony remains of Nessie, risen from the catacombs.",
 "Obtainment": "Bestiary Hint: Only obtainable during FischFright; ???",
-"Usage": "It is used in crafting.\n<!--",
+"Usage": "It is used in crafting.",
 "Gameplay Notes": "-->",
 "Catch Quips": "Skeletal Nessie! Bone-chilling. / Undead legend. / Rattling catch."
 }
@@ -55981,7 +55966,7 @@
 "wiki": {
 "About": "Skeletal Serpent is an Apex fish found within the radius of an Atomic Nuke.",
 "Description": "Bestiary Entry: A monstrous, skeletal leviathan that coils through the lightless abyss, its bone-white form glowing with an unnatural, radiant sheen. Stirred from its ancient slumber by a catastrophic pulse of forbidden energy, it emerges from the deep when the seas fall silent, its haunting, resonant hum shattering sonar and reviving long-buried fears of the ocean's wrath. Sailors whisper it is a relic of a lost age, reborn in the wake of humanity's hubris.",
-"Obtainment": "Skeletal Serpents have a fixed 0.05% chance of being caught when fishing into the radius of an active Atomic Nuke.\n<!--",
+"Obtainment": "Skeletal Serpents have a fixed 0.05% chance of being caught when fishing into the radius of an active Atomic Nuke.",
 "Gameplay Notes": "-->",
 "Catch Quips": "THE SKELETAL SERPENT?! / THAT THING'S MADE OF NIGHTMARES! / THE ABYSS HAS UNLEASHED ITS GUARDIAN! / MY SOUL JUST FROZE IN ITS GAZE! / NO SHIP COULD SURVIVE THIS MONSTER!",
 "Trivia": "• The Skeletal Serpent may be a reference to the Bone Serpent from the game Terraria."
@@ -56242,7 +56227,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nSlain Maw is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -58012,7 +57996,7 @@
 "wiki": {
 "About": "Speed Core is an Exotic fish found in Sunstone Island.",
 "Description": "Bestiary Entry: Speed Core",
-"Obtainment": "Bestiary Hint: Dr. Crookspine might know what to do with this.\n<!--",
+"Obtainment": "Bestiary Hint: Dr. Crookspine might know what to do with this.",
 "Gameplay Notes": "-->",
 "Catch Quips": "So Techy",
 "Usage": "It is used in crafting."
@@ -66757,7 +66741,6 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nWraithfin is a Limited fish found in the Crypt of the Green One.",
 "Description": "Bestiary Entry: 🎶",
-"Obtainment": "<!--",
 "Gameplay Notes": "-->",
 "Catch Quips": "🎵 / 🎼 / 🎹 / 🎺 / 🎸 / 🎷"
 }
@@ -67557,6 +67540,553 @@
 "Catch Quips": "🦑",
 "Trivia": "- Catching the 🦑 outside of Admin Events rewards the player with the 🦑 title."
 }
+},
+"Arctic Grayling": {
+"rarity": "Common",
+"where": "Frozen Furnace",
+"bait": [
+"Insect"
+],
+"season": "Winter;Spring",
+"weather": "",
+"time": "Day",
+"event": "",
+"progress": "",
+"value": 35.0,
+"weight": 10.0,
+"xp": 35.0,
+"source": "Fishing Rod",
+"weight_range": 7.3,
+"resilience": 75.0,
+"difficulty": "Easy",
+"base_chance": 55.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Arctic Grayling is a Common fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Arctic Grayling is a slender fish with a tall, sail-like dorsal fin that shimmers purple in cold, clear water.",
+"Obtainment": "Bestiary Hint: Found under the ice of the Frozen Furnace.",
+"Catch Quips": "An Arctic Grayling! / I caught an Arctic Grayling! / Look at that fin!"
+}
+},
+"Brook Trout": {
+"rarity": "Unusual",
+"where": "Frozen Furnace",
+"bait": [
+"Insect"
+],
+"season": "Autumn;Winter",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 120.0,
+"weight": 3.0,
+"xp": 140.0,
+"source": "Fishing Rod",
+"weight_range": 2.5,
+"resilience": 55.0,
+"difficulty": "Easy",
+"base_chance": 45.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Brook Trout is an Unusual fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Brook Trout is a dark green trout marbled with pale spots, at home in the coldest and cleanest water it can find.",
+"Obtainment": "Bestiary Hint: Found under the ice of the Frozen Furnace.",
+"Catch Quips": "A Brook Trout! / I caught a Brook Trout! / It's a Brook Trout!"
+}
+},
+"Brown Trout": {
+"rarity": "Unusual",
+"where": "Frozen Furnace",
+"bait": [
+"Minnow"
+],
+"season": "Winter",
+"weather": "",
+"time": "Night",
+"event": "",
+"progress": "",
+"value": 85.0,
+"weight": 9.0,
+"xp": 145.0,
+"source": "Fishing Rod",
+"weight_range": 7.5,
+"resilience": 50.0,
+"difficulty": "Easy",
+"base_chance": 40.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Brown Trout is an Unusual fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Brown Trout is a wary, golden-brown trout covered in dark spots, known for outsmarting anglers.",
+"Obtainment": "Bestiary Hint: Found under the ice of the Frozen Furnace.",
+"Catch Quips": "A Brown Trout! / I caught a Brown Trout! / It's a Brown Trout!"
+}
+},
+"Channel Catfish": {
+"rarity": "Uncommon",
+"where": "Frozen Furnace",
+"bait": [
+"Worm"
+],
+"season": "Winter",
+"weather": "",
+"time": "Night",
+"event": "",
+"progress": "",
+"value": 60.0,
+"weight": 6.0,
+"xp": 70.0,
+"source": "Fishing Rod",
+"weight_range": 4.8,
+"resilience": 55.0,
+"difficulty": "Easy",
+"base_chance": 50.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Channel Catfish is an Uncommon fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Channel Catfish is a whiskered bottom feeder with a forked tail, slow in the cold but stubborn on the line.",
+"Obtainment": "Bestiary Hint: Found along the bottom of the Frozen Furnace.",
+"Catch Quips": "A Channel Catfish! / I caught a Channel Catfish! / Look at those whiskers!"
+}
+},
+"Crappie": {
+"rarity": "Common",
+"where": "Frozen Furnace",
+"bait": [
+"Minnow"
+],
+"season": "Winter",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 25.0,
+"weight": 8.0,
+"xp": 30.0,
+"source": "Fishing Rod",
+"weight_range": 6.4,
+"resilience": 80.0,
+"difficulty": "Easy",
+"base_chance": 60.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Crappie is a Common fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Crappie is a small, speckled panfish that schools under the ice and bites all winter long.",
+"Obtainment": "Bestiary Hint: Found under the ice of the Frozen Furnace.",
+"Catch Quips": "A Crappie! / I caught a Crappie! / It's a Crappie!"
+}
+},
+"Dry Ice": {
+"rarity": "Exotic",
+"where": "Frozen Furnace",
+"bait": [
+"Ice Flakes"
+],
+"season": "Winter",
+"weather": "Windy",
+"time": "Night",
+"event": "",
+"progress": "",
+"value": 4000.0,
+"weight": 0.5,
+"xp": 1500.0,
+"not_a_fish": true,
+"source": "Fishing Rod",
+"weight_range": 0.2,
+"resilience": 40.0,
+"difficulty": "Moderate",
+"base_chance": 0.5,
+"luck_effect": "luck makes it more common",
+"spots": [
+"Frozen Furnace",
+"Zero Pocket"
+],
+"wiki": {
+"About": "Dry Ice is an Exotic fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: It never melts. It simply stops being there.",
+"Catch Quips": "I caught Dry Ice! / So cold!"
+}
+},
+"Eye of Zero": {
+"rarity": "Gemstone",
+"where": "Zero Pocket",
+"bait": [
+"Phosphor Jelly"
+],
+"season": "",
+"weather": "Clear",
+"time": "Night",
+"event": "",
+"progress": "-80",
+"value": 12000.0,
+"weight": 2.0,
+"xp": 5000.0,
+"not_a_fish": true,
+"source": "Fishing Rod",
+"weight_range": 0.0,
+"resilience": 30.0,
+"difficulty": "Moderate",
+"base_chance": 1.0,
+"luck_effect": "luck makes it more common",
+"passive_block": "1",
+"spots": [
+"Zero Pocket"
+],
+"wiki": {
+"About": "Eye of Zero is a Gemstone fish found in Zero Pocket.",
+"Description": "Bestiary Entry: A crystal that sits below the lowest temperature possible. By every known rule, it should not exist.",
+"Catch Quips": "The Eye of Zero! / This shouldn't be possible! / Why is it looking at me?"
+}
+},
+"Frigid Barnacles": {
+"rarity": "Trash",
+"where": "Frozen Furnace",
+"bait": [
+"Magnet"
+],
+"season": "",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 25.0,
+"weight": 2.0,
+"xp": 20.0,
+"not_a_fish": true,
+"source": "Fishing Rod",
+"weight_range": 1.5,
+"resilience": 90.0,
+"difficulty": "Easy",
+"base_chance": 30.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Frigid Barnacles is a Trash fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: A cluster of barnacles frozen stiff. They let go of the furnace walls a long time ago.",
+"Obtainment": "Bestiary Hint: Found in the waters of the Frozen Furnace.",
+"Catch Quips": "Frigid Barnacles! / I caught Frigid Barnacles! / They're frozen solid!"
+}
+},
+"Furred Salmon": {
+"rarity": "Secret",
+"where": "Frozen Furnace",
+"bait": [
+"Sapphire Krill"
+],
+"season": "Winter",
+"weather": "Windy",
+"time": "Night",
+"event": "",
+"progress": "-50",
+"value": 10000.0,
+"weight": 5.0,
+"xp": 5500.0,
+"source": "Fishing Rod",
+"weight_range": 3.3,
+"resilience": 15.0,
+"difficulty": "Hard",
+"base_chance": 0.03,
+"luck_effect": "luck makes it more common",
+"passive_block": "1",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Furred Salmon is a Secret fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: A salmon wrapped in a thick white coat. Nobody can explain it, and Dr. Isbert would very much like to.",
+"Catch Quips": "A FURRED SALMON!! / It has fur?! / It's so warm!"
+}
+},
+"Furred Trout": {
+"rarity": "Secret",
+"where": "Frozen Furnace",
+"bait": [
+"Mist Worms"
+],
+"season": "Winter",
+"weather": "Windy",
+"time": "Day",
+"event": "",
+"progress": "-50",
+"value": 10000.0,
+"weight": 5.0,
+"xp": 5000.0,
+"source": "Fishing Rod",
+"weight_range": 3.7,
+"resilience": 15.0,
+"difficulty": "Hard",
+"base_chance": 0.03,
+"luck_effect": "luck makes it more common",
+"passive_block": "1",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Furred Trout is a Secret fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: A trout that grew its own winter coat to survive the Frozen Furnace. It sheds when the water warms.",
+"Catch Quips": "A FURRED TROUT!! / It has fur?! / It's so fluffy!"
+}
+},
+"Glacial Ice": {
+"rarity": "Mythical",
+"where": "Frozen Furnace",
+"bait": [
+"Ice Flakes"
+],
+"season": "Winter",
+"weather": "Foggy",
+"time": "",
+"event": "",
+"progress": "",
+"value": 1650.0,
+"weight": 0.9,
+"xp": 600.0,
+"not_a_fish": true,
+"source": "Fishing Rod",
+"weight_range": 0.4,
+"resilience": 40.0,
+"difficulty": "Moderate",
+"base_chance": 2.0,
+"luck_effect": "luck makes it more common",
+"spots": [
+"Frozen Furnace",
+"Zero Pocket"
+],
+"wiki": {
+"About": "Glacial Ice is a Mythical fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: Ice pressed so tightly that it has turned a deep, ancient blue.",
+"Catch Quips": "I caught Glacial Ice! / So cold!"
+}
+},
+"Kokanee Salmon": {
+"rarity": "Legendary",
+"where": "Frozen Furnace",
+"bait": [
+"Shrimp"
+],
+"season": "Winter",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 3000.0,
+"weight": 3.0,
+"xp": 3200.0,
+"source": "Fishing Rod",
+"weight_range": 2.1,
+"resilience": 25.0,
+"difficulty": "Hard",
+"base_chance": 15.0,
+"luck_effect": "luck makes it more common",
+"spots": [
+"Frozen Furnace",
+"Zero Pocket"
+],
+"wiki": {
+"About": "Kokanee Salmon is a Legendary fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Kokanee Salmon is a landlocked salmon that turns a blazing red, as if it kept the last of the furnace's heat for itself.",
+"Obtainment": "Bestiary Hint: Found deep under the ice of the Frozen Furnace.",
+"Catch Quips": "A Kokanee Salmon! / I caught a Kokanee Salmon! / It's bright red!"
+}
+},
+"Nevermoor Chunk": {
+"rarity": "Secret",
+"where": "Frozen Furnace",
+"bait": [
+"Ice Flakes"
+],
+"season": "Winter",
+"weather": "Rain",
+"time": "Night",
+"event": "",
+"progress": "",
+"value": 3200.0,
+"weight": 0.1,
+"xp": 5000.0,
+"not_a_fish": true,
+"source": "Fishing Rod",
+"weight_range": 0.0,
+"resilience": 40.0,
+"difficulty": "Moderate",
+"base_chance": 0.5,
+"luck_effect": "luck makes it more common",
+"passive_block": "2",
+"spots": [
+"Frozen Furnace",
+"Zero Pocket"
+],
+"wiki": {
+"About": "Nevermoor Chunk is a Secret fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: A dark shard of Nevermoor. Light seems to freeze inside of it.",
+"Catch Quips": "I caught Nevermoor Chunk! / So cold!"
+}
+},
+"Packed Ice": {
+"rarity": "Trash",
+"where": "Frozen Furnace",
+"bait": [
+"Magnet"
+],
+"season": "",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 15.0,
+"weight": 6.0,
+"xp": 15.0,
+"not_a_fish": true,
+"source": "Fishing Rod",
+"weight_range": 4.0,
+"resilience": 90.0,
+"difficulty": "Easy",
+"base_chance": 35.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace",
+"Zero Pocket"
+],
+"wiki": {
+"About": "Packed Ice is a Trash fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: A dense block of ice, squeezed solid by the weight of the mountain above it.",
+"Obtainment": "Bestiary Hint: Found in the waters of the Frozen Furnace.",
+"Catch Quips": "Packed Ice! / I caught Packed Ice! / It's heavy!"
+}
+},
+"Permafrost Hydra": {
+"rarity": "Secret",
+"where": "Zero Pocket",
+"bait": [
+"Frozen Larva"
+],
+"season": "",
+"weather": "Rain",
+"time": "Night",
+"event": "",
+"progress": "-90",
+"value": 65000.0,
+"weight": 1320000.0,
+"xp": 0.0,
+"source": "Fishing Rod",
+"weight_range": 566000.0,
+"resilience": -50.0,
+"difficulty": "Extreme",
+"base_chance": 1.0,
+"luck_effect": "luck makes it more common",
+"true_progress": "-65",
+"progress_locked": true,
+"passive_block": "3",
+"spots": [
+"Permafrost Hydra Hunt"
+],
+"wiki": {
+"About": "Permafrost Hydra is a Secret fish found in Zero Pocket.",
+"Description": "Bestiary Entry: A many-headed beast of ancient ice, woken from its wintery bed by Eternal Flames. Its eyes see all, but never rest.",
+"Obtainment": "Bestiary Hint: Sleeps in the Glacial Grotto until Eternal Flames wake it.",
+"Catch Quips": "A PERMAFROST HYDRA!! / Every head is staring at me..."
+}
+},
+"Reliquia Caloris Vivi": {
+"rarity": "Relic",
+"where": "Frozen Furnace",
+"bait": [],
+"season": "",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 0.0,
+"weight": 21.0,
+"xp": 0.0,
+"not_a_fish": true,
+"weight_range": 0.0,
+"resilience": 100.0,
+"difficulty": "Very Easy",
+"base_chance": 0.0,
+"luck_effect": "not affected by luck",
+"passive_block": "4",
+"wiki": {
+"About": "Reliquia Caloris Vivi is a Relic fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: A relic that still holds the warmth of something living. The cold seems to keep its distance.",
+"Obtainment": "TBA",
+"Usage": "TBA",
+"Catch Quips": "It's still warm.. / A RELIQUIA CALORIS VIVI!!"
+}
+},
+"Silver Pike": {
+"rarity": "Rare",
+"where": "Frozen Furnace",
+"bait": [
+"Minnow"
+],
+"season": "Winter",
+"weather": "",
+"time": "Day",
+"event": "",
+"progress": "",
+"value": 300.0,
+"weight": 12.0,
+"xp": 200.0,
+"source": "Fishing Rod",
+"weight_range": 9.6,
+"resilience": 40.0,
+"difficulty": "Moderate",
+"base_chance": 25.0,
+"luck_effect": "luck makes it rarer",
+"spots": [
+"Frozen Furnace"
+],
+"wiki": {
+"About": "Silver Pike is a Rare fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Silver Pike is a long, pale pike with a mirror-bright sheen. It hides against the ice and strikes at anything that moves.",
+"Obtainment": "Bestiary Hint: Found under the ice of the Frozen Furnace.",
+"Catch Quips": "A Silver Pike! / I caught a Silver Pike! / Look at that shine!"
+}
+},
+"Sub-Zero Relic": {
+"rarity": "Relic",
+"where": "Frozen Furnace",
+"bait": [],
+"season": "",
+"weather": "",
+"time": "",
+"event": "",
+"progress": "",
+"value": 0.0,
+"weight": 50.0,
+"xp": 0.0,
+"not_a_fish": true,
+"weight_range": 0.0,
+"resilience": 100.0,
+"difficulty": "Very Easy",
+"base_chance": 0.0,
+"luck_effect": "not affected by luck",
+"passive_block": "4",
+"type": "Relics",
+"wiki": {
+"About": "Sub-Zero Relic is a Relic fish found in Frozen Furnace.",
+"Description": "Bestiary Entry: The Eye of Zero, bound into stone by the Keeper Warden. Its cold turns anything beside it brittle.",
+"Obtainment": "TBA",
+"Usage": "TBA",
+"Catch Quips": "I can't feel my hands.. / A SUB-ZERO RELIC!!"
+}
 }
 },
 "quests": {
@@ -67777,7 +68307,7 @@
 "You caught the Ancient Megalodon! Head back to the Apprentice Archaeologist to claim the Relic."
 ],
 "npc_about": "Apprentice Archaeologist is an NPC located at Ancient Isle. She can be found standing next to Chiseler while holding an Invincible Relic, beneath a small wooden shelter with a corrugated metal roof near the Freshwater Pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Glowing Attraction": {
 "npc": "Artisan Nix",
@@ -67787,7 +68317,7 @@
 "Return to Artisan Nix in the Trade District."
 ],
 "npc_about": "Artisan Nix is an NPC located at the Deep City. They can be found near Deep Merchant.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Scrap Calibration": {
 "npc": "Artisan Nix",
@@ -67797,7 +68327,7 @@
 "Return to Artisan Nix in the Trade District."
 ],
 "npc_about": "Artisan Nix is an NPC located at the Deep City. They can be found near Deep Merchant.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Prismatic Optics": {
 "npc": "Artisan Nix",
@@ -67807,7 +68337,7 @@
 "Return to Artisan Nix in the Trade District."
 ],
 "npc_about": "Artisan Nix is an NPC located at the Deep City. They can be found near Deep Merchant.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: High-Beam Illuminator": {
 "npc": "Artisan Nix",
@@ -67817,7 +68347,7 @@
 "Return to Artisan Nix in the Trade District."
 ],
 "npc_about": "Artisan Nix is an NPC located at the Deep City. They can be found near Deep Merchant.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Organic Phosphor Lantern": {
 "npc": "Artisan Nix",
@@ -67827,7 +68357,7 @@
 "Return to Artisan Nix in the Trade District."
 ],
 "npc_about": "Artisan Nix is an NPC located at the Deep City. They can be found near Deep Merchant.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Boat Racing: Scoria Reach": {
 "npc": "Ash",
@@ -67861,7 +68391,7 @@
 ],
 "gps": "(coordinates -177, -1537, 6476)",
 "npc_about": "NPC\nAstraeus was an NPC located at Astraeus' Void. He could be found floating on a platform.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "A Battery Dilemma": {
 "npc": "Astronomer Vega",
@@ -67886,7 +68416,7 @@
 " [tasks: Gather the Broken Calls; Catch and return The Glitch Beneath The Veil; Catch and return the Living Devil; Retrieve the Ocean's Record; Obtain the Hidden Beacon; Gather the Wandering Calls; Gather the Dead's Echoes]"
 ],
 "npc_about": "NPC\nAwakened Witch was an NPC located at ???. She could be found at the top of a floating broken bridge at the end of a parkour.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Noiseform: Shadow's Request": {
 "npc": "Awakened Witch",
@@ -67895,7 +68425,7 @@
 " [tasks: Return the Corrupted Disc to the Mysterious Shadow]"
 ],
 "npc_about": "NPC\nAwakened Witch was an NPC located at ???. She could be found at the top of a floating broken bridge at the end of a parkour.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Acidgrinder": {
 "npc": "Axel (Underground Music Venue)",
@@ -67904,7 +68434,7 @@
 "Catch a Tainted Brine Phantom and bring it to Axel [tasks: Catch and return 1 Brine Phantom]"
 ],
 "npc_about": "NPC\nAxel was an NPC located at Underground Music Venue. He could be found next to the bartender table.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Acidgrinder (Axel (Underground Music Venue))": {
 "npc": "Axel (Underground Music Venue)",
@@ -67913,7 +68443,7 @@
 "Catch an Acidic Caustic Starwyrm and bring it to Axel [tasks: Catch and return 1 Caustic Starwyrm with Acidgrinder]"
 ],
 "npc_about": "NPC\nAxel was an NPC located at Underground Music Venue. He could be found next to the bartender table.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischmas Factory Assistant: Bald Elf": {
 "npc": "Bald Elf",
@@ -67950,7 +68480,7 @@
 "!!!"
 ],
 "npc_about": "NPC\nBasePart was an NPC located at Underground Music Venue. They could be found resting against a wall, near The Guide.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "BasePart: Part Super Shenanigans": {
 "npc": "BasePart",
@@ -67960,7 +68490,7 @@
 "!!!"
 ],
 "npc_about": "NPC\nBasePart was an NPC located at Underground Music Venue. They could be found resting against a wall, near The Guide.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "BasePart: Part Super Ultra Shenanigans": {
 "npc": "BasePart",
@@ -67970,7 +68500,7 @@
 "!!!"
 ],
 "npc_about": "NPC\nBasePart was an NPC located at Underground Music Venue. They could be found resting against a wall, near The Guide.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischmas Bauble Bella": {
 "npc": "Bauble Bella",
@@ -68057,7 +68587,7 @@
 "You caught the ! Return it to the Bounty Tracker in Deep City before the contract expires."
 ],
 "npc_about": "Bounty Tracker is an NPC located at the Deep City. They can be found next to a board, facing the Lower Deep.",
-"notes": "- The Bounty Tracker only requests fish from The Deep (except Monstrous Cusk), and has to be caught once after quest is accepted.\n<!--\n-->\n2"
+"notes": "- The Bounty Tracker only requests fish from The Deep (except Monstrous Cusk), and has to be caught once after quest is accepted.\n-->\n2"
 },
 "Anomaly Investigation: Brayden's Star Projector": {
 "npc": "Brayden",
@@ -68094,7 +68624,7 @@
 "Return the Oakling to Brindle Oakshade in the Everturn Forest."
 ],
 "npc_about": "Brindle Oakshade is an NPC located at Everturn Forest. They can be found at the center of the island, sitting in front of a pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "FischFright 2026: Broomhilda": {
 "npc": "Broomhilda",
@@ -68137,7 +68667,7 @@
 "You've geared up. Head back to Cadet Shimmerfin."
 ],
 "npc_about": "Cadet Shimmerfin is an NPC located at the Ocean. They can be found right above The Deep's location.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep Main Quest: A Signal Below": {
 "npc": "Cadet Shimmerfin",
@@ -68146,7 +68676,7 @@
 " [tasks: Dive into the trench and find what lies below.]"
 ],
 "npc_about": "Cadet Shimmerfin is an NPC located at the Ocean. They can be found right above The Deep's location.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Widow Bloom Sample": {
 "npc": "Caleb (Toxic Grove)",
@@ -68156,7 +68686,7 @@
 ],
 "gps": "(coordinates -2760, -316, -2288)",
 "npc_about": "Caleb is an NPC located at Toxic Grove.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Song of the Deep": {
 "npc": "Captain Ahab",
@@ -68328,7 +68858,7 @@
 " [tasks: Let Chief Engineer Nereus restore the Survey Device.]"
 ],
 "npc_about": "Chief Engineer Nereus is an NPC located at the Deep City. He can be found inside a building.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep Main Quest: The Master Relay": {
 "npc": "Chief Engineer Nereus",
@@ -68339,7 +68869,7 @@
 "Beacon 1P-5 bridges the city to everything below it. Nereus needs a full spread of materials to bring it up. [tasks: Bring up the Master Relay Tower.]"
 ],
 "npc_about": "Chief Engineer Nereus is an NPC located at the Deep City. He can be found inside a building.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep Main Quest: Into the Gloomy Crevice": {
 "npc": "Chief Engineer Nereus",
@@ -68349,7 +68879,7 @@
 "You surveyed all four pillars. Nereus will want to hear about it."
 ],
 "npc_about": "Chief Engineer Nereus is an NPC located at the Deep City. He can be found inside a building.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving - Chilly Hearth Halley": {
 "npc": "Chilly Hearth Hailey",
@@ -68428,7 +68958,7 @@
 "The Clover Captain wants proof you've found a Pot o' Gold. [tasks: Obtain 1 Gold Coin.]"
 ],
 "npc_about": "NPC\nCaptain Clover was an NPC aboard Shamrock Express. They could be found at the helm of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Clover Captain: Lucky Waters": {
 "npc": "Clover Captain",
@@ -68437,7 +68967,7 @@
 "Bring the Clover Captain three St. Patrick's limited fish. [tasks: Obtain 3 Shamrock Salmon, Clover Carp, Rainbow Ribbonfish, Fortune Flounder, Rainbow Leviathan, Shamrock Scylla, Shamrock Megalodon, Shamrock Kraken, Shamrock Bloop Fish, or Shamrock Leviathan.]"
 ],
 "npc_about": "NPC\nCaptain Clover was an NPC aboard Shamrock Express. They could be found at the helm of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Clover Captain: True Fortune": {
 "npc": "Clover Captain",
@@ -68446,7 +68976,7 @@
 "Find a mythical Four Leaf Clover. [tasks: Obtain 1 Four Leaf Clover]"
 ],
 "npc_about": "NPC\nCaptain Clover was an NPC aboard Shamrock Express. They could be found at the helm of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Clover Captain: End of the Rainbow": {
 "npc": "Clover Captain",
@@ -68455,7 +68985,7 @@
 "Catch the legendary Rainbow Leviathan. [tasks: Obtain 1 Rainbow Leviathan.]"
 ],
 "npc_about": "NPC\nCaptain Clover was an NPC aboard Shamrock Express. They could be found at the helm of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Clover Captain: Master of Luck": {
 "npc": "Clover Captain",
@@ -68464,7 +68994,7 @@
 "Complete every other Leprechaun quest. [tasks: Complete all Leprechaun Quests.]"
 ],
 "npc_about": "NPC\nCaptain Clover was an NPC aboard Shamrock Express. They could be found at the helm of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischmas Factory Assistant: Clumsy Elf": {
 "npc": "Clumsy Elf",
@@ -68611,7 +69141,7 @@
 "Every companion deserves a hat, darling! [tasks: Obtain a Companion Hat]"
 ],
 "npc_about": "Crazy Stylist is an NPC located at Moosewood.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "A Mutated Dragon": {
 "npc": "Crimson Guard",
@@ -68673,7 +69203,7 @@
 ],
 "gps": "(coordinates -2495, -316, -2846)",
 "npc_about": "Daisy is an NPC located at Living Garden. She can be found next to Leafscale Lemon Shark Abundance.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "???": {
 "npc": "Dave (NPC)",
@@ -68683,7 +69213,7 @@
 ],
 "gps": "(coordinates 1078, 306, -1244)",
 "npc_about": "Dave is an NPC located at The Arch. They can be found on top of the The Arch. A roaring sound plays every time the player interacts with Dave.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "??? (Dave (NPC))": {
 "npc": "Dave (NPC)",
@@ -68693,7 +69223,7 @@
 ],
 "gps": "(coordinates 1078, 306, -1244)",
 "npc_about": "Dave is an NPC located at The Arch. They can be found on top of the The Arch. A roaring sound plays every time the player interacts with Dave.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Dead Mans Tale": {
 "npc": "Dead Man Joe",
@@ -68712,7 +69242,7 @@
 "Return to Stylist Corin on the Central Promenade."
 ],
 "npc_about": "Stylist Corin is an NPC located at the Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Brass Restoration": {
 "npc": "Deep Sea Stylist Corin",
@@ -68722,7 +69252,7 @@
 "Return to Stylist Corin on the Central Promenade."
 ],
 "npc_about": "Stylist Corin is an NPC located at the Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Relic Engraving": {
 "npc": "Deep Sea Stylist Corin",
@@ -68732,7 +69262,7 @@
 "Return to Stylist Corin on the Central Promenade."
 ],
 "npc_about": "Stylist Corin is an NPC located at the Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Giving Quests: Turkey Giving": {
 "npc": "Demaris",
@@ -68766,7 +69296,7 @@
 ],
 "gps": "(coordinates 3320, -1093, 930)",
 "npc_about": "Diver Barry is a quest NPC located at Tidefall. They can be found near a Runic Obelisk behind the Inn Keeper.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Benny": {
 "npc": "Diver Benny",
@@ -68776,7 +69306,7 @@
 ],
 "gps": "(coordinates 2561, -1084, 740)",
 "npc_about": "Diver Benny is a quest NPC located at Coral Bastion. They can be found on the right island after entering the Coral Bastion.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Billy": {
 "npc": "Diver Billy",
@@ -68786,7 +69316,7 @@
 ],
 "gps": "(coordinates 3246, -1133, 1546)",
 "npc_about": "Diver Billy is a quest NPC located at Collapsed Ruins. They can be found under the left bridge to the middle island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Bobby": {
 "npc": "Diver Bobby",
@@ -68796,7 +69326,7 @@
 ],
 "gps": "(coordinates 2547, -1095, 901)",
 "npc_about": "Diver Bobby is a quest NPC located at Coral Bastion. They can be found next to the fallen pillar bridging the middle island and the side island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Buddy": {
 "npc": "Diver Buddy",
@@ -68806,7 +69336,7 @@
 ],
 "gps": "(coordinates 2966, -1101, 919)",
 "npc_about": "Diver Buddy is a quest NPC located at Tidefall. They can be found near the entrance to the Coral Bastion, near the body of water.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Corey": {
 "npc": "Diver Corey",
@@ -68816,7 +69346,7 @@
 ],
 "gps": "(coordinates 2912, -1102, 456)",
 "npc_about": "Diver Corey is a quest NPC located at Sunken Reliquary. They can be found on the left wall near the entrance to Sunken Reliquary.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Danny": {
 "npc": "Diver Danny",
@@ -68826,7 +69356,7 @@
 ],
 "gps": "(coordinates 2621, -1099, 877)",
 "npc_about": "Diver Danny is a quest NPC located at Coral Bastion. They can be found on the left after entering the Coral Bastion.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Eddie": {
 "npc": "Diver Eddie",
@@ -68836,7 +69366,7 @@
 ],
 "gps": "(coordinates 2902, -1102, 202)",
 "npc_about": "Diver Eddie is a quest NPC located at Sunken Reliquary. They can be found on the right side of the hallway next to a bookshelf.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Frankie": {
 "npc": "Diver Frankie",
@@ -68846,7 +69376,7 @@
 ],
 "gps": "(coordinates 2980, -1101, -104)",
 "npc_about": "Diver Frankie is a quest NPC located at Sunken Reliquary. They can be found in front of the Infusion Altar.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Freddie": {
 "npc": "Diver Freddie",
@@ -68865,7 +69395,7 @@
 ],
 "gps": "(coordinates 3181, -1090, 685)",
 "npc_about": "Diver Gary is a quest NPC located at Tidefall. They can be found in front of the Inn Keeper.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Henry": {
 "npc": "Diver Henry",
@@ -68875,7 +69405,7 @@
 ],
 "gps": "(coordinates 3039, -1100, 663)",
 "npc_about": "Diver Henry is a quest NPC located at Tidefall. They can be found on the island in front the Drowned Appraiser.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Jerry": {
 "npc": "Diver Jerry",
@@ -68885,7 +69415,7 @@
 ],
 "gps": "(coordinates 3254, -1100, 1137)",
 "npc_about": "Diver Jerry is a quest NPC located at Tidefall. They can be found on the left of the rock formation leading to the entrance of Collapsed Ruins.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Jim": {
 "npc": "Diver Jim",
@@ -68895,7 +69425,7 @@
 ],
 "gps": "(coordinates 2992, -1102, 182)",
 "npc_about": "Diver Jim is a quest NPC located at Sunken Reliquary. They can be found next to a fallen pillar on the right side of the hallway.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Jimmy": {
 "npc": "Diver Jimmy",
@@ -68905,7 +69435,7 @@
 ],
 "gps": "(coordinates 3290, -1066, 1416)",
 "npc_about": "Diver Jimmy is a quest NPC located at Collapsed Ruins. They can be found on the left side of the outer ledge.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Joey": {
 "npc": "Diver Joey",
@@ -68915,7 +69445,7 @@
 ],
 "gps": "(coordinates 3160, -1126, 2028)",
 "npc_about": "Diver Joey is a quest NPC located at Crowned Ruins. They can be found with 2 Crowned Diver NPCs.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Johnny": {
 "npc": "Diver Johnny",
@@ -68925,7 +69455,7 @@
 ],
 "gps": "(coordinates 2802, -1067, 849)",
 "npc_about": "Diver Johnny is a quest NPC located at Coral Bastion. They can be found at the entrance to Coral Bastion.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Kenny": {
 "npc": "Diver Kenny",
@@ -68935,7 +69465,7 @@
 ],
 "gps": "(coordinates 3202, -1126, 1995)",
 "npc_about": "Diver Kenny is a quest NPC located at Crowned Ruins. They can be found near the left wall.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Larry": {
 "npc": "Diver Larry",
@@ -68945,7 +69475,7 @@
 ],
 "gps": "(coordinates 3397, -1099, 857)",
 "npc_about": "Diver Larry is a quest NPC located at Tidefall. They can be found next to the right entrance to Tidefall Castle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Lenny": {
 "npc": "Diver Lenny",
@@ -68965,7 +69495,7 @@
 ],
 "gps": "(coordinates 2970, -1102, 23)",
 "npc_about": "Diver Manny is a quest NPC located at Sunken Reliquary. They can be found in the middle of the hallway, in front of the Magical Diver.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Mikey": {
 "npc": "Diver Mikey",
@@ -68975,7 +69505,7 @@
 ],
 "gps": "(coordinates 3075, -1128, 2054)",
 "npc_about": "Diver Mikey is a quest NPC located at Crowned Ruins. They can be found standing over the body of water.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Nicky": {
 "npc": "Diver Nicky",
@@ -68985,7 +69515,7 @@
 ],
 "gps": "(coordinates 2923, -1096, 557)",
 "npc_about": "Diver Nicky is a quest NPC located at Sunken Reliquary. They can be found at the entrance to Sunken Reliquary.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Percy": {
 "npc": "Diver Percy",
@@ -68995,7 +69525,7 @@
 ],
 "gps": "(coordinates 3125, -1052, 1204)",
 "npc_about": "Diver Percy is a quest NPC located at Tidefall. They can be found near the entrance to Collapsed Ruins.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Perry": {
 "npc": "Diver Perry",
@@ -69005,7 +69535,7 @@
 ],
 "gps": "(coordinates 3173, -1052, 1297)",
 "npc_about": "Diver Perry is a quest NPC located at Tidefall. They can be found next to the entrance to Collapsed Ruins.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Ricky": {
 "npc": "Diver Ricky",
@@ -69015,7 +69545,7 @@
 ],
 "gps": "(coordinates 3158, -1126, 1930)",
 "npc_about": "Diver Ricky is a quest NPC located at Crowned Ruins. They can be found at the entrance to Crowned Ruins.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Ronnie": {
 "npc": "Diver Ronnie",
@@ -69025,7 +69555,7 @@
 ],
 "gps": "(coordinates 2510, -1063, 871)",
 "npc_about": "Diver Ronnie is a quest NPC located at Coral Bastion. They can be found on a battlement on the middle island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Rudy": {
 "npc": "Diver Rudy",
@@ -69035,7 +69565,7 @@
 ],
 "gps": "(coordinates 3029, -1107, 1086)",
 "npc_about": "Diver Rudy is a quest NPC located at Tidefall. They can be found near the entrance to Collapsed Ruins, standing over the body of water.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Sammy": {
 "npc": "Diver Sammy",
@@ -69045,7 +69575,7 @@
 ],
 "gps": "(coordinates 2944, -1077, 1554)",
 "npc_about": "Diver Sammy is a quest NPC located at Collapsed Ruins. They can be found on the right side of the outer ring.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Sonny": {
 "npc": "Diver Sonny",
@@ -69055,7 +69585,7 @@
 ],
 "gps": "(coordinates 2460, -1096, 758)",
 "npc_about": "Diver Sonny is a quest NPC located at Coral Bastion. They can be found next to where the Coral Crab Cage can be bought.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Teddy": {
 "npc": "Diver Teddy",
@@ -69065,7 +69595,7 @@
 ],
 "gps": "(coordinates 3152, -1100, 795)",
 "npc_about": "Diver Teddy is a quest NPC located at Tidefall. They can be found next to a Runic Obelisk, on a rock island with a giant white tree.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Terry": {
 "npc": "Diver Terry",
@@ -69075,7 +69605,7 @@
 ],
 "gps": "(coordinates 3371, -1098, 987)",
 "npc_about": "Diver Terry is a quest NPC located at Tidefall. They can be found in between the 2 entrances to Tidefall Castle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Timmy": {
 "npc": "Diver Timmy",
@@ -69085,7 +69615,7 @@
 ],
 "gps": "(coordinates 3121, -1102, 1585)",
 "npc_about": "Diver Timmy is a quest NPC located at Collapsed Ruins. They can be found on the middle island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Tommy": {
 "npc": "Diver Tommy",
@@ -69095,7 +69625,7 @@
 ],
 "gps": "(coordinates 3180, -1125, 1851)",
 "npc_about": "Diver Tommy is a quest NPC located at Collapsed Ruins. They can be found outside of the entrance to Crowned Ruins.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Tony": {
 "npc": "Diver Tony",
@@ -69105,7 +69635,7 @@
 ],
 "gps": "(coordinates 2961, -1102, 312)",
 "npc_about": "Diver Tony is a quest NPC located at Sunken Reliquary. They can be found next to a broken pillar in the middle of the hallway.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Tidefall: Diver Wesley": {
 "npc": "Diver Wesley",
@@ -69115,7 +69645,7 @@
 ],
 "gps": "(coordinates 2861, -1089, 749)",
 "npc_about": "Diver Wesley is a quest NPC located at Tidefall. They can be found next to a Runic Obelisk, near the entrance of Sunken Reliquary.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "FischFright 2026: Dockhand Dreadlow": {
 "npc": "Dockhand Dreadlow",
@@ -69338,7 +69868,7 @@
 "Sector 1P-3 is dark. Gather what the specialist needs to synthesize the Bioluminescent Battery, then bring it to the sector tower. [tasks: Obtain 20 Bone Shard for Dr. Vane; Obtain 15 Salvage Scrap for Dr. Vane; Obtain 1 Radiant Prism Scale for Dr. Vane; Install the Bioluminescent Battery in Sector 1P-3]"
 ],
 "npc_about": "Dr. Vane is an NPC located at the Outer Deep. He can be found inside his lab, in a purplish mushroom forest.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Bioluminescent Samples": {
 "npc": "Dr. Vane",
@@ -69348,7 +69878,7 @@
 "Return to Dr. Vane at the Sector 1P-3 Bio-Lab."
 ],
 "npc_about": "Dr. Vane is an NPC located at the Outer Deep. He can be found inside his lab, in a purplish mushroom forest.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Chemical Synthesis": {
 "npc": "Dr. Vane",
@@ -69358,7 +69888,7 @@
 "Return to Dr. Vane at the Sector 1P-3 Bio-Lab."
 ],
 "npc_about": "Dr. Vane is an NPC located at the Outer Deep. He can be found inside his lab, in a purplish mushroom forest.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Abyssal Luminescence": {
 "npc": "Dr. Vane",
@@ -69368,7 +69898,7 @@
 "Return to Dr. Vane at the Sector 1P-3 Bio-Lab."
 ],
 "npc_about": "Dr. Vane is an NPC located at the Outer Deep. He can be found inside his lab, in a purplish mushroom forest.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Master Biochemist": {
 "npc": "Dr. Vane",
@@ -69378,7 +69908,7 @@
 "Return to Dr. Vane at the Sector 1P-3 Bio-Lab."
 ],
 "npc_about": "Dr. Vane is an NPC located at the Outer Deep. He can be found inside his lab, in a purplish mushroom forest.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Glimmerfin's Test": {
 "npc": "Dr Glimmerfin",
@@ -69712,7 +70242,7 @@
 ],
 "gps": "(coordinates -2533, -272, -2327)",
 "npc_about": "Elijah is an NPC located at Toxic Grove.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Valentides 2026: Ethan": {
 "npc": "Ethan",
@@ -69941,7 +70471,7 @@
 "Return to Forge Hand Marcus in the Scrapper District."
 ],
 "npc_about": "Forge Hand Marcus is an NPC located at the Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Scrappy Aesthetic": {
 "npc": "Forge Hand Marcus",
@@ -69951,7 +70481,7 @@
 "Return to Forge Hand Marcus in the Scrapper District."
 ],
 "npc_about": "Forge Hand Marcus is an NPC located at the Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Forgemaster Torin: The Ancient Idol Rod": {
 "npc": "Forgemaster Torin",
@@ -70176,7 +70706,7 @@
 " [tasks: Obtain 10 Holly Rock for Gave; Obtain 10 Ribboned Rock for Gave; Obtain 10 Northstar Rock for Gave; Obtain 1 Northstarry Rock for Gave; Obtain 10 Cookie Rock for Gave; Obtain 10 Snowman Rock for Gave; Obtain 10 Candied Rock for Gave; Obtain 10 Nice Rock for Gave; Obtain 10 Naughty Rock for Gave; Obtain 10 Wonderstruck Rock for Gave; Obtain 10 Miraculous Rock for Gave; Obtain 1 Frosty the Rock for Gave; Obtain 10 Baubled Rock for Gave; Obtain 10 Icicled Rock for Gave]"
 ],
 "npc_about": "Gave is an NPC located at Gingerbread Town. They can be found near the campfire to the right of the town.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischfright - Ghost": {
 "npc": "Ghost (NPC)",
@@ -70899,7 +71429,7 @@
 " [tasks: Obtain 20 FischFright 3 fish for Hollow Hank]"
 ],
 "npc_about": "NPC\nHollow Hank was an NPC located at Lost Jungle during the FischFright 3 event. They could be found just off the beach of Lost Jungle in front of a large pumpkin.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischmas Holly Hannah": {
 "npc": "Holly Hannah",
@@ -70917,7 +71447,7 @@
 "Sector 1P-1 is dark. Gather what the specialist needs to synthesize the Hydro-Core, then bring it to the sector tower. [tasks: Obtain 10 Bone Shard for Hunter Dan; Obtain 5 Prism Scale for Hunter Dan; Obtain 1 Abyssal Bio-Fluid for Hunter Dan; Install the Hydro-Core in Sector 1P-1]"
 ],
 "npc_about": "Hunter Dan is an NPC located at the Outer Deep. They can be found on a camp surrounded by seaweed.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Precision in the Dark": {
 "npc": "Hunter Dan",
@@ -70927,7 +71457,7 @@
 "Return to Hunter Dan at the Sector 1P-1 Outpost."
 ],
 "npc_about": "Hunter Dan is an NPC located at the Outer Deep. They can be found on a camp surrounded by seaweed.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Apex Encounter": {
 "npc": "Hunter Dan",
@@ -70937,7 +71467,7 @@
 "Return to Hunter Dan at the Sector 1P-1 Outpost."
 ],
 "npc_about": "Hunter Dan is an NPC located at the Outer Deep. They can be found on a camp surrounded by seaweed.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Big Gamer Harpooner": {
 "npc": "Hunter Dan",
@@ -70947,7 +71477,7 @@
 "Return to Hunter Dan at the Sector 1P-1 Outpost."
 ],
 "npc_about": "Hunter Dan is an NPC located at the Outer Deep. They can be found on a camp surrounded by seaweed.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Master of the Outer Deep": {
 "npc": "Hunter Dan",
@@ -70957,7 +71487,7 @@
 "Return to Hunter Dan at the Sector 1P-1 Outpost."
 ],
 "npc_about": "Hunter Dan is an NPC located at the Outer Deep. They can be found on a camp surrounded by seaweed.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Hunting Angler:": {
 "npc": "Hunting Angler",
@@ -70967,7 +71497,7 @@
 "You caught ! Bring it back to the Hunting Angler."
 ],
 "npc_about": "Hunting Angler is an NPC located at The Shady Bazaar. He can be found standing near the Companion Dealer with his arms crossed, underneath a hanging lantern near some wooden crates and a metal door.",
-"notes": "hunting-angler-quest-mechanic\n<!--"
+"notes": "hunting-angler-quest-mechanic"
 },
 "Ignis: Cinder and Ash": {
 "npc": "Ignis",
@@ -71112,7 +71642,7 @@
 "Everyone is safe. Return to the Keeper Warden."
 ],
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Keeper Guidance: Power Burst": {
 "npc": "Keeper Warden",
@@ -71122,7 +71652,7 @@
 "Return to the Keeper Warden."
 ],
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Keeper Guidance: First Ritual": {
 "npc": "Keeper Warden",
@@ -71132,7 +71662,7 @@
 "Return to the Keeper Warden."
 ],
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Keeper Guidance: Greater Ritual": {
 "npc": "Keeper Warden",
@@ -71142,7 +71672,7 @@
 "Return to the Keeper Warden."
 ],
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Keeper Guidance: Restoration": {
 "npc": "Keeper Warden",
@@ -71152,7 +71682,7 @@
 "Return to the Keeper Warden."
 ],
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Keeper Guidance: Sovereign Supply": {
 "npc": "Keeper Warden",
@@ -71162,7 +71692,7 @@
 "Return to the Keeper Warden."
 ],
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Keeper of the Sky: Echoes of the Idols": {
 "npc": "Keeper of the Sky",
@@ -71392,7 +71922,7 @@
 " [tasks: Catch and return 1 Shamrock Scylla, Shamrock Megalodon, Shamrock Kraken, Shamrock Bloop Fish, or Shamrock Leviathan.]"
 ],
 "npc_about": "NPC\nLeprechaun Lachlan was an NPC aboard Shamrock Express. They could be found standing on chair at the port of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Shamrock Scylla": {
 "npc": "Leprechaun Landon",
@@ -71401,7 +71931,7 @@
 " [tasks: Catch and return 1 Shamrock Scylla.]"
 ],
 "npc_about": "NPC\nLeprechaun Landon was an NPC aboard Shamrock Express. They could be found at the stern of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Larry's Lost Gold": {
 "npc": "Leprechaun Larry",
@@ -71410,7 +71940,7 @@
 " [tasks: Obtain 3 Gold Coin for Leprechaun Larry.]"
 ],
 "npc_about": "NPC\nLeprechaun Larry was an NPC aboard Shamrock Express. They could be found standing on Clover Captain's left.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Grand Rainbow Collection": {
 "npc": "Leprechaun Lawrence",
@@ -71419,7 +71949,7 @@
 " [tasks: Obtain 3 Shamrock Salmon for Leprechaun Lawrence.; Obtain 3 Clover Carp for Leprechaun Lawrence.; Obtain 3 Rainbow Ribbonfish for Leprechaun Lawrence.; Obtain 3 Fortune Flounder for Leprechaun Lawrence.; Obtain 1 Rainbow Leviathan for Leprechaun Lawrence.]"
 ],
 "npc_about": "NPC\nLeprechaun Lawrence was an NPC aboard Shamrock Express. They could be found standing on a barrel at the bow of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Ribbon of the Rainbow": {
 "npc": "Leprechaun Lenny",
@@ -71428,7 +71958,7 @@
 " [tasks: Obtain 5 Rainbow Ribbonfish for Leprechaun Lenny]"
 ],
 "npc_about": "NPC\nLeprechaun Lenny was an NPC aboard Shamrock Express. They could be found at the port of the boat, near the Lucky Appraiser.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Lucky Megalodon": {
 "npc": "Leprechaun Leo",
@@ -71437,7 +71967,7 @@
 " [tasks: Catch and return 1 Shamrock Megalodon.]"
 ],
 "npc_about": "NPC\nLeprechaun Leo was an NPC aboard Shamrock Express. They could be found standing next to Leprechaun Landon.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Bloop of Luck": {
 "npc": "Leprechaun Levi",
@@ -71446,7 +71976,7 @@
 " [tasks: Catch and return 1 Shamrock Bloop Fish.]"
 ],
 "npc_about": "NPC\nLeprechaun Levi was an NPC aboard Shamrock Express. They could be found at the starboard of the boat, next to the Lucky Appraiser.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Shamrock Hunt": {
 "npc": "Leprechaun Liam",
@@ -71455,7 +71985,7 @@
 " [tasks: Catch and return 1 Shamrock Scylla, Shamrock Megalodon, Shamrock Kraken, Shamrock Bloop Fish, or Shamrock Leviathan.]"
 ],
 "npc_about": "NPC\nLeprechaun Liam was an NPC aboard Shamrock Express. They could be found standing on a chair at the front part of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "golden Fortune": {
 "npc": "Leprechaun Logan",
@@ -71464,7 +71994,7 @@
 " [tasks: Obtain 1 Lucky Gold Fortune Flounder.; Obtain 1 Lucky Gold Rainbow Leviathan.]"
 ],
 "npc_about": "NPC\nLeprechaun Logan was an NPC aboard Shamrock Express. They could be found at the starboard of the boat, near Leprechaun Liam.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Leviathan of Luck": {
 "npc": "Leprechaun Louis",
@@ -71473,7 +72003,7 @@
 " [tasks: Catch and return 1 Shamrock Leviathan.]"
 ],
 "npc_about": "NPC\nLeprechaun Louis was an NPC aboard Shamrock Express. They could be found standing next to Leprechaun Lawrence at the bow of the boat.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Clover Carp Gathering": {
 "npc": "Leprechaun Lucas",
@@ -71482,7 +72012,7 @@
 " [tasks: Obtain 2 Clover Carp for Leprechaun Lucas; Obtain 3 Four Leaf Clover for Leprechaun Lucas]"
 ],
 "npc_about": "NPC\nLeprechaun Lucas was an NPC aboard Shamrock Express. They could be found standing at the bow of the boat, \nnext to the Lucky Angler.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Kraken of Clover": {
 "npc": "Leprechaun Luke",
@@ -71491,7 +72021,7 @@
 " [tasks: Catch and return 1 Shamrock Kraken.]"
 ],
 "npc_about": "NPC\nLeprechaun Luke was an NPC aboard Shamrock Express. They could be found standing on Clover Captain's right.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Leprechaun Sno: Rainbow Leviathan": {
 "npc": "Leprechaun Sno",
@@ -71501,7 +72031,7 @@
 "Return to Leprechaun Sno with your catch!"
 ],
 "npc_about": "NPC\nLeprechaun Sno was an NPC located at Boreal Pines. They could be found inside a green-roofed cabin in the south of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Leprechaun Sno: Golden Rainbow": {
 "npc": "Leprechaun Sno",
@@ -71511,7 +72041,7 @@
 "Return to Leprechaun Sno with your catch!"
 ],
 "npc_about": "NPC\nLeprechaun Sno was an NPC located at Boreal Pines. They could be found inside a green-roofed cabin in the south of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Leprechaun Sno: Shamrock Leviathan": {
 "npc": "Leprechaun Sno",
@@ -71521,7 +72051,7 @@
 "Return to Leprechaun Sno with your catch!"
 ],
 "npc_about": "NPC\nLeprechaun Sno was an NPC located at Boreal Pines. They could be found inside a green-roofed cabin in the south of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Leprechaun Sno: Frozen Fortune": {
 "npc": "Leprechaun Sno",
@@ -71531,7 +72061,7 @@
 "Return to Leprechaun Sno with your catch!"
 ],
 "npc_about": "NPC\nLeprechaun Sno was an NPC located at Boreal Pines. They could be found inside a green-roofed cabin in the south of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischfest 2026: Lifeguard Lisa": {
 "npc": "Lifeguard Lisa",
@@ -71655,7 +72185,7 @@
 "Abnormality Research: Hue of Solemn [tasks: Catch and return 1 Orca; Catch and return 1 Penguin with Crab Cages]"
 ],
 "npc_about": "NPC\nLuneth was an NPC located at Underground Music Venue. She could be found standing across from Seraphel.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Remembrance: Departure of Self": {
 "npc": "Luneth",
@@ -71664,7 +72194,7 @@
 "Luneth needs you to return \"Lost Souls\" to her... A ton of them. [tasks: Catch and return 11 Butterfly; Catch and return 11 Butterfly; Catch and return 30 Butterfly; Catch and return 15 Butterfly; Catch and return 15 Butterfly; Catch and return 15 Butterfly; Catch and return 15 Butterfly; Catch and return 15 Butterfly; Catch and return 15 Butterfly; Catch and return 19 Butterfly; Catch and return 19 Butterfly]"
 ],
 "npc_about": "NPC\nLuneth was an NPC located at Underground Music Venue. She could be found standing across from Seraphel.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "A Celestial Conjuring": {
 "npc": "Lyren",
@@ -71710,7 +72240,7 @@
 ],
 "gps": "(coordinates -2573, -316, -2390)",
 "npc_about": "Mad Chemist is an NPC located at Toxic Grove. They can be found at the base of the cliff of the pool where the Rotbloom spawns.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Cultist Lair: Maelira": {
 "npc": "Maelira",
@@ -71827,7 +72357,7 @@
 " [tasks: Catch 15 Fischmas 3 fish for Mayor Molasses]"
 ],
 "npc_about": "Mayor Molasses is an NPC located at Gingerbread Town. They can be found standing near the first house to the left of the snowy pathway.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Rod of the Singularity: Collapse": {
 "npc": "Merlin",
@@ -71872,7 +72402,7 @@
 ],
 "gps": "(coordinates -2527, -310, 2935)",
 "npc_about": "Mike is an NPC located at Living Garden. He can be found standing next to a blue-roofed house.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "A Lobster Fan": {
 "npc": "Mike (Waveborne)",
@@ -72408,7 +72938,7 @@
 ],
 "gps": "(coordinates -2972, 143, -2161)",
 "npc_about": "Oliver is an NPC located at Lost Jungle. They can be found in the river beneath the waterfall, located on the opposite side of where the Azure Of Lagoon can be purchased.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Olivia's Dream": {
 "npc": "Olivia",
@@ -72418,7 +72948,7 @@
 ],
 "gps": "(coordinates -2617, -317, -2447)",
 "npc_about": "Olivia is an NPC located at Toxic Grove. She can be found near the shipwright.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Orin: A Proper Bobber": {
 "npc": "Orin",
@@ -72816,7 +73346,7 @@
 "Return to Quartermaster Val at the City Commissary."
 ],
 "npc_about": "Quartermaster Val is an NPC located at the Deep City. He can be found not so far from the Bounty Tracker.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Abyssal Trade Network": {
 "npc": "Quartermaster Val",
@@ -72826,7 +73356,7 @@
 "Return to Quartermaster Val at the City Commissary."
 ],
 "npc_about": "Quartermaster Val is an NPC located at the Deep City. He can be found not so far from the Bounty Tracker.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "FischFright 2026: Rave": {
 "npc": "Rave",
@@ -72843,7 +73373,7 @@
 "Bring the Reaper a Shiny Sparkling Darkened Rubber Ducky. [tasks: Obtain 1 Rubber Ducky for Reaper.]"
 ],
 "npc_about": "NPC\nReaper was an NPC located at Underground Music Venue. They could be found next to the player when entering the Underground Music Venue, up against the wall.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Soulreaper (Reaper)": {
 "npc": "Reaper",
@@ -72852,7 +73382,7 @@
 "Find the three ghosts buddies scattered across the world and deliver a Soulreaper part to each. Then return to the Reaper. [tasks: Deliver the Soulreaper Handle to the first ghost buddy.; Deliver the Soulreaper Blade to the second ghost buddy.; Deliver the Soulreaper Bonds to the third ghost buddy.]"
 ],
 "npc_about": "NPC\nReaper was an NPC located at Underground Music Venue. They could be found next to the player when entering the Underground Music Venue, up against the wall.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving - Reed-Roast Rachel": {
 "npc": "Reed-Roast Rachel",
@@ -72942,7 +73472,7 @@
 "Return to Rivet to deliver the materials."
 ],
 "npc_about": "NPC\nRivet was an NPC located at Underground Music Venue. He could be found behind the venue counter.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Rivet: Repairing the Rod": {
 "npc": "Rivet",
@@ -72952,7 +73482,7 @@
 "Return to Rivet to deliver the rare materials."
 ],
 "npc_about": "NPC\nRivet was an NPC located at Underground Music Venue. He could be found behind the venue counter.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Rivet: Powering the Rod": {
 "npc": "Rivet",
@@ -72962,7 +73492,7 @@
 "Return to Rivet to claim the Steampunk Rod."
 ],
 "npc_about": "NPC\nRivet was an NPC located at Underground Music Venue. He could be found behind the venue counter.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The True Tryhard [Part 1]": {
 "npc": "RoRed",
@@ -73015,7 +73545,7 @@
 "Retrieve the missing helmet and return it to its owner. [tasks: Return the missing helmet to the guard]"
 ],
 "npc_about": "Royal Guard 1 is an NPC located at Bellona's Frenzy of War. It can be found near the left side of the entrance to the fourth Bellona sword.\nIts dialogue will display as a notification on the player's screen.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Royal Guard: Guard Trial": {
 "npc": "Royal Guard 2",
@@ -73024,7 +73554,7 @@
 "Perfect catch 5 fish during a War Surge to satisfy the Royal Guard. [tasks: Perfect catch 5 fish during a War Surge]"
 ],
 "npc_about": "Royal Guard 2 is an NPC located at Bellona's Frenzy of War. It can be found near the entrance of a barred gate, located right-side of the Shattered Aegis Shard.\nIts dialogue will display as a notification on the player's screen.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Royal Guard: Shattered Shield": {
 "npc": "Royal Guard 3",
@@ -73033,7 +73563,7 @@
 "Find the missing shield shards and return them to the Royal Guard. [tasks: Return 5 shield fragments to the Royal Guard]"
 ],
 "npc_about": "Royal Guard 3 is an NPC located at Bellona's Frenzy of War. It can be found near the main fishing pool within this area, located left of the entrance to the first Bellona sword.\nIts dialogue will display as a notification on the player's screen.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Holiday (Elite Token)": {
 "npc": "Runaway Elf",
@@ -73062,7 +73592,7 @@
 "Speak to Ryusei at the Skycrest Sanctuary."
 ],
 "npc_about": "Ryusei is an NPC located at Skycrest. He can be found a the top of a mountain next to the broken windmill.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Wish of the Sky: Harnessing Power": {
 "npc": "Ryusei",
@@ -73072,7 +73602,7 @@
 "Return to Ryusei to receive the Siren's Tear."
 ],
 "npc_about": "Ryusei is an NPC located at Skycrest. He can be found a the top of a mountain next to the broken windmill.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Wish of the Sky:": {
 "npc": "Ryusei",
@@ -73081,7 +73611,7 @@
 "Ryusei has directed you to the"
 ],
 "npc_about": "Ryusei is an NPC located at Skycrest. He can be found a the top of a mountain next to the broken windmill.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischfest 2026: Sammy Hark": {
 "npc": "Sammy Hark",
@@ -73482,7 +74012,7 @@
 "Return to Seraphel with the Heavenly Handfish."
 ],
 "npc_about": "NPC\nSeraphel was an NPC located at Underground Music Venue. They could be found just before and to the left of the venue stage.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Seraphel: A Celestial Tune": {
 "npc": "Seraphel",
@@ -73492,7 +74022,7 @@
 "Return to Seraphel with the Shiny Celestial Flying Fish."
 ],
 "npc_about": "NPC\nSeraphel was an NPC located at Underground Music Venue. They could be found just before and to the left of the venue stage.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Seraphel: A Blessed Hymn": {
 "npc": "Seraphel",
@@ -73502,7 +74032,7 @@
 "Return to Seraphel with the Shiny Blessed Harmonic Dove."
 ],
 "npc_about": "NPC\nSeraphel was an NPC located at Underground Music Venue. They could be found just before and to the left of the venue stage.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Seraphel: Wings of the Heavens": {
 "npc": "Seraphel",
@@ -73512,7 +74042,7 @@
 "Return to Seraphel to claim the Wingkeeper Rod."
 ],
 "npc_about": "NPC\nSeraphel was an NPC located at Underground Music Venue. They could be found just before and to the left of the venue stage.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Valentides 2026: Seraphine": {
 "npc": "Seraphine",
@@ -73531,7 +74061,7 @@
 "You caught ! Bring it back to the Shady Angler."
 ],
 "npc_about": "Shady Angler is an NPC located at The Shady Bazaar. They can be found standing near the Admin Relic Dealer.",
-"notes": "shady-angler-quest-mechanic\n<!--"
+"notes": "shady-angler-quest-mechanic"
 },
 "The Deep: Patrol Fleet Material": {
 "npc": "Shipwright Kael",
@@ -73541,7 +74071,7 @@
 "Return to Shipwright Kael at the Deep City Docks."
 ],
 "npc_about": "Shipwright Kael is an NPC located at Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Deep Submersive Project": {
 "npc": "Shipwright Kael",
@@ -73551,7 +74081,7 @@
 "Return to Shipwright Kael at the Deep City Docks."
 ],
 "npc_about": "Shipwright Kael is an NPC located at Deep City.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischmas Factory Assistant: Short Elf": {
 "npc": "Short Elf",
@@ -73862,7 +74392,7 @@
 "Sector 1P-4 is dark. Gather what the specialist needs to synthesize the Reinforced Housing, then bring it to the sector tower. [tasks: Obtain 25 Chitin Plate for Sledge; Obtain 20 Salvage Scrap for Sledge; Obtain 1 Refined Scrap for Sledge; Obtain 1 Hardened Chitin for Sledge; Install the Reinforced Housing in Sector 1P-4]"
 ],
 "npc_about": "Sledge is an NPC located at the Outer Deep. He can be found inside a sunken ship, near The Blind Oracle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Scrap Extraction": {
 "npc": "Sledge",
@@ -73872,7 +74402,7 @@
 "Return to Sledge at the Srapper's Forge."
 ],
 "npc_about": "Sledge is an NPC located at the Outer Deep. He can be found inside a sunken ship, near The Blind Oracle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Armored Shells": {
 "npc": "Sledge",
@@ -73882,7 +74412,7 @@
 "Return to Sledge at the Srapper's Forge."
 ],
 "npc_about": "Sledge is an NPC located at the Outer Deep. He can be found inside a sunken ship, near The Blind Oracle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Heavy Metallurgy": {
 "npc": "Sledge",
@@ -73892,7 +74422,7 @@
 "Return to Sledge at the Srapper's Forge."
 ],
 "npc_about": "Sledge is an NPC located at the Outer Deep. He can be found inside a sunken ship, near The Blind Oracle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Master Smith's Honor": {
 "npc": "Sledge",
@@ -73902,7 +74432,7 @@
 "Return to Sledge at the Srapper's Forge."
 ],
 "npc_about": "Sledge is an NPC located at the Outer Deep. He can be found inside a sunken ship, near The Blind Oracle.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischmas 2026: Sleet the Snowman": {
 "npc": "Sleet the Snowman",
@@ -73928,7 +74458,7 @@
 ],
 "gps": "(coordinates 334, 135, 327)",
 "npc_about": "Smurfette was an Event-exclusive NPC located at Moosewood during the Smurf Event.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Snowblade": {
 "npc": "Sno",
@@ -73982,7 +74512,7 @@
 "Ask Dr. Crookspine about a Translator [tasks: Talk to Dr. Crookspine to learn about Glorp]"
 ],
 "npc_about": "Sophisticated Glorp is an NPC located at Roslit Bay. They can be found to the right of the Roslit Bay Pond in Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Glorp Bonding (Sophisticated Glorp)": {
 "npc": "Sophisticated Glorp",
@@ -73991,7 +74521,7 @@
 "Gleeb gloop GOB!!!! [tasks: Catch 15 fish with Gleebous mutation]"
 ],
 "npc_about": "Sophisticated Glorp is an NPC located at Roslit Bay. They can be found to the right of the Roslit Bay Pond in Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving - Spirit Gatherer Sam": {
 "npc": "Spirit Gatherer Sam",
@@ -74038,7 +74568,7 @@
 "Bring the parts back to Sprocket at the Northstar Express."
 ],
 "npc_about": "Sprocket is an NPC located at Moosewood. They can be found next to the Northstar Express as the Express Operator.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Northstar Fuel": {
 "npc": "Sprocket",
@@ -74048,7 +74578,7 @@
 "Bring the Coal to Sprocket at the Northstar Express."
 ],
 "npc_about": "Sprocket is an NPC located at Moosewood. They can be found next to the Northstar Express as the Express Operator.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Sprout & Friends": {
 "npc": "Sprout",
@@ -74092,7 +74622,7 @@
 ],
 "gps": "(coordinates 1924, -2778, 803)",
 "npc_about": "NPC\nStreamer was an NPC located at Streamer Hideout. They could be found in the room that requires a Clout Carp to unlock.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischfest 2026: Summersweet Sam": {
 "npc": "Summersweet Sam",
@@ -74309,7 +74839,7 @@
 "Return to Thalor Virewood in the Everturn Forest."
 ],
 "npc_about": "Thalor Virewood is an NPC located at Everturn Forest. They can be found next to a red-roofed tiny house.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Everturn Forest: Night Fisher": {
 "npc": "Thalor Virewood",
@@ -74319,7 +74849,7 @@
 "Return to Thalor Virewood in the Everturn Forest."
 ],
 "npc_about": "Thalor Virewood is an NPC located at Everturn Forest. They can be found next to a red-roofed tiny house.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Everturn Forest: Spirit Seeker": {
 "npc": "Thalor Virewood",
@@ -74329,7 +74859,7 @@
 "Return to Thalor Virewood in the Everturn Forest."
 ],
 "npc_about": "Thalor Virewood is an NPC located at Everturn Forest. They can be found next to a red-roofed tiny house.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Alpine Climbers (1/2)": {
 "npc": "The Alpine Climbers",
@@ -74339,7 +74869,7 @@
 "Return to The Alpine Climbers at their Cozy Cabin in Snowcap."
 ],
 "npc_about": "NPC\nThe Alpine Climbers is an NPC located at Snowcap Island during Fischgiving 3. He can be found sitting in an open cabin near the docks.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Alpine Climbers (2/2)": {
 "npc": "The Alpine Climbers",
@@ -74349,7 +74879,7 @@
 "Return to The Alpine Climbers at their Cozy Cabin in Snowcap."
 ],
 "npc_about": "NPC\nThe Alpine Climbers is an NPC located at Snowcap Island during Fischgiving 3. He can be found sitting in an open cabin near the docks.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Unseen Guidance": {
 "npc": "The Blind Oracle",
@@ -74359,7 +74889,7 @@
 "Return to the Blind Oracle at the Lower Deep Shrine."
 ],
 "npc_about": "The Blind Oracle is an NPC located at the Outer Deep. She can be found near the Lower Deep in front of a crashed ship, where Sledge can be found.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Eyeless Truth": {
 "npc": "The Blind Oracle",
@@ -74369,7 +74899,7 @@
 "Return to the Blind Oracle at the Lower Deep Shrine."
 ],
 "npc_about": "The Blind Oracle is an NPC located at the Outer Deep. She can be found near the Lower Deep in front of a crashed ship, where Sledge can be found.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Canopy Explorers (1/3)": {
 "npc": "The Canopy Explorers",
@@ -74379,7 +74909,7 @@
 "Return to The Canopy Explorers at their Cozy Cabin in Lost Jungle."
 ],
 "npc_about": "NPC\nThe Canopy Explorers is an NPC located at Lost Jungle during Fischgiving 3. He can be found sitting in an open cabin near the Shipwright.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Canopy Explorers (2/3)": {
 "npc": "The Canopy Explorers",
@@ -74389,7 +74919,7 @@
 "Return to The Canopy Explorers at their Cozy Cabin in Lost Jungle."
 ],
 "npc_about": "NPC\nThe Canopy Explorers is an NPC located at Lost Jungle during Fischgiving 3. He can be found sitting in an open cabin near the Shipwright.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Canopy Explorers (3/3)": {
 "npc": "The Canopy Explorers",
@@ -74399,7 +74929,7 @@
 "Return to The Canopy Explorers at their Cozy Cabin in Lost Jungle."
 ],
 "npc_about": "NPC\nThe Canopy Explorers is an NPC located at Lost Jungle during Fischgiving 3. He can be found sitting in an open cabin near the Shipwright.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep Main Quest&#8282; Restoring 1P-2": {
 "npc": "The Cartographer",
@@ -74408,7 +74938,7 @@
 "Sector 1P-2 is dark. Gather what the specialist needs to synthesize the Abyssal Lens, then bring it to the sector tower. [tasks: Obtain 15 Prism Scale for The Cartographer; Obtain 10 Bio-Fluid for The Cartographer; Obtain 1 Ancient Bone for The Cartographer; Install the Abyssal Lens in Sector 1P-2]"
 ],
 "npc_about": "The Cartographer is an NPC located at the Outer Deep. He can be found inside a bubble site on a mountain.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep&#8282; Charting the Shallows": {
 "npc": "The Cartographer",
@@ -74418,7 +74948,7 @@
 "Return to the Cartographer at the Sector 1P-2 Survey Post."
 ],
 "npc_about": "The Cartographer is an NPC located at the Outer Deep. He can be found inside a bubble site on a mountain.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep&#8282; Surveying Current Lanes": {
 "npc": "The Cartographer",
@@ -74428,7 +74958,7 @@
 "Return to the Cartographer at the Sector 1P-2 Survey Post."
 ],
 "npc_about": "The Cartographer is an NPC located at the Outer Deep. He can be found inside a bubble site on a mountain.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep&#8282; Complete Sounding": {
 "npc": "The Cartographer",
@@ -74438,7 +74968,7 @@
 "Return to the Cartographer at the Sector 1P-2 Survey Post."
 ],
 "npc_about": "The Cartographer is an NPC located at the Outer Deep. He can be found inside a bubble site on a mountain.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep&#8282; Depth Surveyor": {
 "npc": "The Cartographer",
@@ -74448,7 +74978,7 @@
 "Return to the Cartographer at the Sector 1P-2 Survey Post."
 ],
 "npc_about": "The Cartographer is an NPC located at the Outer Deep. He can be found inside a bubble site on a mountain.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Cloud Visitors (1/3)": {
 "npc": "The Cloud Visitors",
@@ -74458,7 +74988,7 @@
 "Return to The Cloud Visitors at their Cozy Cabin in Skycrest."
 ],
 "npc_about": "NPC\nThe Cloud Visitors is an NPC located at Skycrest during Fischgiving 3. She can be found sitting in an open cabin east of the spinning unbroken windmill.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Cloud Visitors (2/3)": {
 "npc": "The Cloud Visitors",
@@ -74468,7 +74998,7 @@
 "Return to The Cloud Visitors at their Cozy Cabin in Skycrest."
 ],
 "npc_about": "NPC\nThe Cloud Visitors is an NPC located at Skycrest during Fischgiving 3. She can be found sitting in an open cabin east of the spinning unbroken windmill.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Cloud Visitors (3/3)": {
 "npc": "The Cloud Visitors",
@@ -74478,7 +75008,7 @@
 "Return to The Cloud Visitors at their Cozy Cabin in Skycrest."
 ],
 "npc_about": "NPC\nThe Cloud Visitors is an NPC located at Skycrest during Fischgiving 3. She can be found sitting in an open cabin east of the spinning unbroken windmill.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Coastal Bakers (1/5)": {
 "npc": "The Coastal Bakers",
@@ -74488,7 +75018,7 @@
 "Return to The Coastal Bakers at their Cozy Cabin in Roslit Bay."
 ],
 "npc_about": "NPC\nThe Coastal Bakers is an NPC located at Roslit Bay during Fischgiving 3. He can be found sitting in an open cabin south of Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Coastal Bakers (2/5)": {
 "npc": "The Coastal Bakers",
@@ -74498,7 +75028,7 @@
 "Return to The Coastal Bakers at their Cozy Cabin in Roslit Bay."
 ],
 "npc_about": "NPC\nThe Coastal Bakers is an NPC located at Roslit Bay during Fischgiving 3. He can be found sitting in an open cabin south of Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Coastal Bakers (3/5)": {
 "npc": "The Coastal Bakers",
@@ -74508,7 +75038,7 @@
 "Return to The Coastal Bakers at their Cozy Cabin in Roslit Bay."
 ],
 "npc_about": "NPC\nThe Coastal Bakers is an NPC located at Roslit Bay during Fischgiving 3. He can be found sitting in an open cabin south of Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Coastal Bakers (4/5)": {
 "npc": "The Coastal Bakers",
@@ -74518,7 +75048,7 @@
 "Return to The Coastal Bakers at their Cozy Cabin in Roslit Bay."
 ],
 "npc_about": "NPC\nThe Coastal Bakers is an NPC located at Roslit Bay during Fischgiving 3. He can be found sitting in an open cabin south of Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Coastal Bakers (5/5)": {
 "npc": "The Coastal Bakers",
@@ -74528,7 +75058,7 @@
 "Return to The Coastal Bakers at their Cozy Cabin in Roslit Bay."
 ],
 "npc_about": "NPC\nThe Coastal Bakers is an NPC located at Roslit Bay during Fischgiving 3. He can be found sitting in an open cabin south of Glorp's Hideout.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Desert Nomads (1/3)": {
 "npc": "The Desert Nomads",
@@ -74538,7 +75068,7 @@
 "Return to The Desert Nomads at their Cozy Cabin in Sunstone Island."
 ],
 "npc_about": "NPC\nThe Desert Nomads is an NPC located at Sunstone Island during Fischgiving 3. He can be found sitting in an open cabin next to the crane without planks on it.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Desert Nomads (2/3)": {
 "npc": "The Desert Nomads",
@@ -74548,7 +75078,7 @@
 "Return to The Desert Nomads at their Cozy Cabin in Sunstone Island."
 ],
 "npc_about": "NPC\nThe Desert Nomads is an NPC located at Sunstone Island during Fischgiving 3. He can be found sitting in an open cabin next to the crane without planks on it.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Desert Nomads (3/3)": {
 "npc": "The Desert Nomads",
@@ -74558,7 +75088,7 @@
 "Return to The Desert Nomads at their Cozy Cabin in Sunstone Island."
 ],
 "npc_about": "NPC\nThe Desert Nomads is an NPC located at Sunstone Island during Fischgiving 3. He can be found sitting in an open cabin next to the crane without planks on it.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Cthulhu's Head": {
 "npc": "The Dreamers Eye",
@@ -74577,7 +75107,7 @@
 "Return to The Everturn Herbalists at their Cozy Cabin in Everturn Forest."
 ],
 "npc_about": "NPC\nThe Everturn Herbalists is an NPC located at Everturn Forest during Fischgiving 3. She can be found sitting in an open cabin in the middle of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Everturn Herbalists (2/3)": {
 "npc": "The Everturn Herbalists",
@@ -74587,7 +75117,7 @@
 "Return to The Everturn Herbalists at their Cozy Cabin in Everturn Forest."
 ],
 "npc_about": "NPC\nThe Everturn Herbalists is an NPC located at Everturn Forest during Fischgiving 3. She can be found sitting in an open cabin in the middle of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Everturn Herbalists (3/3)": {
 "npc": "The Everturn Herbalists",
@@ -74597,7 +75127,7 @@
 "Return to The Everturn Herbalists at their Cozy Cabin in Everturn Forest."
 ],
 "npc_about": "NPC\nThe Everturn Herbalists is an NPC located at Everturn Forest during Fischgiving 3. She can be found sitting in an open cabin in the middle of the island.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Fossil Hunters (1/3)": {
 "npc": "The Fossil Hunters",
@@ -74607,7 +75137,7 @@
 "Return to The Fossil Hunters at their Cozy Cabin in Ancient Isle."
 ],
 "npc_about": "NPC\nThe Fossil Hunters is an NPC located at Ancient Isle during Fischgiving 3. He can be found sitting in an open cabin southeast from entrance to Ancient Archives.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Fossil Hunters (2/3)": {
 "npc": "The Fossil Hunters",
@@ -74617,7 +75147,7 @@
 "Return to The Fossil Hunters at their Cozy Cabin in Ancient Isle."
 ],
 "npc_about": "NPC\nThe Fossil Hunters is an NPC located at Ancient Isle during Fischgiving 3. He can be found sitting in an open cabin southeast from entrance to Ancient Archives.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Fossil Hunters (3/3)": {
 "npc": "The Fossil Hunters",
@@ -74627,7 +75157,7 @@
 "Return to The Fossil Hunters at their Cozy Cabin in Ancient Isle."
 ],
 "npc_about": "NPC\nThe Fossil Hunters is an NPC located at Ancient Isle during Fischgiving 3. He can be found sitting in an open cabin southeast from entrance to Ancient Archives.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Guide: Getting Started": {
 "npc": "The Guide",
@@ -74636,7 +75166,7 @@
 " [tasks: Perfect Catch 10 Flying Fish]"
 ],
 "npc_about": "NPC\nThe Guide was an NPC located at Underground Music Venue. They could be found sitting right in front of Luneth.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Guide: Shimmer": {
 "npc": "The Guide",
@@ -74645,7 +75175,7 @@
 " [tasks: Perfect Catch 150 fish with Castbound in Shimmer]"
 ],
 "npc_about": "NPC\nThe Guide was an NPC located at Underground Music Venue. They could be found sitting right in front of Luneth.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Guide: Final Stretch": {
 "npc": "The Guide",
@@ -74654,7 +75184,7 @@
 " [tasks: Own Flimsy Rod, Carbon Rod, Steady Rod, Arctic Rod, Mythical Rod, Trident Rod, Rod Of The Depths, Rod Of The Forgotten Fang, Heaven's Rod, Tempest Rod, Zeus Rod, Ethereal Prism Rod, Free Spirit Rod, Great Rod of Oscar and Ruinous Oath.]"
 ],
 "npc_about": "NPC\nThe Guide was an NPC located at Underground Music Venue. They could be found sitting right in front of Luneth.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Marooned Castaways (1/3)": {
 "npc": "The Marooned Castaways",
@@ -74664,7 +75194,7 @@
 "Return to The Marooned Castaways at their Cozy Cabin in Castaway Cliffs."
 ],
 "npc_about": "NPC\nThe Marooned Castaways is an NPC located at Castaway Cliffs during Fischgiving 3. She can be found sitting in an open cabin near the fishing area.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Marooned Castaways (2/3)": {
 "npc": "The Marooned Castaways",
@@ -74674,7 +75204,7 @@
 "Return to The Marooned Castaways at their Cozy Cabin in Castaway Cliffs."
 ],
 "npc_about": "NPC\nThe Marooned Castaways is an NPC located at Castaway Cliffs during Fischgiving 3. She can be found sitting in an open cabin near the fishing area.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Marooned Castaways (3/3)": {
 "npc": "The Marooned Castaways",
@@ -74684,7 +75214,7 @@
 "Return to The Marooned Castaways at their Cozy Cabin in Castaway Cliffs."
 ],
 "npc_about": "NPC\nThe Marooned Castaways is an NPC located at Castaway Cliffs during Fischgiving 3. She can be found sitting in an open cabin near the fishing area.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Phantom Mariners (1/2)": {
 "npc": "The Phantom Mariners",
@@ -74694,7 +75224,7 @@
 "Return to The Phantom Mariners at their Cozy Cabin in Forsaken Shores."
 ],
 "npc_about": "NPC\nThe Phantom Mariners is an NPC located at Forsaken Shores during Fischgiving 3. He can be found sitting in an open cabin northwest of the skull.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Phantom Mariners (2/2)": {
 "npc": "The Phantom Mariners",
@@ -74704,7 +75234,7 @@
 "Return to The Phantom Mariners at their Cozy Cabin in Forsaken Shores."
 ],
 "npc_about": "NPC\nThe Phantom Mariners is an NPC located at Forsaken Shores during Fischgiving 3. He can be found sitting in an open cabin northwest of the skull.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Restless One": {
 "npc": "The Restless One",
@@ -74732,7 +75262,7 @@
 "Return to The Shellbound Settlers at their Cozy Cabin in Terrapin Island."
 ],
 "npc_about": "NPC\nThe Shellbound Settlers is an NPC located at Terrapin Island during Fischgiving 3. She can be found sitting in an open cabin near the docks.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Shellbound Settlers (2/3)": {
 "npc": "The Shellbound Settlers",
@@ -74742,7 +75272,7 @@
 "Return to The Shellbound Settlers at their Cozy Cabin in Terrapin Island."
 ],
 "npc_about": "NPC\nThe Shellbound Settlers is an NPC located at Terrapin Island during Fischgiving 3. She can be found sitting in an open cabin near the docks.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Shellbound Settlers (3/3)": {
 "npc": "The Shellbound Settlers",
@@ -74752,7 +75282,7 @@
 "Return to The Shellbound Settlers at their Cozy Cabin in Terrapin Island."
 ],
 "npc_about": "NPC\nThe Shellbound Settlers is an NPC located at Terrapin Island during Fischgiving 3. She can be found sitting in an open cabin near the docks.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Swamp Spore Clan (1/2)": {
 "npc": "The Swamp Spore Clan",
@@ -74762,7 +75292,7 @@
 "Return to The Swamp Spore Clan at their Cozy Cabin in Mushgrove Swamp."
 ],
 "npc_about": "NPC\nThe Swamp Spore Clan is an NPC located at Mushgrove Swamp during Fischgiving 3. She can be found sitting in an open cabin near Alligator Marsh.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Swamp Spore Clan (2/2)": {
 "npc": "The Swamp Spore Clan",
@@ -74772,7 +75302,7 @@
 "Return to The Swamp Spore Clan at their Cozy Cabin in Mushgrove Swamp."
 ],
 "npc_about": "NPC\nThe Swamp Spore Clan is an NPC located at Mushgrove Swamp during Fischgiving 3. She can be found sitting in an open cabin near Alligator Marsh.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Woodcutter Dynasty (1/2)": {
 "npc": "The Woodcutter Dynasty",
@@ -74782,7 +75312,7 @@
 "Return to The Woodcutter Dynasty at their Cozy Cabin in Boreal Pines."
 ],
 "npc_about": "NPC\nThe Woodcutter Dynasty is an NPC located at Boreal Pines during Fischgiving 3. He can be found sitting in an open cabin in front of the entrance to the Crystal Fissure.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Fischgiving: The Woodcutter Dynasty (2/2)": {
 "npc": "The Woodcutter Dynasty",
@@ -74792,7 +75322,7 @@
 "Return to The Woodcutter Dynasty at their Cozy Cabin in Boreal Pines."
 ],
 "npc_about": "NPC\nThe Woodcutter Dynasty is an NPC located at Boreal Pines during Fischgiving 3. He can be found sitting in an open cabin in front of the entrance to the Crystal Fissure.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Boulder Rescue: Theo's Request": {
 "npc": "Theo",
@@ -74836,8 +75366,7 @@
 "Orik has finally decided you are worth his time. Bring the frame. [tasks: Obtain 50 Salvage Scrap for Tinkerer Orik; Obtain 40 Chitin Plate for Tinkerer Orik; Obtain 5 Refined Scrap for Tinkerer Orik; Obtain 3 Hardened Chitin for Tinkerer Orik; Obtain 1 Crushed Diving Helmet for Tinkerer Orik]",
 "Return to Tinkerer Orik at the Lower Scaffolding."
 ],
-"npc_about": "Tinkerer Orik is an NPC located in the Outer Deep. He can be found near a chained beacon tower.",
-"notes": "<!--"
+"npc_about": "Tinkerer Orik is an NPC located in the Outer Deep. He can be found near a chained beacon tower."
 },
 "The Deep: Biological Wiring": {
 "npc": "Tinkerer Orik",
@@ -74846,8 +75375,7 @@
 "The frame needs nerves. Living ones. [tasks: Obtain 1 Pacific Footballfish for Tinkerer Orik; Obtain 1 Luminous Hake for Tinkerer Orik; Obtain 1 Dark Snailfish for Tinkerer Orik]",
 "Return to Tinkerer Orik at the Lower Scaffolding."
 ],
-"npc_about": "Tinkerer Orik is an NPC located in the Outer Deep. He can be found near a chained beacon tower.",
-"notes": "<!--"
+"npc_about": "Tinkerer Orik is an NPC located in the Outer Deep. He can be found near a chained beacon tower."
 },
 "The Deep: Core Activation & Testing": {
 "npc": "Tinkerer Orik",
@@ -74856,8 +75384,7 @@
 "The Ancient Energy Core was lost in the Monstrous Cusk hunt. Find it at the edge of the Outer Deep. [tasks: Retrieve the Ancient Energy CoreIt can be found at the coordinates 1100, -2395, -13340. from the edge of the Outer Deep]",
 "Return to Tinkerer Orik at the Lower Scaffolding."
 ],
-"npc_about": "Tinkerer Orik is an NPC located in the Outer Deep. He can be found near a chained beacon tower.",
-"notes": "<!--"
+"npc_about": "Tinkerer Orik is an NPC located in the Outer Deep. He can be found near a chained beacon tower."
 },
 "Fischmas 2026: Tinsel Tilly": {
 "npc": "Tinsel Tilly",
@@ -74899,7 +75426,7 @@
 "Three strange figures have been seen around Moosewood at night. Find each of them. [tasks: Find the Lantern Figure; Find the Diver; Find the Watchman]"
 ],
 "npc_about": "Todd is an NPC located at Moosewood. They can be found inside Inn Keeper's house, laying on a bed.",
-"notes": "- In order to complete Todd's second quest, the player needs to talk with the ..? NPC.\n<!--"
+"notes": "- In order to complete Todd's second quest, the player needs to talk with the ..? NPC."
 },
 "Whispers Below: Coded Words": {
 "npc": "Todd",
@@ -74908,7 +75435,7 @@
 "Equip all three items and return to the figure at the lighthouse at night. [tasks: Convince the figure at the lighthouse.]"
 ],
 "npc_about": "Todd is an NPC located at Moosewood. They can be found inside Inn Keeper's house, laying on a bed.",
-"notes": "- In order to complete Todd's second quest, the player needs to talk with the ..? NPC.\n<!--"
+"notes": "- In order to complete Todd's second quest, the player needs to talk with the ..? NPC."
 },
 "Sandslasher Curiosity": {
 "npc": "Tom",
@@ -75012,7 +75539,7 @@
 ],
 "gps": "(coordinates 359, 133, 223)",
 "npc_about": "NPC\nTwitch Viewer was an NPC who was located at Moosewood during the Twitch Rivals event. They could be found at the docks, in between the Shipwright and Marlon Friend.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Gone Fishing... Live! The Hideout": {
 "npc": "Twitch Viewer",
@@ -75022,7 +75549,7 @@
 ],
 "gps": "(coordinates 359, 133, 223)",
 "npc_about": "NPC\nTwitch Viewer was an NPC who was located at Moosewood during the Twitch Rivals event. They could be found at the docks, in between the Shipwright and Marlon Friend.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Gone Fishing... Live! Clout Carp": {
 "npc": "Twitch Viewer",
@@ -75032,7 +75559,7 @@
 ],
 "gps": "(coordinates 359, 133, 223)",
 "npc_about": "NPC\nTwitch Viewer was an NPC who was located at Moosewood during the Twitch Rivals event. They could be found at the docks, in between the Shipwright and Marlon Friend.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Gone Fishing... Live! Meet the Streamer!": {
 "npc": "Twitch Viewer",
@@ -75042,7 +75569,7 @@
 ],
 "gps": "(coordinates 359, 133, 223)",
 "npc_about": "NPC\nTwitch Viewer was an NPC who was located at Moosewood during the Twitch Rivals event. They could be found at the docks, in between the Shipwright and Marlon Friend.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Vaelor: Chart the Veil": {
 "npc": "Vaelor",
@@ -75106,7 +75633,7 @@
 "Return to Vesper at the Thermal Vents."
 ],
 "npc_about": "Vesper of the Deep is an NPC located at the Lower Deep. They can be found in the middle of the zone.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "The Deep: Scalded Abyss": {
 "npc": "Vesper of the Deep",
@@ -75116,7 +75643,7 @@
 "Return to Vesper at the Thermal Vents."
 ],
 "npc_about": "Vesper of the Deep is an NPC located at the Lower Deep. They can be found in the middle of the zone.",
-"notes": "- --><!--"
+"notes": "- -->"
 },
 "Vimble's Fragment": {
 "npc": "Vimble",

@@ -50,7 +50,11 @@ SECTIONS = [
         ("flight_recorder", "Save reel recordings", "bool", None,
          "Keeps pictures of recent reels in the debug folder (helps fix problems).", False),
         ("auto_update", "Check for updates", "bool", None,
-         "Looks for a newer version when it starts, and asks before installing.", False),
+         "Installs a newer version when it starts (and puts the old one back if it won't start).", False),
+    ]),
+    ("Look", [
+        ("ui_scene", "Fishing animation", "bool", None,
+         "The little stick figure fishing at the bottom of the window. Uses almost no power.", False),
     ]),
 ]
 

@@ -223,6 +223,8 @@ def _auto_refresh(days=3.0):
     fetch only the changed pages in the background (build_guide.py --refresh); the new data is
     used the next time the Guide opens. Copies without the pages (friends) skip this: their
     Guide data arrives with each update."""
+    if os.environ.get("FM_NO_GUIDE_REFRESH") == "1":
+        return
     try:
         here = os.path.dirname(os.path.abspath(__file__))
         stamp = os.path.join(here, "bigdata", "keep", "wiki_pages", "stamp.txt")

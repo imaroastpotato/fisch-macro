@@ -151,6 +151,17 @@ class Overlay:
             tk.Label(self.body, text=ver, fg=FAINT, bg=BG, font=(SANS, 9)).pack(side="bottom", pady=(2, 0))
         self.hint.pack(pady=(8, 0))
 
+        # the little animated fishing scene (Settings: ui_scene false turns it off)
+        self.scene = None
+        try:
+            import ui_scene
+            self.scene = ui_scene.Scene(self.body, self.m, bg=BG)
+            self.scene.frame.pack(fill="x", pady=(10, 0))
+            self.scene_shown = True
+            self._scene_check()
+        except Exception:
+            self.scene = None                        # never let a drawing break the macro
+
         for w in (self.card, top, self.state, self.detail, self.timer):
             w.bind("<ButtonPress-1>", self._start_drag)
             w.bind("<B1-Motion>", self._drag)
@@ -277,6 +288,17 @@ class Overlay:
         self.root.geometry(f"+{e.x_root - self._dx}+{e.y_root - self._dy}")
 
     # ------------------------------------------------------------------ refresh
+    def _scene_check(self):
+        """Settings > Look > Fishing animation: hide / show it without a restart."""
+        want = bool(self.m.cfg.get("ui_scene", True))
+        if self.scene and want != self.scene_shown:
+            if want:
+                self.scene.frame.pack(fill="x", pady=(10, 0), after=self.hint)
+            else:
+                self.scene.frame.pack_forget()
+            self.scene.paused = not want
+            self.scene_shown = want
+
     def tick(self):
         m = self.m
         if m.quit.is_set():
@@ -294,6 +316,7 @@ class Overlay:
             self.popup(text)
         try:
             self._refresh()
+            self._scene_check()
         except Exception:
             pass                                       # a display hiccup must never stop fishing
         self.root.after(100, self.tick)

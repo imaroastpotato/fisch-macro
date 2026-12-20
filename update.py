@@ -12,6 +12,7 @@ No update_url (the default) = no checks, nothing goes online."""
 import hashlib
 import io
 import json
+import time
 import os
 import shutil
 import sys
@@ -75,11 +76,58 @@ def check(cfg=None, timeout=6):
     try:
         with urllib.request.urlopen(url, timeout=timeout) as r:
             info = json.loads(r.read(200_000).decode())
+        if _read(SKIP).strip() == info.get("version"):
+            return None                                 # this one didn't start here before
         if _key(info.get("version", "0")) > _key(local_version()) and info.get("zip", "").startswith("https://"):
             return info
     except Exception:
         pass
     return None
+
+
+TRIAL = os.path.join(HERE, ".update-trial")     # "a new version is in, not yet seen working"
+SKIP = os.path.join(HERE, ".update-skip")       # a version that didn't start here: don't reinstall
+
+
+def trial_ok():
+    """The macro's window is up: the new version works on this Mac."""
+    try:
+        os.remove(TRIAL)
+    except OSError:
+        pass
+
+
+def trial_check():
+    """Run at every start, BEFORE the macro itself. A trial marker still there means the newly
+    installed version never got its window up last time: put the old files back, skip that
+    version until a newer one is offered, and say so. Returns a message if it rolled back."""
+    if not os.path.exists(TRIAL):
+        return None
+    try:
+        bad = json.load(open(TRIAL)).get("version", "")
+    except Exception:
+        bad = ""
+    backup = os.path.join(HERE, ".update-backup")
+    n = 0
+    if os.path.isdir(backup):
+        for name in os.listdir(backup):
+            if name in KEEP or name.startswith("."):
+                continue
+            shutil.copy2(os.path.join(backup, name), os.path.join(HERE, name))
+            n += 1
+    open(SKIP, "w").write(bad)
+    trial_ok()
+    msg = (f"The new version ({bad}) didn't start on this Mac, so the previous one was put back "
+           f"({n} files). It will update again when a newer version comes out.")
+    _notify(msg)
+    return msg
+
+
+def _mark_trial(info):
+    try:
+        json.dump({"version": info.get("version"), "t": time.time()}, open(TRIAL, "w"))
+    except OSError:
+        pass
 
 
 def install(info, timeout=60):
@@ -127,6 +175,7 @@ def install(info, timeout=60):
             py = os.path.join(HERE, ".venv", "bin", "python")
             if os.path.exists(py):
                 os.system(f'"{py}" -m pip install -q -r "{os.path.join(HERE, "requirements.txt")}"')
+    _mark_trial(info)
     return True, f"updated to {info.get('version')} ({changed} files). Old files are in .update-backup."
 
 
@@ -182,6 +231,9 @@ def auto_install(info):
 
 
 if __name__ == "__main__":
+    trial_check()                       # a new version that didn't start last time -> roll back
+    if "--trial-check" in sys.argv:
+        sys.exit(0)
     info = check()
     if "--check" in sys.argv:
         print(f"this version: {local_version()}")
