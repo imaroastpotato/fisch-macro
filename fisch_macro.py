@@ -197,6 +197,9 @@ def load_config():
 # ----------------------------------------------------------------------------- macro
 _HOME_PREF = os.environ.get("FM_HOME_PREF", "1") == "1"
 _STICK_IN_BAR = os.environ.get("FM_STICK_IN_BAR", "1") == "1"
+_PROG_FIX = os.environ.get("FM_PROG_FIX", "1") == "1"     # progress bar: reject plain dark rows
+_ROD_WATCH = os.environ.get("FM_ROD_WATCH", "1") == "1"   # re-read the rod when its slot changes
+_OATH_TRUTH = os.environ.get("FM_OATH_TRUTH", "1") == "1"  # Oath: score perfects from its bar
 
 
 class Macro:
@@ -1015,16 +1018,33 @@ class Macro:
         w = rgb.shape[1]
         c0, c1 = max(int((px0 - x0) / (x1 - x0) * w), 0), int((px1 - x0) / (x1 - x0) * w)
 
+        def top(dy):
+            return int(self.track_row + gap + dy) - ph // 2
+
         def strip(dy):
             yc = int(self.track_row + gap + dy)
             return rgb[max(yc - ph // 2, 0):yc - ph // 2 + ph, c0:c1]
+
+        def ok(dy):
+            s = strip(dy)
+            if s.shape[0] < 1 or s.shape[1] < 10:
+                return 0.0
+            sc = reel_green.progress_score(s)
+            if sc < 0.8:
+                return 0.0
+            if not _PROG_FIX:
+                return sc
+            # it must also stand out from the rows around it (a plain dark strip scores 1.0 above)
+            ct = reel_green.progress_contrast(rgb, top(dy), ph, c0, c1)
+            return sc * min(1.0, ct / 25.0) if ct >= reel_green.PROG_CONTRAST else 0.0
         # the bar sits a few px higher/lower with some rods: find it, then stick to it
         dy = getattr(self, "prog_dy", None)
-        if dy is None or reel_green.progress_score(strip(dy)) < 0.8:
-            best = max(range(-4, 9), key=lambda d: reel_green.progress_score(strip(d))
-                       if strip(d).shape[0] >= 1 and strip(d).shape[1] >= 10 else -1)
-            if reel_green.progress_score(strip(best)) >= 0.8:
+        if dy is None or ok(dy) <= 0:
+            best = max(range(-4, 9), key=ok)
+            if ok(best) > 0:
                 self.prog_dy = dy = best
+            elif _PROG_FIX:
+                return None                    # can't see the progress bar right now: unknown, not 0
             elif dy is None:
                 dy = 0
         prog = strip(dy)
@@ -1266,6 +1286,16 @@ class Macro:
             return
         if full is not None and now - self.rod_checked > (10 if self.rod is None else 120):
             self.check_rod(full)
+        elif full is not None and _ROD_WATCH:
+            # the rod slot's picture changed (rod swapped in the inventory?): re-read it now,
+            # not up to 2 minutes later (meanwhile the wrong rod's reader and learning are used)
+            sig = rods.slot_signature(full, cfg["rod_key"])
+            old = getattr(self, "_slot_sig", None)
+            if sig is not None and old is not None and sig.shape == old.shape \
+                    and float(np.abs(sig - old).mean()) > 0.12 and now - self.rod_checked > 3:
+                self.check_rod(full)
+            if sig is not None:
+                self._slot_sig = sig
         if cfg["shake_mode"] == "none":
             self.set("Waiting", f"for bite {now - self.cast_at:4.1f}s")
             # waiting unusually long: keep a picture so a missed reel can be diagnosed
@@ -1444,6 +1474,10 @@ class Macro:
         prog_max = 0.0
         cap_s = 0.0
         out_s, out_last = 0.0, None             # time the fish spent outside the bar
+        # Ruinous Oath shows its perfect catch: the bar shrinks while it lasts and snaps back
+        # to full size when it's lost (the game's own verdict, not our fish reading)
+        oath = {"on": self.rod == "Ruinous Oath" and _OATH_TRUTH, "min": 1.0, "shrunk": False,
+                "big": 0, "lost": None}
 
         prog_reg = self.progress_rect(win) if cfg["reel_mode"] == "green" else None
         rec = self._rec_start()
@@ -1613,6 +1647,17 @@ class Macro:
                 hist.clear()
                 continue
             saw_bar = True
+            if oath["on"] and oath["lost"] is None and not boss_on:
+                w_ = r.bar_r - r.bar_l
+                oath["min"] = min(oath["min"], w_)
+                if oath["min"] < 0.355:
+                    oath["shrunk"] = True
+                if oath["shrunk"] and w_ > oath["min"] + 0.06:
+                    oath["big"] += 1               # 3 looks in a row: not a one-frame misread
+                    if oath["big"] >= 3:
+                        oath["lost"] = now - t0
+                else:
+                    oath["big"] = 0
             if out_last is not None and not (r.bar_l <= r.fish <= r.bar_r):
                 out_s += min(now - out_last, 0.1)
             out_last = now
@@ -1745,10 +1790,16 @@ class Macro:
             self.last_catch = time.time()
             self.unresponsive_reels = self.unresponsive_reels + 1 if fixes >= 2 else 0
             perfect = out_s < 0.02
+            verdict = "PERFECT" if perfect else f"not perfect: fish out of bar {out_s:.2f}s"
+            if oath["on"] and not boss_on and (oath["shrunk"] or time.time() - t0 > 3.0):
+                perfect = oath["shrunk"] and oath["lost"] is None
+                verdict = ("PERFECT" if perfect else
+                           f"not perfect: lost at {oath['lost']:.1f}s" if oath["lost"] is not None
+                           else "not perfect: lost in the first 2s")
+                verdict += f" (Oath bar; fish read out {out_s:.2f}s)"
             self.perfects += perfect
             log.info("CAUGHT #%d in %.1fs (final progress %s) %s", self.catches,
-                     time.time() - t0, "?" if progress is None else f"{progress:.0%}",
-                     "PERFECT" if perfect else f"not perfect: fish out of bar {out_s:.2f}s")
+                     time.time() - t0, "?" if progress is None else f"{progress:.0%}", verdict)
             self.set("Caught", f"#{self.catches}")
             if self.can_read_names and self.win:
                 threading.Thread(target=self._read_catch, args=(dict(self.win),),

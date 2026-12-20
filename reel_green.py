@@ -736,6 +736,25 @@ def progress_score(strip):
     return float((filled | empty).mean() * left)
 
 
+def progress_contrast(rgb, top, ph, c0, c1):
+    """How much rows top..top+ph stand out from the rows just above and below them. The real
+    progress bar is a thin strip with its own colour (fill + dark empty part + outline); plain
+    background or a dark track edge looks the same 3 px further up or down (score near 0).
+    progress_score alone gives a plain dark strip full marks (it looks like an empty bar)."""
+    H = rgb.shape[0]
+    a0, a1 = top - 3, top + ph + 2
+    if top < 0 or a0 < 0 or a1 + 1 > H or c1 - c0 < 10:
+        return 0.0
+    mid = rgb[top:top + ph, c0:c1].astype(np.int16).mean(axis=0)
+    up = rgb[a0:a0 + 1, c0:c1].astype(np.int16).mean(axis=0)
+    dn = rgb[a1:a1 + 1, c0:c1].astype(np.int16).mean(axis=0)
+    d = np.minimum(np.abs(mid - up).sum(axis=1), np.abs(mid - dn).sum(axis=1)) / 3
+    return float(np.median(d))
+
+
+PROG_CONTRAST = 10.0
+
+
 def read_progress(strip):
     """strip: rgb crop of the progress bar's interior. Returns fill 0..1 (fills from the left)."""
     a = strip.astype(np.int16)

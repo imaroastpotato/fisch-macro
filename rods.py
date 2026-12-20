@@ -97,6 +97,31 @@ HOTBAR = (0.2, 0.90, 0.8, 1.0)        # where the hotbar is, fractions of the wi
 SLOT_W = 0.0469                       # one slot's width (window fraction); slot 5 is centred
 
 
+def slot_signature(window_rgb, slot):
+    """The rod name's white text in hotbar slot `slot`, as a small 0/1 picture: when it
+    changes, the rod in that slot may have changed (re-read the name then, instead of waiting
+    for the next timed check). None while the hotbar is hidden (it is during reels)."""
+    try:
+        import numpy as _np
+        h, w = window_rgb.shape[:2]
+        cx = 0.5 + (int(slot) - 5) * SLOT_W
+        a0, a1 = int(w * (cx - SLOT_W * 0.42)), int(w * (cx + SLOT_W * 0.42))
+        crop = window_rgb[int(h * 0.935):int(h * 0.995), max(a0, 0):a1]
+        if crop.size == 0:
+            return None
+        text = (crop.min(axis=2) >= 190)          # white letters (scenery behind is rarely pure white)
+        if text.mean() < 0.01:
+            return None                           # no hotbar on screen
+        ys = _np.linspace(0, text.shape[0] - 1, 12).astype(int)
+        xs = _np.linspace(0, text.shape[1] - 1, 24).astype(int)
+        # a little blur so a 1 px shift doesn't count as a change
+        t = text.astype(_np.float32)
+        t = (t + _np.roll(t, 1, 0) + _np.roll(t, -1, 0) + _np.roll(t, 1, 1) + _np.roll(t, -1, 1)) / 5
+        return t[_np.ix_(ys, xs)]
+    except Exception:
+        return None
+
+
 def equipped(window_rgb, slot):
     """Name of the rod in hotbar slot `slot` (1-9), or None."""
     h, w = window_rgb.shape[:2]

@@ -3,6 +3,7 @@
 Same job as the old Overlay in fisch_macro.py (which stays as a fallback): shows what the macro
 is doing, the session's numbers, and has Start/Pause, Teach, Settings and Quit. Drag it anywhere;
 the "–" button folds it down to one line. Only tkinter, nothing to install."""
+import os
 import sys
 import time
 import tkinter as tk
@@ -194,10 +195,68 @@ class Overlay:
         box.config(state="disabled")
         box.pack(padx=14)
         close = self.root.destroy if final else w.destroy
-        FlatButton(w, "Close & quit" if final else "Close", close).pack(anchor="e", padx=14, pady=12)
+        note = tk.Label(w, text="", fg=DIM, bg=BG, font=(SANS, 11), justify="left", wraplength=420)
+        row = tk.Frame(w, bg=BG)
+        row.pack(fill="x", padx=14, pady=12)
+        FlatButton(row, "Close & quit" if final else "Close", close).pack(side="right")
+        FlatButton(row, "Make tuning file", lambda: self._make_pack(note)).pack(side="left")
+        note.pack(anchor="w", padx=14, pady=(0, 12))
         w.protocol("WM_DELETE_WINDOW", close)
         if final:
             self.root.withdraw()
+
+    def _make_pack(self, note):
+        """The session's reels as one small file on the Desktop, to send to whoever tunes the
+        macro (reel_pack.py)."""
+        if getattr(self, "_packing", False):
+            return
+        self._packing = True
+        note.config(text="Making the file…", fg=DIM)
+        m = self.m
+        try:
+            summary = m.summary_text()
+        except Exception:
+            summary = ""
+        try:
+            version = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSION")).read().strip()
+        except OSError:
+            version = ""
+
+        box = {}
+
+        def work():                       # background thread: no tk calls in here
+            try:
+                import reel_pack
+                box["res"] = reel_pack.make_pack(getattr(m, "session_t0", time.time() - 3600), summary, version)
+            except Exception as ex:
+                box["res"] = (None, f"couldn't make it: {ex}")
+
+        def check():                      # main thread: show the result when it's there
+            if "res" not in box:
+                try:
+                    self.root.after(200, check)
+                except tk.TclError:
+                    self._packing = False
+                return
+            self._packing = False
+            path, msg = box["res"]
+            try:
+                if path:
+                    note.config(fg=FG, text=f"Saved on your Desktop: {os.path.basename(path)}\n{msg}.\n"
+                                            f"Send this file to the friend who tunes your macro "
+                                            f"(Discord, AirDrop or email).")
+                    try:
+                        import subprocess
+                        subprocess.Popen(["open", "-R", path])     # show it in Finder (macOS)
+                    except Exception:
+                        pass
+                else:
+                    note.config(fg=FG, text="No file: " + msg)
+            except tk.TclError:
+                pass
+        import threading
+        threading.Thread(target=work, daemon=True).start()
+        self.root.after(200, check)
 
     def _start_drag(self, e):
         self._dx, self._dy = e.x_root - self.root.winfo_x(), e.y_root - self.root.winfo_y()

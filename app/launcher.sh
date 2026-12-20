@@ -22,7 +22,9 @@ note() { osascript -e "display notification \"$1\" with title \"Fisch Macro\"" >
 # 1. program files -> ~/Fisch Macro (first time, or when this app is newer). Settings are kept.
 pv=$(cat "$PAYLOAD/VERSION" 2>/dev/null || echo 0)
 dv=$(cat "$DEST/VERSION" 2>/dev/null || echo 0)
-if [[ ! -f "$DEST/fisch_macro.py" || "$pv" > "$dv" ]]; then
+autoload -Uz is-at-least
+newer() { [[ "$1" != "$2" ]] && is-at-least "$2" "$1"; }   # numbers, not text: .10 is after .9
+if [[ ! -f "$DEST/fisch_macro.py" ]] || newer "$pv" "$dv"; then
   mkdir -p "$DEST" || { say_box "Couldn't make the folder $DEST"; exit 1; }
   for f in "$PAYLOAD"/*(D); do
     n="${f:t}"

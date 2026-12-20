@@ -136,10 +136,37 @@ def ask_and_install(info):
     return yes and msg is not None
 
 
+def _notify(text):
+    """A small macOS notification (nothing on other systems)."""
+    try:
+        import subprocess
+        t = text.replace('"', "'")
+        subprocess.run(["osascript", "-e", f'display notification "{t}" with title "Fisch Macro"'],
+                       timeout=5, capture_output=True)
+    except Exception:
+        pass
+
+
+def auto_install(info):
+    """Install without asking (setting update_ask false, the default): settings are kept and the
+    old files go to .update-backup. Says what happened in a notification."""
+    old = local_version()
+    ok, msg = install(info)
+    if ok:
+        _notify(f"Updated to {info.get('version')} (was {old}). Your settings are kept.")
+    else:
+        _notify(f"Couldn't update to {info.get('version')}: {msg}")
+    print(msg)
+    return ok
+
+
 if __name__ == "__main__":
     info = check()
     if "--check" in sys.argv:
         print(f"this version: {local_version()}")
         print(f"update available: {info['version']}" if info else "no update (or update_url not set)")
     elif info:
-        ask_and_install(info)
+        if _cfg().get("update_ask", False):
+            ask_and_install(info)
+        else:
+            auto_install(info)
