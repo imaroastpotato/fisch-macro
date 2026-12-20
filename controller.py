@@ -14,6 +14,8 @@ from collections import deque
 
 import numpy as np
 
+_FREEZE_SKIP = __import__("os").environ.get("FM_FREEZE_SKIP", "0") == "1"   # tested 2026-12-20 in game_sim: no gain
+
 DT = 1 / 60
 PLAN_STEPS = (0, 1, 2, 4, 7, 11, 16, 22)
 
@@ -735,6 +737,8 @@ class OathMPC:
             return
         half = float(hs[-1])
         lo, hi = half + 0.004, 1 - half - 0.004
+        if _FREEZE_SKIP and np.ptp(bs) < 0.004 and bs.min() > lo and bs.max() < hi:
+            return              # bar held still by the game (start of every reel): nothing to learn
         # windows against a wall are kept: the models clamp at the walls too, and a bar that
         # stays pinned while the clicks say "move away" is the clearest sign of flipped controls
         n0 = 1

@@ -138,8 +138,17 @@ class Overlay:
         self.toggle_btn = FlatButton(btns, "▶  Start", self.m.toggle, bg="#1f6f45", bold=True)
         self.toggle_btn.pack(side="left", fill="x", expand=True)
         FlatButton(btns, "Teach", self.m.toggle_teach).pack(side="left", padx=(6, 0))
+        # the session window: catches so far + "Make tuning file"
+        FlatButton(btns, "Session", lambda: self.popup(self.m.summary_text())).pack(side="left", padx=(6, 0))
+        try:
+            import update
+            ver = "v" + update.version_name()
+        except Exception:
+            ver = ""
         self.hint = tk.Label(self.body, text="F6 start / pause   ·   F7 quit   ·   F8 teach",
                              fg=FAINT, bg=BG, font=(SANS, 10))
+        if ver:                                      # version, right under the keys
+            tk.Label(self.body, text=ver, fg=FAINT, bg=BG, font=(SANS, 9)).pack(side="bottom", pady=(2, 0))
         self.hint.pack(pady=(8, 0))
 
         for w in (self.card, top, self.state, self.detail, self.timer):
@@ -218,8 +227,9 @@ class Overlay:
         except Exception:
             summary = ""
         try:
-            version = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "VERSION")).read().strip()
-        except OSError:
+            import update
+            version = f"{update.version_name()} (build {update.local_version()})"
+        except Exception:
             version = ""
 
         box = {}
@@ -227,7 +237,9 @@ class Overlay:
         def work():                       # background thread: no tk calls in here
             try:
                 import reel_pack
-                box["res"] = reel_pack.make_pack(getattr(m, "session_t0", time.time() - 3600), summary, version)
+                # this session, or the last 12 hours (people often reopen the macro to press it)
+                since = min(getattr(m, "session_t0", time.time()), time.time() - 12 * 3600)
+                box["res"] = reel_pack.make_pack(since, summary, version)
             except Exception as ex:
                 box["res"] = (None, f"couldn't make it: {ex}")
 

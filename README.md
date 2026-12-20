@@ -17,6 +17,16 @@ You don't need anything installed first: the app sets everything up.
 
 In Fisch: rod in hotbar slot 3, stand at the water, press **F6** to start/pause, **F7** quit, **F8** teach.
 The status card has **⚙ Settings** (rod slot, AI helper, auto-stop, recordings, updates) and **–** to fold it small.
+
+**Version and updates:** the version is the small number at the bottom of the card (e.g. `v1.4.0`;
+it works like Minecraft's: the middle number goes up for new things, the last one for fixes). The
+macro checks for an update each time it starts, installs it and restarts by itself; your settings
+are kept. What changed is in `CHANGELOG.md`. No version at the bottom = a version from before
+updates worked everywhere: get the newest one once from the download link you were given.
+
+**Tuning file:** press **Session** on the card (or wait for the end-of-session window) and then
+**Make tuning file**. A zip called "Fisch reels …" appears on your Desktop with your last
+hours of reels; email it to whoever tunes your macro, with the subject **Fisch reels**.
 Something wrong? Look at ~/Library/Logs/Fisch Macro.log, or delete ~/Fisch Macro/.setup-done and open
 the app again to rerun the setup.
 

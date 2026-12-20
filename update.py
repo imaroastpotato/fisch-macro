@@ -25,6 +25,27 @@ KEEP = {"config.json", "learned.json", "catches.csv", "macro.log", "doctor.txt",
 CODE_EXT = (".py", ".json", ".txt", ".sh", ".command", ".md", "VERSION")
 
 
+def version_name():
+    """The version people see, e.g. 1.4.0 (falls back to the build number)."""
+    try:
+        with open(os.path.join(HERE, "version_name.txt")) as f:
+            v = f.read().strip()
+            if v:
+                return v
+    except OSError:
+        pass
+    v = local_version()
+    if v == "0":                       # a developer's folder, not a release: newest changelog entry
+        try:
+            import re
+            m = re.search(r"^## (\d+\.\d+\.\d+)", open(os.path.join(HERE, "CHANGELOG.md")).read(), re.M)
+            if m:
+                return m.group(1) + "-dev"
+        except OSError:
+            pass
+    return v
+
+
 def local_version():
     try:
         with open(os.path.join(HERE, "VERSION")) as f:
@@ -153,9 +174,9 @@ def auto_install(info):
     old = local_version()
     ok, msg = install(info)
     if ok:
-        _notify(f"Updated to {info.get('version')} (was {old}). Your settings are kept.")
+        _notify(f"Updated to {info.get('name') or info.get('version')}. Your settings are kept.")
     else:
-        _notify(f"Couldn't update to {info.get('version')}: {msg}")
+        _notify(f"Couldn't update to {info.get('name') or info.get('version')}: {msg}")
     print(msg)
     return ok
 

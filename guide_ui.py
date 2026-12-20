@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sys
+import time
 import tkinter as tk
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -217,8 +218,31 @@ def fish_details(f):
 
 
 # ------------------------------------------------------------------ window
+def _auto_refresh(days=3.0):
+    """If this Mac keeps the wiki pages (bigdata/keep/wiki_pages) and they're older than `days`,
+    fetch only the changed pages in the background (build_guide.py --refresh); the new data is
+    used the next time the Guide opens. Copies without the pages (friends) skip this: their
+    Guide data arrives with each update."""
+    try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        stamp = os.path.join(here, "bigdata", "keep", "wiki_pages", "stamp.txt")
+        if not os.path.exists(stamp) or time.time() - os.path.getmtime(stamp) < days * 86400:
+            return
+        lock = stamp + ".running"
+        if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 1800:
+            return
+        open(lock, "w").write(str(os.getpid()))
+        import subprocess
+        subprocess.Popen(["nice", "-n", "15", sys.executable, os.path.join(here, "build_guide.py"), "--refresh"],
+                         cwd=here, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True)
+    except Exception:
+        pass
+
+
 class GuideWindow:
     def __init__(self, parent=None, macro=None):
+        _auto_refresh()
         self.m = macro
         self.own_root = parent is None
         w = self.win = tk.Tk() if parent is None else tk.Toplevel(parent)

@@ -2390,6 +2390,32 @@ def doctor():
     print("Saved to doctor.txt - send that file (and debug/doctor_view.png) if you need help.")
 
 
+def _self_update():
+    """At start-up, however the macro was started (app, Start command, run.sh, Linux): if a newer
+    version is offered, install it (settings kept) and restart on it. Copies without an update
+    address (a developer's own folder) skip this. Never stops the macro from starting."""
+    try:
+        import update
+        if not (load_config().get("update_url") or "").startswith("https://"):
+            return
+        info = update.check(timeout=5)
+        if not info:
+            return
+        name = info.get("name") or info.get("version")
+        log.info("update available: %s (you have %s) - installing", name, update.version_name())
+        ok, msg = update.install(info)
+        log.info("update: %s", msg)
+        update._notify(f"Updated to {name}. Your settings are kept." if ok else f"Couldn't update: {msg}")
+        if ok:
+            args = [a for a in sys.argv if a != "--no-update"] + ["--no-update"]
+            os.execv(sys.executable, [sys.executable] + args)      # start again on the new files
+    except Exception as ex:
+        try:
+            log.info("update check skipped: %s", ex)
+        except Exception:
+            pass
+
+
 def main():
     if "--doctor" in sys.argv:
         doctor()
@@ -2408,6 +2434,8 @@ def main():
             print()
         return
     setup_logging()
+    if "--no-update" not in sys.argv:
+        _self_update()
     cfg = load_config()
     if cfg.get("window_rect") and hasattr(platform_io, "set_window_override"):
         platform_io.set_window_override(cfg["window_rect"])

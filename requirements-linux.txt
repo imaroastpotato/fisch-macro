@@ -1,5 +1,0 @@
-mss
-numpy
-pillow
-evdev
-python-xlib

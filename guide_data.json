@@ -8272,7 +8272,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.1% chance)",
-"Gurt Dream (0.2% chance)"
+"Gurt Dream (0.2% chance)",
+"Fischmas Dream (0.25% chance)"
 ],
 "spots": [
 "Roslit Bay - Clam Abundance",
@@ -11078,7 +11079,8 @@
 "Secret Storm (5% chance)",
 "Skies of Anguish (50% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "recommended_rod": "Training Rod",
 "spots": [
@@ -15172,7 +15174,8 @@
 "Rocks (0.001% chance)",
 "Super Rockfall (0.1% chance)",
 "Divine Dream (0.001% chance)",
-"Gurt Dream (0.002% chance)"
+"Gurt Dream (0.002% chance)",
+"Fischmas Dream (0.0025% chance)"
 ],
 "spots": [
 "Keepers Altar"
@@ -17285,7 +17288,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.1% chance)",
-"Gurt Dream (0.2% chance)"
+"Gurt Dream (0.2% chance)",
+"Fischmas Dream (0.25% chance)"
 ],
 "spots": [
 "Moosewood - Docks",
@@ -22300,7 +22304,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.067% chance)",
-"Gurt Dream (0.134% chance)"
+"Gurt Dream (0.134% chance)",
+"Fischmas Dream (0.1675% chance)"
 ],
 "spots": [
 "Sunstone Island"
@@ -28056,7 +28061,8 @@
 "admin_events": [
 "Tidefall Resurgence (0.001% chance)",
 "Divine Dream (0.002% chance)",
-"Gurt Dream (0.004% chance)"
+"Gurt Dream (0.004% chance)",
+"Fischmas Dream (0.0045% chance)"
 ],
 "spots": [
 "Inner Tidefall Castle",
@@ -34360,7 +34366,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.001% chance)",
-"Gurt Dream (0.002% chance)"
+"Gurt Dream (0.002% chance)",
+"Fischmas Dream (0.001% chance)"
 ],
 "wiki": {
 "About": "Him is a Divine Secret fish found rarely in any body of water.",
@@ -39008,7 +39015,8 @@
 "admin_events": [
 "Secret Storm (5% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "recommended_rod": "Training Rod",
 "spots": [
@@ -39460,7 +39468,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.067% chance)",
-"Gurt Dream (0.134% chance)"
+"Gurt Dream (0.134% chance)",
+"Fischmas Dream (0.1675% chance)"
 ],
 "spots": [
 "Desolate Deep - Desolate Pocket"
@@ -42881,7 +42890,8 @@
 "Divine Dream (5% chance)",
 "Gurt Dream (7% chance)",
 "Pufferfish Party (9% chance)",
-"Only Pufferfish Party (9% chance)"
+"Only Pufferfish Party (9% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "recommended_rod": "Training Rod",
 "spots": [
@@ -43874,7 +43884,8 @@
 "passive_block": "3",
 "value_type": "Peppermints",
 "admin_events": [
-"Fischmas Miracle (1% chance)"
+"Fischmas Miracle (1% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "spots": [
 "Fischmas 3"
@@ -45799,7 +45810,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.05% chance)",
-"Gurt Dream (0.1% chance)"
+"Gurt Dream (0.1% chance)",
+"Fischmas Dream (0.125% chance)"
 ],
 "spots": [
 "Lost Jungle"
@@ -49782,7 +49794,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.04% chance)",
-"Gurt Dream (0.08% chance)"
+"Gurt Dream (0.08% chance)",
+"Fischmas Dream (0.1% chance)"
 ],
 "spots": [
 "Castaway Cliffs"
@@ -49790,8 +49803,7 @@
 "wiki": {
 "About": "Razorfin is a Divine Secret fish found rarely at Castaway Cliffs.",
 "Description": "Bestiary Entry: A scarred and extremely lethal shark; known for causing catastrophic ship accidents.",
-"Obtainment": "The Razorfin can be obtained from fishing in Castaway Cliffs at a fixed 1/25,000 (0.004%) chance.\n<!--",
-"Gameplay Notes": "-->",
+"Obtainment": "The Razorfin can be obtained from fishing in Castaway Cliffs at a fixed 1/25,000 (0.004%) chance.",
 "Catch Quips": "A DIVINE SECRET!!!"
 }
 },
@@ -54514,7 +54526,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.004% chance)",
-"Gurt Dream (0.008% chance)"
+"Gurt Dream (0.008% chance)",
+"Fischmas Dream (0.01% chance)"
 ],
 "wiki": {
 "About": "Seraphfin is a Divine Secret fish found rarely in any body of water.",
@@ -63992,7 +64005,8 @@
 "passive_block": "4",
 "admin_events": [
 "Divine Dream (0.067% chance)",
-"Gurt Dream (0.134% chance)"
+"Gurt Dream (0.134% chance)",
+"Fischmas Dream (0.1675% chance)"
 ],
 "spots": [
 "Ocean"
@@ -67330,7 +67344,8 @@
 "Secret Storm (3% chance)",
 "Semi Chaos (3% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "wiki": {
 "About": "🐋 is a Secret fish found rarely in any body of water.",
@@ -67372,7 +67387,8 @@
 "Semi Chaos (3% chance)",
 "🐟 (Admin Event) (1% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "wiki": {
 "About": "🐟 is a Secret fish found rarely in any body of water.",
@@ -67413,7 +67429,8 @@
 "Secret Storm (3% chance)",
 "Semi Chaos (3% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "wiki": {
 "About": "🐡 is a Secret fish found rarely in any body of water.",
@@ -67454,7 +67471,8 @@
 "Secret Storm (3% chance)",
 "Semi Chaos (3% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "wiki": {
 "About": "🦈 is a Secret fish found rarely in any body of water.",
@@ -67528,7 +67546,8 @@
 "Secret Storm (3% chance)",
 "Semi Chaos (3% chance)",
 "Divine Dream (5% chance)",
-"Gurt Dream (7% chance)"
+"Gurt Dream (7% chance)",
+"Fischmas Dream (5% chance)"
 ],
 "wiki": {
 "About": "🦑 is a Secret fish found rarely in any body of water.",
