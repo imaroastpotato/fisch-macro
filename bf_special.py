@@ -137,6 +137,7 @@ class SpecialAction:
         self.reset()
         self.presses = 0
         self.fallbacks = 0
+        self.press_log = []              # (clock time, why) of every press, for the flight recorder
         self.trace = None                # set to [] to record (t, marker x, middle)
 
     def reset(self):
@@ -157,6 +158,8 @@ class SpecialAction:
                 return
             self.done = True
         self.presses += 1
+        self.press_log.append((self.clock(), why))
+        self.press_log = self.press_log[-50:]
         try:
             self.press()
         except Exception:

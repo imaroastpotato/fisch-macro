@@ -93,23 +93,27 @@ def _log_lines(since):
     return out[-3000:]
 
 
-def _jpeg_pictures(folder, every=2, quality=60):
-    """This reel's pictures as JPEG stacks (every `every`-th picture), plus the matching bands.csv."""
+def _jpeg_pictures(folder, every=2, quality=60, kind="bands"):
+    """This reel's pictures as JPEG stacks (every `every`-th picture), plus the matching csv.
+    kind "bands" = the reel bar, "popup" = Black Fairy's Special Action popup."""
     from PIL import Image
     import numpy as np
     try:
-        with open(os.path.join(folder, "bands.csv")) as f:
-            bt = [r["t"] for r in csv.DictReader(f)]
-    except (OSError, KeyError):
+        with open(os.path.join(folder, kind + ".csv")) as f:
+            head = f.readline().strip()
+            bt = [ln.split(",")[1] for ln in f if ln.strip()]
+    except (OSError, IndexError):
         return []
-    files = sorted(x for x in os.listdir(folder) if x.startswith("bands_") and x.endswith(".png"))
+    files = sorted(x for x in os.listdir(folder) if x.startswith(kind + "_") and x.endswith(".png"))
     strips, ts, k = [], [], 0
     for fn in files:
         try:
             im = np.array(Image.open(os.path.join(folder, fn)).convert("RGB"))
         except Exception:
             break
-        h = STRIP_H if im.shape[0] % STRIP_H == 0 else max(1, im.shape[0] // 40)
+        n_in = min(40, len(bt) - k) if kind == "popup" else 40
+        h = (STRIP_H if im.shape[0] % STRIP_H == 0 else max(1, im.shape[0] // 40)) if kind == "bands" \
+            else max(1, im.shape[0] // max(1, n_in))
         for j in range(im.shape[0] // h):
             if k < len(bt) and k % every == 0:
                 strips.append(im[j * h:(j + 1) * h])
@@ -119,8 +123,8 @@ def _jpeg_pictures(folder, every=2, quality=60):
     for i in range(0, len(strips), 40):
         buf = io.BytesIO()
         Image.fromarray(np.vstack(strips[i:i + 40])).save(buf, "JPEG", quality=quality)
-        out.append((f"bands_{i // 40:02d}.jpg", buf.getvalue()))
-    out.append(("bands.csv", ("k,t\n" + "".join(f"{i},{t}\n" for i, t in enumerate(ts))).encode()))
+        out.append((f"{kind}_{i // 40:02d}.jpg", buf.getvalue()))
+    out.append((kind + ".csv", (head + "\n" + "".join(f"{i},{t}\n" for i, t in enumerate(ts))).encode()))
     return out
 
 
@@ -143,12 +147,23 @@ def make_pack(since, summary="", version="", out_dir=None, limit=LIMIT):
         z.writestr("session.txt", "\n".join(x for x in info if x is not None))
         for r in reels:
             n = os.path.basename(r)
-            for fn in ("frames.csv",):
+            for fn in ("frames.csv", "special.csv"):
                 p = os.path.join(r, fn)
                 if os.path.exists(p):
                     z.write(p, f"reels/{n}/{fn}")
-    # pictures: worst reels first, then a couple of good ones, while it stays under the limit
+    # Black Fairy: its Special Action popups first (every picture: they show where each press landed)
     ranked = sorted(reels, key=badness, reverse=True)
+    pops = 0
+    for r in ranked:
+        if os.path.getsize(path) > limit * 0.6:
+            break
+        parts = _jpeg_pictures(r, every=1, quality=70, kind="popup")
+        if parts and os.path.getsize(path) + sum(len(b) for _, b in parts) <= limit * 0.6:
+            with zipfile.ZipFile(path, "a", zipfile.ZIP_STORED) as z:
+                for fn, data in parts:
+                    z.writestr(f"reels/{os.path.basename(r)}/{fn}", data)
+            pops += 1
+    # reel pictures: worst reels first, then a couple of good ones, while it stays under the limit
     good = [r for r in reversed(ranked) if not r.endswith("_lost")][:2]
     order = [r for r in ranked if r not in good][:12]
     order = order[:max(0, len(order))] + good
@@ -172,7 +187,8 @@ def make_pack(since, summary="", version="", out_dir=None, limit=LIMIT):
                 z.writestr(f"reels/{n}/{fn}", data)
         pics += 1
     mb = os.path.getsize(path) / 1024 / 1024
-    return path, f"{len(reels)} reels ({pics} with pictures), {mb:.1f} MB"
+    extra = f", {pops} with Special Action popups" if pops else ""
+    return path, f"{len(reels)} reels ({pics} with pictures{extra}), {mb:.1f} MB"
 
 
 if __name__ == "__main__":

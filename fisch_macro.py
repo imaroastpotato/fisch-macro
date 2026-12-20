@@ -1501,11 +1501,23 @@ class Macro:
                 sh = int(round(reg["height"] * sc))
                 rgb = big[-sh:] if big.shape[0] > sh else big
                 try:
-                    self.bf_sa.update(big[:int(bf_rows * sc), int(bf_cols[0] * sc):int(bf_cols[1] * sc)],
-                                      tg, hw=win["height"] * sc)
+                    pop = big[:int(bf_rows * sc), int(bf_cols[0] * sc):int(bf_cols[1] * sc)]
+                    self.bf_sa.update(pop, tg, hw=win["height"] * sc)
                 except Exception:
                     log.exception("Black Fairy special action")
                     bf_big = None
+                    pop = None
+                # flight recorder: the popup while it's up (and just after a press), at half of
+                # normal size, so the file shows where the marker was at each press
+                try:
+                    if pop is not None and rec is not None and len(rec["pops"]) < 400 and (
+                            self.bf_sa.first is not None
+                            or (self.bf_sa.press_log and tg - self.bf_sa.press_log[-1][0] < 0.5)):
+                        k = max(1, int(round(2 * sc)))
+                        rec["pops"].append((round(tg - t0, 4), np.ascontiguousarray(pop[::k, ::k]).copy()))
+                        rec["pop_hw"] = win["height"] * sc / k
+                except Exception:
+                    pass                               # recording must never stop the presses
             else:
                 rgb, _ = screen.grab(reg)
             cap_s += time.time() - tg
@@ -1755,6 +1767,11 @@ class Macro:
             log.exception("reader check")
         if dodges:
             log.info("   boss fight: stepped aside %d times for attack warnings", dodges)
+        try:
+            if rec is not None and getattr(self, "bf_sa", None) is not None:
+                rec["presses"] = [(round(t - t0, 4), w) for t, w in self.bf_sa.press_log if t >= t0 - 0.1]
+        except Exception:
+            pass
         self._rec_save(rec, outcome)
         if tune is not None:
             try:
@@ -1861,7 +1878,7 @@ class Macro:
             # for up to 3 min, filed apart so the picture clean-up keeps them
             rod += "-GODFIGHT"
         return {"rows": [], "imgs": [], "start": time.strftime("%Y%m%d_%H%M%S") + "_" + rod,
-                "god": god, "next_img": 0.0}
+                "god": god, "next_img": 0.0, "pops": [], "t0": time.time()}
 
     def _rec_save(self, rec, outcome):
         if rec is None or len(rec["rows"]) < 10:
@@ -1885,6 +1902,18 @@ class Macro:
                 for k in range(0, len(imgs), 40):
                     chunk = [im for _, im in imgs[k:k + 40]]
                     Image.fromarray(np.vstack(chunk)).save(os.path.join(d, f"bands_{k // 40:02d}.png"))
+                # Black Fairy: its Special Action popup pictures and the presses
+                pops = [p for p in rec.get("pops", []) if p[1].shape == rec["pops"][0][1].shape]
+                if pops:
+                    with open(os.path.join(d, "popup.csv"), "w") as f:
+                        f.write(f"k,t,hw={rec.get('pop_hw', 0):.1f}\n"
+                                + "".join(f"{k},{t}\n" for k, (t, _) in enumerate(pops)))
+                    for k in range(0, len(pops), 40):
+                        Image.fromarray(np.vstack([im for _, im in pops[k:k + 40]])).save(
+                            os.path.join(d, f"popup_{k // 40:02d}.png"))
+                if rec.get("presses"):
+                    with open(os.path.join(d, "special.csv"), "w") as f:
+                        f.write("t,why\n" + "".join(f"{t},{w.replace(',', ' ')}\n" for t, w in rec["presses"]))
                 # small frame logs are kept long-term (newest 20000): they let the bar physics be
                 # measured for every rod you use, long after the pictures are gone
                 arch = os.path.join(DEBUG_DIR, "reels_csv")
