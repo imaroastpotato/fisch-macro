@@ -525,6 +525,8 @@ class Overlay:
         self.timer.config(text=fmt_dur(up) if up else "")
         if not m.hotkeys_ok:
             self.detail.config(text="Hotkeys are off – use the buttons", fg=WARN)
+        elif getattr(m, "slow_note", "") and m.state != "Reeling":
+            self.detail.config(text=m.slow_note[:46], fg=WARN)
         else:
             d = m.detail or ("Press F6 or Start when you're ready" if not running else "")
             self.detail.config(text=d[:46], fg=DIM)

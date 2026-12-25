@@ -267,6 +267,8 @@ class Macro:
         self.last_full = None
         self.win = None
         self.slow_reels = 0
+        self.slow_streak = 0          # reels in a row read slower than 35 looks/s
+        self.slow_note = ""           # shown in the window between reels while that lasts
         self.quick_recast = True
         self.last_cast_quick = False
         self.quick_results = deque(maxlen=10)
@@ -513,6 +515,7 @@ class Macro:
             return
         name, kg = Counter(reads).most_common(1)[0][0]
         self.prev_read = (name, kg)
+        name = catchlog.clean_name(name)        # misread letters fixed: 'Wastered' -> 'Mastered'
         self.named.append((name, kg))
         kgs = "?" if kg is None else f"{kg:,.1f} kg"
         log.info("   fish: %s (%s)%s", name, kgs, f"  +{got_xp:,.0f} xp" if got_xp else "")
@@ -1578,7 +1581,7 @@ class Macro:
         # Ruinous Oath shows its perfect catch: the bar shrinks while it lasts and snaps back
         # to full size when it's lost (the game's own verdict, not our fish reading)
         oath = {"on": self.rod == "Ruinous Oath" and _OATH_TRUTH, "min": 1.0, "shrunk": False,
-                "big": 0, "lost": None, "ws": deque(maxlen=5)}
+                "big": 0, "big_t": 0.0, "lost": None, "ws": deque(maxlen=5)}
 
         prog_reg = self.progress_rect(win) if cfg["reel_mode"] == "green" else None
         rec = self._rec_start()
@@ -1587,6 +1590,7 @@ class Macro:
         boss_on, boss_broken, dodges, dodging = False, False, 0, False
         fish_seen = 0.0
         n_fish = 0                                 # looks where the fish was read
+        fish_first = None
         self._boss_said = False
         tune = self._tune_reel_start()
         self.audit.start(self.rod, cfg.get("reader_audit", True) and cfg["reel_mode"] == "green"
@@ -1741,6 +1745,7 @@ class Macro:
                 time.sleep(0.003)
                 continue  # bar/fish momentarily hidden: keep the previous input
             fish_seen = now
+            fish_first = fish_first or now
             n_fish += 1
             hist.append((now, r.fish, (r.bar_l + r.bar_r) / 2))
             while now - hist[0][0] > 2.5:
@@ -1799,7 +1804,11 @@ class Macro:
                     oath["shrunk"] = True
                 if oath["shrunk"] and w_ > oath["min"] + 0.06:
                     oath["big"] += 1               # 3 looks in a row: not a one-frame misread
-                    if oath["big"] >= 3:
+                    if oath["big"] == 1:
+                        oath["big_t"] = now
+                    # ...and over >= 30 ms, so fast capture on a 120-240 Hz screen (several looks
+                    # of the same game frame) can't make one bad frame count 3 times
+                    if oath["big"] >= 3 and now - oath["big_t"] >= 0.03:
                         oath["lost"] = now - t0
                 else:
                     oath["big"] = 0
@@ -1874,6 +1883,16 @@ class Macro:
             log.info("reel speed: %.0f looks/s (screen grab %.0f ms, rest %.0f ms per look)",
                      speed, 1000 * cap_s / frame, 1000 * (el - cap_s) / frame)
             self.slow_reels = self.slow_reels + 1 if speed < 35 else 0
+            # still slow after the capture re-check (e.g. a 4K screen: 4x the pixels to grab):
+            # tell the player, perfects drop below ~35 looks/s
+            self.slow_streak = self.slow_streak + 1 if speed < 35 else 0
+            if self.slow_streak >= 6:
+                if not self.slow_note:
+                    log.warning("reels keep being read slowly (%.0f looks/s) - a lower screen "
+                                "resolution or closing busy apps would help", speed)
+                self.slow_note = f"Screen read slowly ({speed:.0f}/s): lower resolution"
+            elif speed >= 40:
+                self.slow_note = ""
             if self.slow_reels >= 2:              # capture got slow: re-check which way is fastest
                 self.slow_reels = 0
                 try:
@@ -1895,7 +1914,8 @@ class Macro:
         # lost fish (19 Dec 20:03:58: logged as lost while "You caught a Salmon" was showing)
         gone_at = getattr(self, "_last_reel_gone", None)
         if (saw_bar and gone_at is not None and t0 - gone_at < 2.0
-                and n_fish < 10 and time.time() - t0 < 3.0 and not boss_on):
+                and (n_fish < 10 or fish_seen - (fish_first or fish_seen) < 0.25)
+                and time.time() - t0 < 3.0 and not boss_on):
             log.info("old reel still fading out (taken for a new one) - not counted")
             outcome = "phantom"
         self.reel_t0 = None                # boss helpers only inside a reel

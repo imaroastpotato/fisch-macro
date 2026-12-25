@@ -4,6 +4,18 @@ Version numbers work like Minecraft's: **major.minor.patch**. The middle number 
 something new is added, the last one for small fixes. The version is shown at the bottom of
 the macro's window (e.g. `v1.4.0`).
 
+## 1.5.1
+- Works with the game on a second monitor: the fast screen grab used to always take its picture
+  from the main screen, so with Fisch on an external monitor it looked in the wrong place.
+- Ready for any screen speed (60, 120, 240 Hz and faster): the last checks that counted looks
+  now go by time, so a faster screen or faster reading can't fool them.
+- If the screen keeps being read too slowly (e.g. a 4K screen: four times the pixels), the window
+  says so between reels and suggests a lower resolution.
+- Much better at reading the fish you caught: misread letters are fixed ("Wastered" -> "Mastered")
+  using every fish and 400+ mutations from the wiki, so catch values are right more often.
+- Guide: search a rod to get its full quest - what fish to catch, where, the best time, season and
+  weather, riddle hints, and the best enchantments. The AI helper uses all of it too.
+
 ## 1.5.0
 - A cosy new look: warm colours, soft rounded buttons, friendly words ("Waiting for a bite…").
 - The fishing scene is bigger and cosier: the sky follows your real clock (sunrise, day, golden

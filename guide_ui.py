@@ -89,6 +89,8 @@ def rod_advice(rod):
             return "?" if v in (None, "") else (f"{v:g}{suf}" if isinstance(v, (int, float)) else f"{v}{suf}")
         out.append(("stats", f"Lure {f(st.get('lure'), '%')}   Luck {f(st.get('luck'), '%')}   "
                              f"Control {f(st.get('control'))}   Resilience {f(st.get('resilience'), '%')}"))
+    out += rod_obtain_plan(rod)
+    out.append(("h2", "Best enchantments"))
     if not info.get("builds"):
         out.append(("text", "The wiki has no enchantment advice for this rod yet."))
         return out
@@ -103,6 +105,165 @@ def rod_advice(rod):
             out.append(("ench", e, RELIC.get(en["type"], en["type"]), en["effect"], en.get("tip", "")))
         else:
             out.append(("ench", e, "", "(no description on the wiki's Enchanting page)", ""))
+    return out
+
+
+def _fish_req(name):
+    """One fish you need: ('fishreq', name, rarity, where, when, bait)."""
+    f = data()["fish"].get(name, {})
+    when = [f.get(k, "").replace("\n", ", ").replace(";", "/") for k in ("time", "weather", "season", "event") if f.get(k)]
+    bait = ", ".join(b for b in f.get("bait", []) if b)
+    return ("fishreq", name, f.get("rarity", ""), f.get("where", ""), " · ".join(when), bait)
+
+
+_LOOKUP = None
+
+
+def _lookups():
+    """Places (fish 'where'), quest givers and fish names, longest first, for finding them
+    in a rod's 'how to get it' text."""
+    global _LOOKUP
+    if _LOOKUP is None:
+        d = data()
+        places = {f["where"] for f in d["fish"].values() if f.get("where")}
+        npcs = {q["npc"] for q in d.get("quests", {}).values() if q.get("npc")}
+        fish = {n for n, f in d["fish"].items() if len(n) > 3}
+        srt = lambda xs: sorted(xs, key=len, reverse=True)
+        _LOOKUP = (srt(places), srt(npcs), srt(fish))
+    return _LOOKUP
+
+
+def _mentions(text, names):
+    """Names found in text as whole words; a name inside a longer found one doesn't count
+    ('Glorp' inside 'Sophisticated Glorp')."""
+    found = []
+    for n in names:
+        if re.search(r"(?<![\w'])" + re.escape(n) + r"(?![\w'])", text) and not any(n in f for f in found):
+            found.append(n)
+    return found
+
+
+_STOP = set("the a an of in with that from within by to and its it for into is are be seek find bring "
+             "forth claim tempt lure search uncover retrieve venture hunt where who which was never "
+             "steal two one".split())
+_RIDX = None
+
+
+def _rtoks(s):
+    return [w[:5] for w in re.findall(r"[a-z]+", s.lower()) if w not in _STOP and len(w) > 2]
+
+
+def riddle_guess(task, k=3):
+    """Quest riddles ('Bring forth an ancient covered in moss') don't name the fish: guess from
+    the words of each fish's name (counted 3x), bestiary description and place. Rare words weigh
+    more. Only a guess - shown as 'Maybe'."""
+    global _RIDX
+    import math
+    from collections import Counter
+    if _RIDX is None:
+        docs = {}
+        for n, f in data()["fish"].items():
+            w = f.get("wiki") or {}
+            docs[n] = Counter(_rtoks(n) * 3 + _rtoks(w.get("Description", "")) + _rtoks(w.get("About", ""))
+                              + _rtoks(f.get("where", "")))
+        df = Counter(t for c in docs.values() for t in c)
+        _RIDX = (docs, df, len(docs))
+    docs, df, N = _RIDX
+    q = set(_rtoks(task))
+    sc = sorted(((sum(math.log(N / (1 + df[t])) * min(c[t], 3) for t in q if t in c), n)
+                 for n, c in docs.items() if q & c.keys()), reverse=True)
+    return [n for s_, n in sc[:k] if s_ >= 8]
+
+
+_PLAIN_TASK = re.compile(r"^(catch|talk|pay|ask|show|go|sell|reach|get|obtain|unlock|follow|"
+                         r"deliver|give|buy|equip|complete|use|visit|speak)\b", re.I)
+
+
+def rod_obtain_plan(rod):
+    """'How to get it' for a rod: what it costs, the quests (with each task's fish: where, when,
+    bait) and the bestiaries to complete (every fish of that place), from the wiki's text."""
+    d = data()
+    text = (d["rods"].get(rod, {}).get("obtain") or "").strip()
+    if not text:
+        return []
+    out = [("h2", "How to get it")]
+    main, _, steps = text.partition("\nSteps: ")
+    lines = [ln.strip() for ln in main.split("\n") if ln.strip()
+             and not ln.startswith("Journal Hint") and "in the Rod Journal" not in ln]
+    need = []
+    m = re.search(r"Level\s*([\d,]+)", main, re.I)
+    if m:
+        need.append("Level " + m.group(1))
+    m = re.search(r"C\$\s?([\d,.]+)\s*(million|M|K)?\b", main)
+    if m:
+        try:
+            v = float(m.group(1).replace(",", "")) * {"million": 1e6, "m": 1e6, "k": 1e3}.get((m.group(2) or "").lower(), 1)
+            need.append(f"C${v:,.0f}")
+        except ValueError:
+            need.append("C$" + m.group(1))
+    if need:
+        out.append(("stats", "Needs: " + "   ·   ".join(need)))
+    for ln in lines[:8]:
+        out.append(("text", ln))
+    places, npcs, fish_names = _lookups()
+    said = set()
+    # quests: the quest givers named in the text, and their quests for this rod
+    quests = d.get("quests", {})
+    for npc in _mentions(main, npcs)[:3]:
+        mine = [(k, q) for k, q in quests.items() if q.get("npc") == npc]
+        for_rod = [kq for kq in mine if rod.lower() in kq[0].lower() or rod.lower() in json.dumps(kq[1]).lower()]
+        show = for_rod or (mine if len(mine) <= 4 else [])
+        about = (mine[0][1].get("npc_about") or "").replace("NPC\n", "").strip() if mine else ""
+        out.append(("kind", f"Quests from {npc}"))
+        if about:
+            out.append(("dim", about.split("\n")[0][:300]))
+        for k, q in show:
+            out.append(("quest", k.split(": ", 1)[-1] if k.startswith(rod) else k))
+            tasks = []
+            for st in q.get("steps", []):
+                a, _, b = st.partition("[tasks: ")
+                if a.strip():
+                    tasks.append(a.strip())
+                tasks += [t.strip(" .]") for t in b.rstrip("]").split(";") if t.strip(" .]")]
+            riddles = 0
+            for t in tasks:
+                out.append(("task", t))
+                hits = _mentions(t, fish_names)
+                for fn in hits:
+                    if fn not in said:
+                        out.append(_fish_req(fn)); said.add(fn)
+                if not hits and not _PLAIN_TASK.match(t) and not re.search(r"C\$", t):
+                    riddles += 1
+                    g = riddle_guess(t)
+                    if g:
+                        out.append(("guess", "Maybe: " + ", ".join(g)))
+            if riddles >= 2:
+                out.append(("tip", "These tasks are riddles: the wiki doesn't name the fish. 'Maybe' "
+                                   "lines are guesses from the fish's names and descriptions; the Ask tab can help too."))
+    if steps:
+        out.append(("kind", "Steps"))
+        for st in steps.split(" | ")[:12]:
+            out.append(("task", st))
+    # fish named straight in the text
+    direct = [f for f in _mentions(main, fish_names) if f != rod and f not in said]
+    if direct:
+        out.append(("kind", "Fish / items you need"))
+        for fn in direct[:8]:
+            out.append(_fish_req(fn)); said.add(fn)
+    # bestiaries: every fish of each place named, when the text asks for a bestiary
+    if "bestiar" in main.lower():
+        for pl in _mentions(main, places)[:8]:
+            fs = [n for n, f in d["fish"].items() if f.get("where") == pl and not f.get("removed")
+                  and not f.get("not_a_fish")]
+            if not fs:
+                continue
+            fs.sort(key=lambda n: (-sum(bool(d["fish"][n].get(k)) for k in ("time", "weather", "season", "event")), n))
+            sh = "shiny & sparkling " if re.search(r"shiny|sparkling", main, re.I) else ""
+            out.append(("kind", f"{pl} bestiary – {len(fs)} fish" + (f" ({sh.strip()} needed)" if sh else "")))
+            for fn in fs[:40]:
+                out.append(_fish_req(fn))
+            if len(fs) > 40:
+                out.append(("dim", f"…and {len(fs) - 40} more (search them in the Fish tab)"))
     return out
 
 
@@ -291,7 +452,7 @@ class GuideWindow:
         tabs = tk.Frame(head, bg=BG)
         tabs.pack(side="right")
         self.tab_btns = {}
-        for key, label in (("rod", "Rod → enchants"), ("fish", "Fish → bait"), ("now", "Right now"),
+        for key, label in (("rod", "Rods"), ("fish", "Fish → bait"), ("now", "Right now"),
                            ("ask", "Ask ✦")):
             b = tk.Label(tabs, text=label, bg=PANEL, fg=DIM, padx=8, pady=5, cursor="hand2",
                          font=(SANS, 12))
@@ -344,6 +505,8 @@ class GuideWindow:
         t.tag_configure("eff", foreground=FG, lmargin1=14, lmargin2=24)
         t.tag_configure("tip", foreground=DIM, lmargin1=14, lmargin2=14, font=(SANS, 12, "italic"))
         t.tag_configure("dim", foreground=DIM)
+        t.tag_configure("fname", font=(SANS, 13, "bold"), spacing1=5)
+        t.tag_configure("finfo", foreground=DIM, lmargin1=22, lmargin2=22, font=(SANS, 12))
         t.tag_configure("stats", foreground=DIM, font=(SANS, 12))
         t.tag_configure("bait", font=(SANS, 16, "bold"), foreground=GOLD, spacing1=6)
         t.tag_configure("baitstat", foreground=FG, lmargin1=14, lmargin2=14)
@@ -596,6 +759,25 @@ class GuideWindow:
                 t.insert("end", eff + "\n", "eff")
                 if tip:
                     t.insert("end", tip + "\n", "tip")
+            elif kind == "kind":
+                t.insert("end", it[1].upper() + "\n", "kind")
+            elif kind == "quest":
+                t.insert("end", it[1] + "\n", "ename")
+            elif kind == "task":
+                t.insert("end", "•  " + it[1] + "\n", "eff")
+            elif kind == "guess":
+                t.insert("end", it[1] + "\n", "finfo")
+            elif kind == "tip":
+                t.insert("end", it[1] + "\n", "tip")
+            elif kind == "fishreq":
+                _, fn, rarity, where, when, bait = it
+                t.insert("end", "   " + fn, "fname")
+                if rarity:
+                    t.insert("end", "  " + rarity, "r_" + rarity if rarity in RARITY_COL else "dim")
+                t.insert("end", "\n")
+                info = "  ·  ".join(x for x in (where, when, ("bait: " + bait) if bait else "") if x)
+                if info:
+                    t.insert("end", info + "\n", "finfo")
             elif kind == "fishline":
                 _, rarity, where = it
                 t.insert("end", rarity, "r_" + rarity if rarity in RARITY_COL else "dim")

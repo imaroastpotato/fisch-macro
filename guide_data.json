@@ -1,5 +1,5 @@
 {
-"source": "fischipedia.org (the Fisch wiki), 21 Dec 2026",
+"source": "fischipedia.org (the Fisch wiki), 25 Dec 2026",
 "enchants": {
 "Abyssal": {
 "type": "Regular",
@@ -378,7 +378,7 @@
 },
 "Polished": {
 "type": "Cosmic",
-"effect": "• +3 Shiny and Sparkling chances\n• +5% boost to all stats",
+"effect": "• +3% Shiny and Sparkling chances\n• +5% boost to all stats",
 "tip": ""
 },
 "Reinforced": {
@@ -435,6 +435,11 @@
 "type": "Sovereign",
 "effect": "• +15% chance to fully freeze a lured fish\n• +15% chance to catch a duplicate fish with Sovereign3\n• Every 0.8 seconds 35% chance to slash for +5% progress, stunning the fish for 0.2 seconds.",
 "tip": ""
+},
+"Sub-Zero": {
+"type": "Sovereign",
+"effect": "• 9.6% chance for Black Ice\n• 8% chance for Blue Ice\n• 8% chance for Dry Ice\n• 6.4% chance for Glacial\n• 1.1× Final Fish Weight\n• +32% chance for Nevermoor Mutations\n• +32% Fish Weight\n• Note: The effects of this Enchantment are different when used on the Nevermoor. See Nevermoor for more information.",
+"tip": "Glacial Ice\nDry Ice\nNevermoor Chunk\nSub-Zero Relic"
 },
 "Frightful": {
 "type": "Affixes",
@@ -509,17 +514,17 @@
 "Holiday": {
 "type": "Limited",
 "effect": "• Primary",
-"tip": "* +40% Agility\n* +40% Fish Weight \n* 20% chance to give one of the following Mutations:\n** Holiday\n** Holly"
+"tip": "* 10% chance for Holly\n* 10% chance for Holiday\n* +40% Agility\n* +40% Fish Weight"
 },
 "Northstar": {
 "type": "Limited",
 "effect": "• Primary & Secondary",
-"tip": "* +9% increased chance for Shiny/Sparkling\n* 10% chance to duplicate fish with Northstar \n* Drops 3-4 stars on the fish with an interval of 4-6 seconds, granting +5% progress per star (+2% if the fish is off the bar)."
+"tip": "* +9% increased chance for Shiny/Sparkling\n* 10% chance to duplicate fish with Northstar3\n* Drops 3-4 stars on the fish with an interval of 4-6 seconds, granting +5% progress per star (+2% if the fish is off the bar)."
 },
 "Ribboned": {
 "type": "Limited",
 "effect": "• Secondary",
-"tip": "* +10% Progress Speed\n* +10% chance for Ribboned\n* 15% chance to share caught fish with a nearby player."
+"tip": "* +10% Progress Speed\n* +10% chance for Ribboned\n* 15% chance to share caught fish with a nearby player3\n** Transfers Weight, Attributes, and Mutation.\n** The player must be within a 16 stud radius and be Level 15 at minimum to receive the fish."
 },
 "Doomed": {
 "type": "Limited",
@@ -652,7 +657,7 @@
 "alt": ""
 }
 ],
-"obtain": "Journal Hint: Freely given upon entering the Second Sea.\nThe Adventurer's Rod can be obtained when the player travels to the Second Sea for the first time."
+"obtain": "Journal Hint: Freely given upon entering the Second Sea.\nThe Adventurer's Rod could be obtained when the player traveled to the Second Sea for the first time."
 },
 "Anchor n' Chain": {
 "builds": [
@@ -1132,11 +1137,11 @@
 },
 "Boglin Branch": {
 "builds": [],
-"obtain": "Journal Hint: Obtainable during FischFright 3.\nThe Boglin Branch is obtained by completing the Youngster Goblin's quest, who is found in the Caustic Hallow. \nObtaining the Boglin Branch rewards 5,000 XP in the Rod Journal."
+"obtain": "Journal Hint: Obtainable during FischFright 3.\nThe Boglin Branch was obtained by completing the Youngster Goblin's quest, who is found in the Caustic Hallow. \nObtaining the Boglin Branch rewards 5,000 XP in the Rod Journal."
 },
 "Bone Blade": {
 "builds": [],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Bone Blade can be purchased for C$2,500,000 from the Silver Scalper."
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Bone Blade could be purchased for C$2,500,000 from the Silver Scalper."
 },
 "Boreal Rod": {
 "builds": [
@@ -1279,7 +1284,7 @@
 "alt": "Steady if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Bunny NPC after collecting all eggs.\nThe Bunnybloom Caster is obtainable by speaking to Bloom Bunny after finding 25 eggs."
+"obtain": "Journal Hint: Obtained from the Bunny NPC after collecting all eggs.\nThe Bunnybloom Caster was obtainable by speaking to Bloom Bunny after finding 25 eggs."
 },
 "Candy Cane-Clobber": {
 "builds": [],
@@ -1304,7 +1309,7 @@
 "alt": "Unbreakable if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Fischmas.\nDuring the Fischmas 1 event, using the Magical Snow Globe, teleports the player to the Fischmas event. While there, follow the path towards the Winter Village. The Candy Cane Rod can be purchased for C$1,500 on the table in Santa's Workshop."
+"obtain": "Journal Hint: Obtainable during Fischmas.\nDuring the Fischmas 1 event, using the Magical Snow Globe, teleports the player to the Fischmas event. While there, follow the path towards the Winter Village. The Candy Cane Rod could be purchased for C$1,500 on the table in Santa's Workshop."
 },
 "Carbon Rod": {
 "builds": [
@@ -1704,7 +1709,7 @@
 "alt": ""
 }
 ],
-"obtain": "Journal Hint: Obtainable during Fischfest 2. (Sunshell Merchant, 6,500 Sunshells)\nThe Creamsicle Rod can be obtained by purchasing it from the Sunshell Merchant for 6500 during Fischfest 2."
+"obtain": "Journal Hint: Obtainable during Fischfest 2. (Sunshell Merchant, 6,500 Sunshells)\nThe Creamsicle Rod could be obtained by purchasing it from the Sunshell Merchant for 6500 during Fischfest 2."
 },
 "Crew Rod": {
 "builds": [
@@ -1739,7 +1744,7 @@
 "alt": "Chaotic if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nCrimsonwrath can be purchased for C$15,000,000 from the Silver Scalper\nObtaining the Crimsonwrath rewards no amount of XP in the Rod Journal."
+"obtain": "Journal Hint: Obtained from the Black Market.\nCrimsonwrath could be purchased for C$15,000,000 from the Silver Scalper\nObtaining the Crimsonwrath rewards no amount of XP in the Rod Journal."
 },
 "Crowbar": {
 "builds": [
@@ -1821,7 +1826,7 @@
 "alt": "Abyssal if Twisted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Valentides 2.\nCupid's Bow can be purchased after gaining access to Cupid's Island for 25,000."
+"obtain": "Journal Hint: Obtainable during Valentides 2.\nCupid's Bow could be purchased after gaining access to Cupid's Island for 25,000."
 },
 "Cupid's Embrace": {
 "builds": [
@@ -1901,7 +1906,7 @@
 "alt": "Hunter if Exalted Relic is not available."
 }
 ],
-"obtain": "The Darkheart is obtained from opening a Developer Gift."
+"obtain": "The Darkheart was obtained from opening a Developer Gift."
 },
 "Dave Rod": {
 "builds": [
@@ -2049,7 +2054,7 @@
 },
 "Doomsekkar Rod": {
 "builds": [],
-"obtain": "Journal Hint: Obtainable during FischFright 3.\nThe Doomsekkar Rod is obtained by completing Doomsekkar's quest, who is found in the Caustic Hallow.\nObtaining the Doomsekkar Rod rewards 5,000 XP in the Rod Journal."
+"obtain": "Journal Hint: Obtainable during FischFright 3.\nThe Doomsekkar Rod was obtained by completing Doomsekkar's quest, who is found in the Caustic Hallow.\nObtaining the Doomsekkar Rod rewards 5,000 XP in the Rod Journal."
 },
 "Dreambreaker": {
 "builds": [
@@ -2228,7 +2233,7 @@
 },
 "Eldritch Rod": {
 "builds": [],
-"obtain": "Journal Hint: Obtainable during FischFright 3\nThe rod is obtained by giving 10 Hex Energy worth of Witch's Ingredients to Beatrix's Cauldron, which is found in Caustic Hallow."
+"obtain": "Journal Hint: Obtainable during FischFright 3\nThe rod was obtained by giving 10 Hex Energy worth of Witch's Ingredients to Beatrix's Cauldron, which is found in Caustic Hallow."
 },
 "Electric Guitar": {
 "builds": [
@@ -2241,7 +2246,7 @@
 "alt": "Abyssal if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Electric Guitar can be purchased for C$14,444,444 from the Silver Scalper.\nThe Electric Guitar used to be able to be purchased for C$14,444,444 in the Black Market."
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Electric Guitar could be purchased for C$14,444,444 from the Silver Scalper.\nThe Electric Guitar used to be able to be purchased for C$14,444,444 in the Black Market."
 },
 "Ethereal Prism Rod": {
 "builds": [
@@ -2440,7 +2445,7 @@
 "alt": "Resilient if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: ???\nFangsplitter is obtained from completing Echo's 5th quest.\nObtaining the Fangsplitter does not reward in the Rod Journal."
+"obtain": "Journal Hint: ???\nFangsplitter was obtained from completing Echo's 5th quest.\nObtaining the Fangsplitter does not reward in the Rod Journal."
 },
 "Fast Rod": {
 "builds": [
@@ -2953,7 +2958,7 @@
 "alt": ""
 }
 ],
-"obtain": "Journal Hint: ???\nThe Halibut Harpoon is obtained from completing Dr. Monty's questline, who is found at Monty's Lab."
+"obtain": "Journal Hint: ???\nThe Halibut Harpoon was obtained from completing Dr. Monty's questline, who is found at Monty's Lab."
 },
 "Hammyshork": {
 "builds": [],
@@ -3096,7 +3101,7 @@
 "alt": "Sea King if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Fischmas 2.\nThis rod is obtained during the Fischmas 2 event via the Advent Calendar. It is only claimable on Day 25."
+"obtain": "Journal Hint: Obtainable during Fischmas 2.\nThis rod was obtained during the Fischmas 2 event via the Advent Calendar. It is only claimable on Day 25."
 },
 "Katana Rod": {
 "builds": [
@@ -3109,7 +3114,7 @@
 "alt": "Abyssal if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Katana Rod can be purchased for C$1,000,000 from the Silver Scalper."
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Katana Rod could be purchased for C$1,000,000 from the Silver Scalper."
 },
 "Kings Rod": {
 "builds": [
@@ -3168,7 +3173,7 @@
 },
 "Krampus-Kutter": {
 "builds": [],
-"obtain": "Journal Hint: Purchasable for 10,000 Peppermints after uncovering a secret in Santa's Factory.\nThe Krampus-Kutter can be purchased for 10000 in Santa's Factory, after completing Santa's Supercomputer's quest."
+"obtain": "Journal Hint: Purchasable for 10,000 Peppermints after uncovering a secret in Santa's Factory.\nThe Krampus-Kutter can be purchased for 10000 in Santa's Factory, after completing Santa's Supercomputer's quest. It requires the player to be at least Level 650 to purchase."
 },
 "Lemonade Serenade": {
 "builds": [
@@ -3233,7 +3238,7 @@
 "alt": "Momentum if Song of the Deep is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from Liberty Larry during 4th of July.\nThe Liberty-Line is obtained by interacting with Liberty Larry after completing the Patriotic Seas bestiary."
+"obtain": "Journal Hint: Obtained from Liberty Larry during 4th of July.\nThe Liberty-Line was obtained by interacting with Liberty Larry after completing the Patriotic Seas bestiary."
 },
 "Lobster Rod": {
 "builds": [
@@ -3397,7 +3402,7 @@
 "alt": "Breezed if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Fischmas 2.\nThe Maelstrom is obtained after successfully catching the Cryoshock Serpent and completing the parkour in the Cryoshock Cellar. The rod can be purchased at the end of the parkour for C$3,250,000."
+"obtain": "Journal Hint: Obtainable during Fischmas 2.\nThe Maelstrom was obtained after successfully catching the Cryoshock Serpent and completing the parkour in the Cryoshock Cellar. The rod could be purchased at the end of the parkour for C$3,250,000."
 },
 "Magnet Rod": {
 "builds": [
@@ -3489,7 +3494,7 @@
 "alt": "Blessed Song if Empyrean Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained by completing the entire Fisch Bestiary and Rod Journal\nThe Masterline Rod can be obtained by completing the Bestiary excluding Secret, Apex, Divine Secret, Limited, Limited+, Special Fish, and the Rod Journal excluding the following rods:\n- Brick Rod\n- Crew Rod\n- Dave Rod\n- Shady Rod\n- Moonlit Rod\n- Limited-time Fishing Rods\nObtaining the Masterline Rod rewards 100,000 XP in the Rod Journal."
+"obtain": "Journal Hint: Obtained by completing the entire Fisch Bestiary and Rod Journal\nThe Masterline Rod can be obtained by completing the Bestiary excluding Secret, Apex, Divine Secret, Limited, Limited+, Special Fish, and the Rod Journal excluding the following rods:\n- Crowbar\n- Brick Rod\n- Crew Rod\n- Dave Rod\n- Shady Rod\n- Moonlit Rod\n- Limited-time Fishing Rods\nObtaining the Masterline Rod rewards 100,000 XP in the Rod Journal."
 },
 "Merchant Rod": {
 "builds": [
@@ -3583,15 +3588,7 @@
 "Scavenger",
 "Tryhard"
 ],
-"why": "synergize with the rod's passive and increase Progress Speed",
-"alt": ""
-},
-{
-"kind": "Best",
-"enchants": [
-"Greed"
-],
-"why": "if Mastery Enhancement is unlocked - maximize Fish Weight",
+"why": "synergize with the rod's abilities and increase Progress Speed",
 "alt": ""
 },
 {
@@ -3612,9 +3609,18 @@
 ],
 "why": "drastically increase Progress Speed and True Progress Speed",
 "alt": ""
+},
+{
+"kind": "Other build",
+"enchants": [
+"Greed",
+"Tryhard"
+],
+"why": "drastically increase Fish Weight and increase Progress speed",
+"alt": ""
 }
 ],
-"obtain": "Journal Hint: Obtained from a peculiar trio at the Underground Music Venue.\nMiguRod can be purchased from Migura for C$4014014 after obtaining Strange Guitar."
+"obtain": "Journal Hint: Obtained from a peculiar trio at the Underground Music Venue.\nMiguRod could be purchased from Migura for C$4014014 after obtaining Strange Guitar."
 },
 "Milk Rod": {
 "builds": [],
@@ -3985,7 +3991,7 @@
 },
 "Omniscient Spinecaster": {
 "builds": [],
-"obtain": "Journal Hint: Obtainable during FischFright 3.\nOmniscient Spinecaster can be obtained by completing the Omniscient Ritual, able to be started by Frankenstein for 100 Treats.\nThe materials required to complete the ritual are:\n{| class=\"wikitable\" style=\"text-align: center;\"\n! Requirements !! Jack-o-Lanterns !! Skeletal Hands\n|-\n| Complete the Eldritch Ritual. ||Jagged Bone x1 || Jagged Bone x1 (Not Shiny/Sparkling)\n|}"
+"obtain": "Journal Hint: Obtainable during FischFright 3.\nOmniscient Spinecaster could be obtained by completing the Omniscient Ritual, able to be started by Frankenstein for 100 Treats.\nThe materials required to complete the ritual are:\n{| class=\"wikitable\" style=\"text-align: center;\"\n! Requirements !! Jack-o-Lanterns !! Skeletal Hands\n|-\n| Complete the Eldritch Ritual. ||Jagged Bone x1 || Jagged Bone x1 (Not Shiny/Sparkling)\n|}"
 },
 "Onirifalx": {
 "builds": [
@@ -4364,7 +4370,7 @@
 "alt": "Unbreakable if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Fischfest.\nThe Popsicle Rod can be purchased for 3000 Shells at the Shell Merchant."
+"obtain": "Journal Hint: Obtainable during Fischfest.\nThe Popsicle Rod could be purchased for 3000 Shells at the Shell Merchant."
 },
 "Poseidon's Lance": {
 "builds": [
@@ -5196,11 +5202,11 @@
 },
 "Snowman Rod": {
 "builds": [],
-"obtain": "Journal Hint: Purchasable for 2,500 Peppermints at the North Pole after completing 3 Snowman quests.\nThe Snowman Rod can be purchased for 2500, opposite the Merry Merchant."
+"obtain": "Journal Hint: Purchasable for 2,500 Peppermints at the North Pole after completing 3 Snowman quests.\nThe Snowman Rod can be purchased for 2500, beside Nippy the Snowman."
 },
 "Soulseamed Felina": {
 "builds": [],
-"obtain": "Journal Hint: Obtained from Felina.\nThe Soulseamed Felina is obtained from completing Felina's questline, who is found at Underground Music Venue\nObtaining the Soulseamed Felina rewards 5000 in the Rod Journal."
+"obtain": "Journal Hint: Obtained from Felina.\nThe Soulseamed Felina was obtained from completing Felina's questline, who was found at Underground Music Venue\nObtaining the Soulseamed Felina rewards 5000 in the Rod Journal."
 },
 "Sovereign Doombringer": {
 "builds": [
@@ -5321,7 +5327,7 @@
 "alt": "Steady if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtainable during Fischfest 2. (Captain Conch quest reward)\nThe Starshell Rod is obtained through completing the questline given from Captain Conch during Fischfest 2."
+"obtain": "Journal Hint: Obtainable during Fischfest 2. (Captain Conch quest reward)\nThe Starshell Rod was obtained through completing the questline given from Captain Conch during Fischfest 2."
 },
 "Steady Rod": {
 "builds": [
@@ -5528,7 +5534,7 @@
 "alt": "Controlled if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Sword of Darkness can be purchased for C$50,000,000 from the Silver Scalper."
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Sword of Darkness could be purchased for C$50,000,000 from the Silver Scalper."
 },
 "Sword of Light": {
 "builds": [
@@ -5552,7 +5558,7 @@
 "alt": ""
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Sword of Light can be purchased for C$17,500,000 from the Silver Scalper."
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Sword of Light could be purchased for C$17,500,000 from the Silver Scalper."
 },
 "Tempest Rod": {
 "builds": [
@@ -5936,7 +5942,7 @@
 "alt": "Unbreakable if Exalted Relic is not available."
 }
 ],
-"obtain": "Journal Hint: Obtained from the Black Market.\nThe Upside-Down Rod can be purchased for C$15,000 from the Silver Scalper."
+"obtain": "Journal Hint: Obtained from the Black Market.\nThe Upside-Down Rod could be purchased for C$15,000 from the Silver Scalper."
 },
 "Verdant Oath": {
 "builds": [
@@ -6265,13 +6271,45 @@
 ],
 "obtain": "Journal Hint: Purchasable at Zeus's Sanctuary after reaching Level 250.\nThe Zeus Rod can be purchased for C$500,000 after Level 250 behind the locked door of the Zeus Trial, within the Zeus's Sanctuary. It will require the player to have completed both puzzles to get an 8-digit code to unlock the main door, where the Zeus Rod is located.\nLocation Context Zeus Rod.png|Location context"
 },
-"Gemstone Rod": {
-"builds": [],
-"obtain": "Journal Hint: Crafted at Ancient Archives after helping the Frost-Born Smith.\nObtaining the Gemstone Rod rewards 5000 in the Rod Journal. \n(To be added.)"
-},
 "Gift Rod": {
 "builds": [],
-"obtain": "Journal Hint: Obtainable from Day 25 of the Fischmas 3 Advent Calendar.\nThe Nutcracker Caster can be obtained by claiming the day 25 reward from the Advent Calendar."
+"obtain": "Journal Hint: Obtainable from Day 25 of the Fischmas 3 Advent Calendar.\nThe Gift Rod can be obtained by claiming the day 25 reward from the Advent Calendar."
+},
+"Fairylight Line": {
+"builds": [],
+"obtain": "Journal Hint: Purchasable for 6,000 Peppermints at the Lamplighter's Cottage after discovering every fish in Merrylight Meadow.\nThe Fairylight Line can be purchased for 6000 at Merrylight Meadow upon completing the Merrylight Meadow Bestiary."
+},
+"Fallen Divinity": {
+"builds": [],
+"obtain": "Journal Hint: Rewarded by Sno on Snowcap Island for completing the Fallen Divinity questline.\nObtaining the Fallen Divinity rewards in the Rod Journal.\n(To be added.)"
+},
+"Miku's Melody": {
+"builds": [],
+"obtain": "Journal Hint: ???\nObtaining the Miku's Melody does not reward any XP in the Rod Journal.\nMiku's Melody can be obtained by redeeming the SuperSecretMikuCode249 Code."
+},
+"Nevermoor": {
+"builds": [
+{
+"kind": "Best",
+"enchants": [
+"Greed",
+"Sea Prince"
+],
+"why": "maximize Fish Weight",
+"alt": "Sea Overlord or Sea King if Twisted Relic is not available."
+},
+{
+"kind": "Sovereign (Keeper's Altar)",
+"enchants": [
+"Sub-Zero",
+"Sanctified",
+"Twisted"
+],
+"why": "synergize with the rod's abilities, increase Fish Weight, Progress Speed, and True Progress Speed",
+"alt": ""
+}
+],
+"obtain": "Journal Hint: Crafted after helping Yorick, from the Nevermoor Cloak, Skull of Nevermoor and FrostFormed Spinal-cord.\nThe Nevermoor is crafted after completing Yorick's questline at Nevermoor inside the Northern Expedition, using the Nevermoor Cloak, Skull of Nevermoor, and FrostFormed Spinal-cord.\nAfter obtaining the Nevermoor, the player is awarded with ?."
 }
 },
 "baits": {
@@ -6456,7 +6494,7 @@
 "from": "Candy Corn Pack"
 },
 "Carrot Sticks": {
-"rarity": "Unusual",
+"rarity": "Limited",
 "pref_luck": 500.0,
 "univ_luck": null,
 "lure": null,
@@ -7489,6 +7527,24 @@
 "resilience": null,
 "ability": "",
 "from": "Personal Aquarium · Bait Crate, Common Crate, Metal Strongbox"
+},
+"Frozen Larva": {
+"rarity": "Exotic",
+"pref_luck": 200.0,
+"univ_luck": 170.0,
+"lure": -90.0,
+"resilience": -30.0,
+"ability": "+20% Fish Weight",
+"from": "Fishing in Frozen Furnace."
+},
+"Ice Flakes": {
+"rarity": "Rare",
+"pref_luck": 250.0,
+"univ_luck": -10.0,
+"lure": -45.0,
+"resilience": 30.0,
+"ability": "Slows down fish movement by 25%",
+"from": "Fishing in Frozen Furnace."
 }
 },
 "fish": {
@@ -7521,7 +7577,7 @@
 "wiki": {
 "About": "Event-only fish (2nd Anniversary), now unobtainable.\n2nd Birthday Balloon is a Limited fish found in any body of water during the 2nd Anniversary event.",
 "Description": "Bestiary Entry: A giant balloon shaped like the number 2. Two years of Fisch, and it still floats.",
-"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\n2nd Birthday Balloon can be obtained from any body of water at a fixed 1 / 800 (0.125%) chance during the 2nd Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\n2nd Birthday Balloon could be obtained from any body of water at a fixed 1 / 800 (0.125%) chance during the 2nd Anniversary event.",
 "Catch Quips": "HAPPY 2ND BIRTHDAY FISCH! / A 2nd Birthday Balloon! / TWO WHOLE YEARS! / 🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
@@ -8272,7 +8328,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -10719,7 +10775,7 @@
 "wiki": {
 "About": "Event-only fish (Easter 2), now unobtainable.\nBaby Chick is a Limited fish found in any body of water during the Easter 2 event.",
 "Description": "Bestiary Entry: A tiny, peeping fluffball that skitters across the shallows in search of crumbs. Baby Chicks are very small, making them easy and quick to catch.",
-"Obtainment": "Bestiary Hint: Has a rare chance to be caught anywhere.\nBaby Chick can be obtained from any body of water at a fixed 1/500 (0.2%) chance during the Easter 2 event.",
+"Obtainment": "Bestiary Hint: Has a rare chance to be caught anywhere.\nBaby Chick could be obtained from any body of water at a fixed 1/500 (0.2%) chance during the Easter 2 event.",
 "Catch Quips": "It's so cute! / A Baby Chick!"
 }
 },
@@ -10840,7 +10896,7 @@
 "wiki": {
 "About": "Event-only fish (Anniversary), now unobtainable.\nBaby's First Balloon is a Limited fish found in any body of water during the Anniversary event.",
 "Description": "Bestiary Entry: A giant balloon shaped like the number 1, the first of many birthdays!",
-"Obtainment": "Bestiary Hint: Exclusively obtainable on Fisch's Anniversary day! [Globally Obtainable]\nBaby's First Balloons can be obtained from any body of water at a fixed 1 / 400 (0.25%) chance during the Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable on Fisch's Anniversary day! [Globally Obtainable]\nBaby's First Balloons could be obtained from any body of water at a fixed 1 / 400 (0.25%) chance during the Anniversary event.",
 "Catch Quips": "HAPPY BIRTHDAY FISCH! / I HATE DOBIG! W FISCH! / 🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳 / 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉",
 "Trivia": "- Catching the Baby's First Balloon rewards the player with the \"🎈\" title."
 }
@@ -11754,7 +11810,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nBeach Bucket is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: Classic yellow bucket for sand castles. Or for carrying existential dread. Your choice.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nBeach Bucket can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nBeach Bucket could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Beach Bucket! / Fill it with sand! / Or water. Or dreams.",
 "Trivia": "- The Shiny variant of the Beach Bucket resembles a mop bucket."
 }
@@ -11812,7 +11868,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nBeach Radio is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: Tuned to the only station that plays 24/7 tropical beats and seagull gossip. Turn it up and the whole beach starts swaying. Warning: may cause involuntary limbo.",
-"Obtainment": "Bestiary Hint: Only can be caught by fishing during Fischfest 2.\nBeach Radio can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Only can be caught by fishing during Fischfest 2.\nBeach Radio could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Woah, a Beach Radio! / Tunes up with this radio! / Caught a Beach Radio!",
 "Trivia": "- The Shiny variant of the Beach Radio is a reference to the Boombox Roblox gear."
 }
@@ -12279,7 +12335,7 @@
 "wiki": {
 "About": "Event-only fish (Anniversary), now unobtainable.\nBirthday Cake is a Limited fish found in any body of water during the Anniversary event.",
 "Description": "Bestiary Entry: Seems to be a cake, but why is there a Sea Bass in it? Someone call the chef!",
-"Obtainment": "Bestiary Hint: Exclusively obtainable on Fisch's Anniversary day! [Globally Obtainable]\nBirthday Cakes can be obtained from any body of water at a fixed 1 / 800 (0.125%) chance during the Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable on Fisch's Anniversary day! [Globally Obtainable]\nBirthday Cakes could be obtained from any body of water at a fixed 1 / 800 (0.125%) chance during the Anniversary event.",
 "Catch Quips": "HAPPY BIRTHDAY FISCH! / I HATE DOBIG! W FISCH! / 🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳 / 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉",
 "Trivia": "- Catching the Birthday Cake rewards the player with the \"🎂\" title."
 }
@@ -12313,7 +12369,7 @@
 "wiki": {
 "About": "Event-only fish (2nd Anniversary), now unobtainable.\nBirthday Candle is a Limited fish found in any body of water during the 2nd Anniversary event.",
 "Description": "Bestiary Entry: A birthday candle that refuses to go out, even underwater. Make a wish before it notices.",
-"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Candle can be obtained from any body of water at a fixed 1 / 500 (0.2%) chance during the 2nd Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Candle could be obtained from any body of water at a fixed 1 / 500 (0.2%) chance during the 2nd Anniversary event.",
 "Catch Quips": "HAPPY 2ND BIRTHDAY FISCH! / A Birthday Candle! / Make a wish! / 🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
@@ -12347,7 +12403,7 @@
 "wiki": {
 "About": "Event-only fish (2nd Anniversary), now unobtainable.\nBirthday Card is a Limited fish found in any body of water during the 2nd Anniversary event.",
 "Description": "Bestiary Entry: A soggy birthday card signed by every fish in the sea. The Sea Bass wrote in crayon.",
-"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Card can be obtained from any body of water at a fixed 1 / 600 (0.167%) chance during the 2nd Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Card could be obtained from any body of water at a fixed 1 / 600 (0.167%) chance during the 2nd Anniversary event.",
 "Catch Quips": "HAPPY 2ND BIRTHDAY FISCH! / A Birthday Card! / They remembered! / 💌💌💌💌💌💌💌💌💌💌",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
@@ -12419,7 +12475,7 @@
 "wiki": {
 "About": "Event-only fish (2nd Anniversary), now unobtainable.\nBirthday Cupcake is a Limited fish found in any body of water during the 2nd Anniversary event.",
 "Description": "Bestiary Entry: A cupcake with a single candle and a suspicious amount of frosting. Somehow still dry in the middle.",
-"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Cupcake can be obtained from any body of water at a fixed 1 / 300 (0.333%) chance during the 2nd Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Cupcake could be obtained from any body of water at a fixed 1 / 300 (0.333%) chance during the 2nd Anniversary event.",
 "Catch Quips": "HAPPY 2ND BIRTHDAY FISCH! / A Birthday Cupcake! / Don't mind if I do! / 🧁🧁🧁🧁🧁🧁🧁🧁🧁🧁",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
@@ -12513,7 +12569,7 @@
 "wiki": {
 "About": "Event-only fish (Anniversary), now unobtainable.\nBirthday Gift is a Limited fish found in any body of water during the Anniversary event.",
 "Description": "Bestiary Entry: A wrapped present with paper tearing at the corner... is that a Fisch toy peeking out?",
-"Obtainment": "Bestiary Hint: Exclusively obtainable on Fisch's Anniversary day! [Globally Obtainable]\nBirthday Gifts can be obtained from any body of water at a fixed 1 / 200 (0.5%) chance during the Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable on Fisch's Anniversary day! [Globally Obtainable]\nBirthday Gifts could be obtained from any body of water at a fixed 1 / 200 (0.5%) chance during the Anniversary event.",
 "Catch Quips": "HAPPY BIRTHDAY FISCH! / I HATE DOBIG! W FISCH! / 🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳 / 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉",
 "Trivia": "- Catching the Birthday Gift rewards the player with the \"🎁\" title."
 }
@@ -12682,7 +12738,7 @@
 "wiki": {
 "About": "Event-only fish (2nd Anniversary), now unobtainable.\nBirthday Pinata is a Limited fish found in any body of water during the 2nd Anniversary event.",
 "Description": "Bestiary Entry: A fish-shaped pinata stuffed with candy. Whoever hung it over the water has terrible aim.",
-"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Pinata can be obtained from any body of water at a fixed 1 / 400 (0.25%) chance during the 2nd Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Pinata could be obtained from any body of water at a fixed 1 / 400 (0.25%) chance during the 2nd Anniversary event.",
 "Catch Quips": "HAPPY 2ND BIRTHDAY FISCH! / A Birthday Pinata! / SOMEONE GET A BAT! / 🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
@@ -12716,7 +12772,7 @@
 "wiki": {
 "About": "Event-only fish (2nd Anniversary), now unobtainable.\nBirthday Present is a Limited fish found in any body of water during the 2nd Anniversary event.",
 "Description": "Bestiary Entry: Year two, and the wrapping paper is even shinier. Something inside keeps flopping. Open it!",
-"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Present can be obtained from any body of water at a fixed 1 / 200 (0.5%) chance during the 2nd Anniversary event.",
+"Obtainment": "Bestiary Hint: Exclusively obtainable during Fisch's 2nd Anniversary! [Globally Obtainable]\nBirthday Present could be obtained from any body of water at a fixed 1 / 200 (0.5%) chance during the 2nd Anniversary event.",
 "Catch Quips": "HAPPY 2ND BIRTHDAY FISCH! / A Birthday Present! / IS IT FOR ME?? / 🎁🎁🎁🎁🎁🎁🎁🎁🎁🎁",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
 }
@@ -15312,7 +15368,7 @@
 "wiki": {
 "About": "Event-only fish (Valentides 2), now unobtainable.\nBox of Chocolate is a Limited Crate found in any body of water during the Valentides 2 event.",
 "Description": "Bestiary Entry: A soggy but inact box of Valentide's chocolates, tempting even underwater creatures!",
-"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere.\nThe Box of Chocolate can be obtained from fishing in any body of water during the Valentides 2 event at a 1/200 (0.5%) chance.",
+"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere.\nThe Box of Chocolate could be obtained from fishing in any body of water during the Valentides 2 event at a 1/200 (0.5%) chance.",
 "Catch Quips": "Sweet surprise! / Indulge! / Love in a box! / Chocolate heaven!"
 }
 },
@@ -15675,7 +15731,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nBrined Turkey is a Limited fish found in the Brine Pool during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Soaked for ages in the saltiest water in the sea, this turkey came out glowing and perfectly seasoned. Chefs call it a miracle. The turkey calls it a bad day.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around the Brine Pool, and seems to take a liking to pie!\nAdditionally, Brined Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around the Brine Pool, and seems to take a liking to pie!\nAdditionally, Brined Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Brined Turkey! / So salty! / Is it supposed to glow?"
 }
 },
@@ -15965,7 +16021,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nBubblegum Blobfish is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: Pink, chewy, and capable of blowing massive sticky bubbles.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Bubblegum Blobfish can be obtained from Trick-or-Treating at a 8% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Bubblegum Blobfish could be obtained from Trick-or-Treating at a 8% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Chewy bubblegum texture. / Blobby and pink. / Pop goes the blobfish!"
 }
 },
@@ -16190,7 +16246,7 @@
 "value": 650.0,
 "weight": 0.3,
 "xp": 390.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Harpoon Gun, Spear",
 "weight_range": 0.2,
 "resilience": 100.0,
 "difficulty": "Very Easy",
@@ -16547,7 +16603,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nCandy Corn Cod is a Limited fish obtained from Trick-or-Treating during the FischFright 2 event.",
 "Description": "Bestiary Entry: It's very similar to a normal cod but this one was candified.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Candy Corn Cod can be obtained from Trick-or-Treating at a ~19.5% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Candy Corn Cod could be obtained from Trick-or-Treating at a ~19.5% chance.",
 "Catch Quips": "A Cod.. I swear this wasn't candy before?? / I caught a Cod... But strangely this feels different. / mmmmm candy corn my favorite..."
 }
 },
@@ -16578,7 +16634,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nCandy Corn Pack is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: A festive package packed with sugary triangles.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Candy Corn Pack can be obtained from Trick-or-Treating at a 6% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Candy Corn Pack could be obtained from Trick-or-Treating at a 6% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Tri-colored sweetness! / Classic Halloween candy."
 }
 },
@@ -16756,7 +16812,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nCaramel Chub is a Limited fish obtained from Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: You might not want to eat this, yeah it's caramel but I would be careful.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Caramel Chub can be obtained from Trick-or-Treating at a ~24.3% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Caramel Chub could be obtained from Trick-or-Treating at a ~24.3% chance.",
 "Catch Quips": "I thought this would be sticky? / Woah, a Chub... But caramel??"
 }
 },
@@ -17236,7 +17292,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nCarrot Turkey is a Limited fish found in the Carrot Garden during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Grown rather than hatched, this bird sprouted in a garden bed with a carrot where its neck should be and has been confused ever since. Technically a vegetable, so have two.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around the Carrot Garden, and seems to take a liking to pinecones!\nAdditionally, Carrot Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around the Carrot Garden, and seems to take a liking to pinecones!\nAdditionally, Carrot Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Carrot Turkey! / Is it a vegetable? / Freshly picked!"
 }
 },
@@ -17281,7 +17337,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -65.0,
 "difficulty": "Extreme",
@@ -19906,7 +19962,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nCoffin is a Limited fish found in any body of water during the FischFright 3 event.",
 "Description": "Bestiary Entry: A miniature velvet-lined box drifting mysteriously across the waves.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Global catch anywhere during the event!\nCoffin can be obtained from fishing in any body of water at a fixed 1/150 (0.666%) chance during the FischFright 3 event.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Global catch anywhere during the event!\nCoffin could be obtained from fishing in any body of water at a fixed 1/150 (0.666%) chance during the FischFright 3 event.",
 "Catch Quips": "Rest in peace, little box. / Drifting from the catacombs."
 }
 },
@@ -20831,7 +20887,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nConfetti Carp is a Limited fish found during the New Years Countdown event.",
 "Description": "Bestiary Entry: Cheers to 2026; Happy New Years!",
-"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Confetti Carp can be obtained from any body of water at a fixed 1/2000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Confetti Carp could be obtained from any body of water at a fixed 1/2000 chance.",
 "Catch Quips": "HAPPY NEW YEARS! / 2026!!! / WOOHOO!!!!!!"
 }
 },
@@ -21504,7 +21560,7 @@
 "wiki": {
 "About": "Cosmic Relic is a Relic primarily found inside of Fallen Stars.",
 "Description": "Bestiary Entry: A mysterious shard pulsing with the rhythm of distant galaxies. This stone is capable of channelling forgotten forces; granting unique powers drawn from the fabric of the cosmos itself.",
-"Obtainment": "Cosmic Relics can be obtained from the following sources:\n- Rod of the Cosmos at a 0.1% chance (2% during Starfall)\n- Found within Fallen Stars at a 20% chance during Starfall\n- Stellar Status Effect at a 6% chance every direct catch\n- Personal Aquarium at a 0.05% chance\n- Treasure Hunting at a 0.6% chance\n  - 0.601% chance when Plunderbeak is equipped (1.7% at max level)\n- Completing the first Magical Diver quest. (Rewards Cosmic Relic)\n- Ollie Otter passive at a ~0.07% chance\n- Scrap-Bot passive at a ~0.14% chance\n- Completing Lyren's first quest (Rewards Cosmic Relic x1, Cosmic Relic x1, and Cosmic Relic x1)\n- Completing Lyren's fourth quest (Rewards Cosmic Relic x5)\n- Purchasing from the Rare Goods Dealer for 125 S$\n- Purchasing from the Sophisticated Glorp for 265\n- Obtained from the Daily Challenger at a ~1/5.9 (17%) chance\n- Obtained from the Weekly Challenger at a 1/4 (25%) chance\n- Can be purchased at the Kaito's Weekly Shop for C$50000 at a 8.989% chance\n- From the Developer Gift\n- Can be purchased from Sophisticated Glorp for 265",
+"Obtainment": "Cosmic Relics can be obtained from the following sources:\n- Rod of the Cosmos at a 0.1% chance (2% during Starfall)\n- Found within Fallen Stars at a 20% chance during Starfall\n- Stellar Status Effect at a 6% chance every direct catch\n- Personal Aquarium at a 0.05% chance\n- Treasure Hunting at a 0.6% chance\n  - 0.601% chance when Plunderbeak is equipped (1.7% at max level)\n- Completing the first Magical Diver quest. (Rewards Cosmic Relic)\n- Ollie Otter passive at a ~0.07% chance\n- Scrap-Bot passive at a ~0.14% chance\n- Completing Lyren's first quest (Rewards Cosmic Relic x1, Cosmic Relic x1, and Cosmic Relic x1)\n- Completing Lyren's fourth quest (Rewards Cosmic Relic x5)\n- Purchasing from the Rare Goods Dealer for 125 S$\n- Purchasing from the Sophisticated Glorp for 265\n- Obtained from the Daily Challenger at a ~1/5.9 (17%) chance\n- Obtained from the Weekly Challenger at a 1/4 (25%) chance\n- Can be purchased at the Kaito's Weekly Shop for C$50000 at a 8.989% chance\n- From the Developer Gift",
 "Usage": "Cosmic Relics can be used at the Keepers Altar to apply the following Secondary Enchantments to a Fishing Rod.\ncosmic-relic-enchants",
 "Catch Quips": "I feel it's power.. / Woah.. A Cosmic Relic?? / A Cosmic Relic!! / I found a Cosmic Relic!"
 }
@@ -21837,7 +21893,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nCrag Turkey is a Limited fish found in the Scoria Reach during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Carved from living volcanic rock, this heavy bird stays warm long after the lava cools. Roasting it is pointless. It has already been cooked for centuries.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Scoria Reach, and seems to take a liking to pie!\nAdditionally, Crag Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Scoria Reach, and seems to take a liking to pie!\nAdditionally, Crag Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Crag Turkey! / It weighs a ton! / Still warm!"
 }
 },
@@ -22024,7 +22080,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nCrested Turkey is a Limited fish found in Skycrest during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Grown from the crested crystal of the sky islands, this pale bird is all frosted feathers and sky-blue shards. It catches the sunlight so well that it is hard to miss and even harder to look at.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Skycrest, and seems to take a liking to pie!\nAdditionally, Crested Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Skycrest, and seems to take a liking to pie!\nAdditionally, Crested Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Crested Turkey! / It's solid crystal! / It fell out of the sky!"
 }
 },
@@ -22297,7 +22353,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -22658,7 +22714,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nCrystal Turkey is a Limited fish found in Crystal Cove during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Dark glass feathers wrapped around a core of glowing red crystal. It lights up the cove like a lantern, which makes it far too pretty to eat and very easy to find.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Crystal Cove, and seems to take a liking to stuffing!\nAdditionally, Crystal Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Crystal Cove, and seems to take a liking to stuffing!\nAdditionally, Crystal Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Crystal Turkey! / It's glowing! / Careful, it's sharp!"
 }
 },
@@ -22791,7 +22847,7 @@
 "wiki": {
 "About": "Event-only fish (Valentides 2), now unobtainable.\nCupid Relic is a Limited Relic obtained from fishing in any body of water, rewarded from the Wishing Well, or purchased during the Valentides 2 event.",
 "Description": "Bestiary Entry: A lovely relic created by Cupid; pulsing with Valentine's magic.",
-"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere; or purchased.\nThe Cupid Relic can be obtained from fishing in any body of water during the Valentides 2 event at a 1/4000 (0.025%) chance.\nCupid Relics are rewarded from the Wishing Well at a 10% chance.\nAdditionally, Cupid Relics can be purchased for 15,000 to the left of Valentides Shopkeeper Tom.",
+"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere; or purchased.\nThe Cupid Relic could be obtained from fishing in any body of water during the Valentides 2 event at a 1/4000 (0.025%) chance.\nCupid Relics are rewarded from the Wishing Well at a 10% chance.\nAdditionally, Cupid Relics could be purchased for 15,000 to the left of Valentides Shopkeeper Tom.",
 "Usage": "Cupid Relics can be used at the Keepers Altar to enchant a rod with the Cupid Primary Enchantment.\nThe Cupid Enchantment provides the following effects:\n- 10% chance for Sweet\n- +25% Lure Speed\n- +30% Progress Speed",
 "Catch Quips": "A CUPID RELIC!"
 }
@@ -23903,7 +23959,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nDesigner Shades is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: Look cool, hide your tears. These shades are the ultimate beach accessory for maintaining an air of mystery.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nDesigner Shades can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nDesigner Shades could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Stylish! / I can't see anything but I look great. / Deal with it.",
 "Trivia": "- The Shiny variant of the Designer Shades resembles .\n  - When interacted with, it plays a sound effect.\n-->"
 }
@@ -24161,7 +24217,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nDino Turkey is a Limited fish found in Ancient Isle during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: A prehistoric gobbler that never got the memo about extinction. Scaly, stompy and convinced it sits at the top of the food chain, right up until it lands on your Fischgiving table.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Ancient Isle, and seems to take a liking to stuffing!\nAdditionally, Dino Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Ancient Isle, and seems to take a liking to stuffing!\nAdditionally, Dino Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Dino Turkey! / It's got scales! / Gobble... ROAR?"
 }
 },
@@ -24370,7 +24426,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nDisposable Camera is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: One-time use, infinite memories. Perfect for capturing candid beach moments and terrible selfies.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nDisposable Camera can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nDisposable Camera could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Say cheese! / Click! / This photo will be terrible and I love it.",
 "Trivia": "- The Shiny variant of the Disposable Camera resembles a professional camera."
 }
@@ -24665,7 +24721,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nDoomed Skull is a Limited fish found in Frightful Pools during the FischFright 3 event.",
 "Description": "Bestiary Entry: A crimson-tinted skull recovered from a Doom Frightful Pool.",
-"Obtainment": "- The Doomed Skull can be obtained from fishing in Doomed Frightful Pools and Eldritch Frightful Pools at a fixed 0.5% chance.\n- The Doomed Skull can also be obtained by catching a ghost at a Haunted House at an 8% chance.\n- The Doomed Skull can also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Fished from Doom Frightful Pools!",
+"Obtainment": "- The Doomed Skull could be obtained from fishing in Doomed Frightful Pools and Eldritch Frightful Pools at a fixed 0.5% chance.\n- The Doomed Skull could also be obtained by catching a ghost at a Haunted House at an 8% chance.\n- The Doomed Skull could also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Fished from Doom Frightful Pools!",
 "Catch Quips": "Radiating absolute doom. / A heavy crimson skull."
 }
 },
@@ -24841,7 +24897,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nDrift Claw is an Extinct fish found at Waveborne.",
 "Description": "Bestiary Entry: A darker red fish with vivid bright red accents, lurking like a crimson shadow in the currents.",
-"Obtainment": "Bestiary Hint: It thrives where the cool water runs deep and slow.\nThe Drift Claw went extinct during the Continental Drift and can no longer be obtained outside of trading or purchases from the Aquarium.",
+"Obtainment": "Bestiary Hint: It thrives where the cool water runs deep and slow.\nThe Drift Claw went extinct during the Continental Drift and could no longer be obtained outside of trading or purchases from the Aquarium.",
 "Catch Quips": "A Drift Claw! / Red as blood! / Caught in the drift!"
 }
 },
@@ -25146,7 +25202,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nDucky Turkey is a Limited fish found in Vertigo during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Half turkey, half rubber duck, all squeak. It bobs along without a care in the world and makes a suspicious noise when squeezed.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Vertigo, and seems to take a liking to stuffing!\nAdditionally, Ducky Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Vertigo, and seems to take a liking to stuffing!\nAdditionally, Ducky Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Ducky Turkey! / It squeaked! / Quack? Gobble? Squeak?"
 }
 },
@@ -25649,7 +25705,7 @@
 "wiki": {
 "About": "Event-only fish (Easter 2), now unobtainable.\nEaster Bunny is a Limited fish found any body of water during the Easter 2 event.",
 "Description": "Bestiary Entry: A rare and elusive bunny that appears only during Easter. Said to leave behind colorful eggs wherever it lands, then vanish without a trace.",
-"Obtainment": "Bestiary Hint: Has a very rare chance to be caught anywhere.\nEaster Bunny can be obtained from any body of water at a fixed 1/1000 (0.1%) chance during the Easter 2 event.",
+"Obtainment": "Bestiary Hint: Has a very rare chance to be caught anywhere.\nEaster Bunny could be obtained from any body of water at a fixed 1/1000 (0.1%) chance during the Easter 2 event.",
 "Catch Quips": "Where did it hide the eggs?! / An Easter Bunny?!"
 }
 },
@@ -25856,7 +25912,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nEerie Relic is a Limited Relic obtained from the Flying Dutchman and Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: A stone filled with the blessing of the Werewolf King. Returning it to its throne under the Statue of Sovereignty will result in your currently equipped rod being engulfed in its power.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nThe Eerie Relic can be obtained from Trick-or-Treating at a ~0.49% chance.\nAdditionally, it can be bought from the Flying Dutchman (NPC) for 2,500 Candy, and rewarded 1 by the Witch (NPC) after giving them 30 Witches Ingredients.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nThe Eerie Relic could be obtained from Trick-or-Treating at a ~0.49% chance.\nAdditionally, it could be bought from the Flying Dutchman (NPC) for 2,500 Candy, and rewarded 1 by the Witch (NPC) after giving them 30 Witches Ingredients.",
 "Usage": "Eerie Relics can be used at the Keepers Altar to enchant a rod with the Eerie Secondary Enchantment.\nThe Eerie Enchantment provides the following effects:\n- 10% chance for Eerie\n- +10% Progress Speed\n- +10% Fish Weight",
 "Catch Quips": "This is like a normal relic but more eerie.. / Woah.. An Eerie Relic?? / Yippie A Eerie Relic!!"
 }
@@ -25998,7 +26054,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nEldritch Skull is a Limited fish found in Frightful Pools during the FischFright 3 event.",
 "Description": "Bestiary Entry: A pulsating, otherworldly skull of immense power.",
-"Obtainment": "- The Eldritch Skull can be obtained from fishing in Eldritch Frightful Pools at a fixed 0.25% chance.\n- The Eldritch Skull can also be obtained by catching a ghost at a Haunted House at a 4% chance.\n- The Eldritch Skull can also be obtained by opening Frightful Casket at a 0.017% chance.\nBestiary Hint: Only obtainable during FischFright 3; Rare catch from Eldritch Frightful Pools!",
+"Obtainment": "- The Eldritch Skull could be obtained from fishing in Eldritch Frightful Pools at a fixed 0.25% chance.\n- The Eldritch Skull could also be obtained by catching a ghost at a Haunted House at a 4% chance.\n- The Eldritch Skull could also be obtained by opening Frightful Casket at a 0.017% chance.\nBestiary Hint: Only obtainable during FischFright 3; Rare catch from Eldritch Frightful Pools!",
 "Catch Quips": "Whispering secrets of the void. / An eldritch skull pulsing with light."
 }
 },
@@ -26511,7 +26567,8 @@
 "Description": "Bestiary Entry: A stone filled with the blessing of a Divine Lantern Keeper.. Returning it to it's throne under the Statue of Sovereignty will result in your currently equipped rod being engulfed in its power.",
 "Obtainment": "Enchant Relic can be obtained through the following ways: \n- Fishing anywhere at a fixed 1/350 (~0.29%) chance\n- Fishing in The Depths at a Luck-based chance\n  - The odds of fishing them up can be increased by the following: \n  - Scavenger (3×) \n  - Relic Construct (2×)\n- Personal Aquarium at a 2.09% chance\n- Angler's quests at a 16.02% chance\n- Treasure Hunting at a 6.13% chance\n- Can be purchased from the Daily Shopkeeper for C$8800.\n- Can be purchased from Merlin for C$11000 after reaching Level 30\n- Can be purchased from the Rare Goods Dealer for 1 S$\n- Giving a seed to the Gardener at a 20% chance\n- Obtained from the Daily Challenger at a ~1/3.13 (32%) chance\n- Obtained from the Weekly Challenger at a ~1/4.76 (21%) chance\n- MiguRod Mesmerizer passive at a 9% chance\n- Rod Of The Depths Ghost passive at a 10% chance\n- Rod Of The Exalted One Exalted Guardian mastery passive at a 40.8% chance\n- Scrap-Bot at a 1.43% chance every 60-90 seconds while equipped (40-60 seconds at max level)\n- Ollie Otter random item passive at a ~1/3624 (0.0276%) chance per fish (~1/906 (0.1104%) at max level)\n- From the Developer Gift",
 "Usage": "Enchant Relics can be used at the Keepers Altar to apply the following Enchantments to a Fishing Rod.\nregular-ench",
-"Catch Quips": "I feel it's power.. / Woah.. A Relic?? / A Relic!! / I caught a Relic! / Please don't give me Wormhole.."
+"Catch Quips": "I feel it's power.. / Woah.. A Relic?? / A Relic!! / I caught a Relic! / Please don't give me Wormhole..",
+"Badges": "Divine Relic"
 }
 },
 "Endler's Livebearer": {
@@ -26577,7 +26634,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nEonshell is a Limited fish found during the New Years Countdown event.",
 "Description": "Bestiary Entry: Cheers to 2026; Happy New Years!",
-"Obtainment": "Bestiary Hint: Only obtainable during New Years\nUnlike the other New Years fish, the Eonshell can only be obtained from the New Years pool",
+"Obtainment": "Bestiary Hint: Only obtainable during New Years\nUnlike the other New Years fish, the Eonshell could only be obtained from the New Years pool",
 "Catch Quips": "HAPPY NEW YEARS! / 2026!!! / WOOHOO!!!!!!"
 }
 },
@@ -27042,7 +27099,7 @@
 "About": "Event-only fish (Fischmas 1), now unobtainable.\nFestive Bait Crate is a Limited Crate found in the Winter Village during the Fischmas 1 event.",
 "Description": "Bestiary Entry: A festive wooden crate with patterend fabric over top to preserve the bait inside. Seems like it fell off of santa's sleigh! Opening it might give you an array of jolly baits!",
 "Obtainment": "Bestiary Hint: Only can be caught during Fischmas24.",
-"Purchasing": "Additionally, Festive Bait Crates can bought from the Winter Village for C$1,150 a piece, in a pile near the Magic Mirror at (coordinates -15, 365, -9590):\nLocation Context Festive Bait Crate.png|Location context",
+"Purchasing": "Additionally, Festive Bait Crates could bought from the Winter Village for C$1,150 a piece, in a pile near the Magic Mirror at (coordinates -15, 365, -9590):\nLocation Context Festive Bait Crate.png|Location context",
 "Catch Quips": "A Crate of Festive Bait! / A Festive Bait Crate! / Woah! A Crate! / A Crate! / Who left this here? / Oh, the worms still moving? / A Crate full of Jolly Bait!"
 }
 },
@@ -27079,7 +27136,7 @@
 "Description": "Bestiary Entry: Ancient relic pulsing with festive magic. Older than Santa, twice as mysterious.",
 "Obtainment": "Bestiary Hint: Only can be caught during Fischmas25.\n- The Festive Relic also may be caught in any other body of water at a 1/4000 (0.025%) chance.\n- Fishing in the waters of Northstar Village grants the following chances:",
 "Usage": "The Festive Relic can be used in Keepers Altar to enchant a rod with the following 3 Enchantments:\n{| class=\"wikitable\"\n|-\n! Enchant !! Type !! Effect\n|-\n| Gingerbread || Primary || 10% chance for Gingerbread,\n+40% Fish Weight and +10% Progress Speed.\n|-\n| Merry || Primary || 10% chance for Merry,\n+35% Progress Speed and +35% Lure Speed.\n|-\n| Peppermint || Secondary || 10% chance for Peppermint,\n40% per fish movement to slash for +1% progress, \nstunning the fish for 0.1 seconds,\n+25% Luck.\n|}",
-"Purchasing": "Festive Relics can be bought at the following location for 2,500 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Festive Relic Location\n! Location !! Image\n|-\n| In an igloo at Glacial Ridge\n((coordinates -7164.9, 163, -17961.1))\n| \n|}",
+"Purchasing": "Festive Relics could be bought at the following location for 2,500 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Festive Relic Location\n! Location !! Image\n|-\n| In an igloo at Glacial Ridge\n((coordinates -7164.9, 163, -17961.1))\n| \n|}",
 "Catch Quips": "A Festive Relic! / Timeless treasure! / Holiday heirloom!"
 }
 },
@@ -27290,7 +27347,7 @@
 "wiki": {
 "About": "Event-only fish (Valentides 2), now unobtainable.\nFischervation Hearts Box is a Limited Crate found in any body of water during the Valentides 2 event.",
 "Description": "Bestiary Entry: A box of conversation hearts with sweet messages, perfect for rarer Valentides fish!",
-"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere; or purchased.\nThe Fischversation Hearts Box can be obtained from fishing in any body of water during the Valentides 2 event at a 1/200 (0.5%) chance.\nAdditionally, Fischversation Hearts Box can be bought for 10 a piece, located to the right of Valentides Shopkeeper Tim.",
+"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere; or purchased.\nThe Fischversation Hearts Box could be obtained from fishing in any body of water during the Valentides 2 event at a 1/200 (0.5%) chance.\nAdditionally, Fischversation Hearts Box could be bought for 10 a piece, located to the right of Valentides Shopkeeper Tim.",
 "Catch Quips": "Be mine!"
 }
 },
@@ -27464,7 +27521,7 @@
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nFlameslasher is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: Below Fischfest Island sleeps a magma serpent older than the ocean. The Flameslasher stirs only once; a cataclysm of molten rock and silent fury, drawn by the heat of the Tropical Sun. Land one hook into its flaming hide, and you will have fished a myth. No one has ever caught it twice.",
 "Catch Quips": "FLAMESLASHER! / BURNING BEACH! / TOO HOT TO HANDLE!",
-"Gameplay Notes": "- The Flameslasher fishing minigame is different from regular fish.\n  - During the minigame, fireballs will drop down. 'Collecting' them will grant +7% Forced Progress Speed that allows the player to progress\n    - This Forced progress speed decays overtime until it is back at -80% progress speed. \n  - Collecting the fireballs also build up the Heat meter. If it is full, a cutscene will play where the player dies to an explosion (and snap the reel).\n    - To reduce the heat meter, the player needs to dodge the fireballs. Dodging the fireballs will reduce 7% of the forced progress speed gained.\n- The Flameslasher can only be caught once per account, and is immune to all forms of fish duplication.\n- Upon catching or trading a Flameslasher, it will be automatically favorited in the inventory.\n- The Flameslasher can only be caught with the Starshell Rod."
+"Gameplay Notes": "- The Flameslasher fishing minigame is different from regular fish.\n  - During the minigame, fireballs will drop down. 'Collecting' them will grant +7% Forced Progress Speed that allows the player to progress\n    - This Forced progress speed decays overtime until it is back at -80% progress speed. \n  - Collecting the fireballs also build up the Heat meter. If it is full, a cutscene will play where the player dies to an explosion (and snap the reel).\n    - To reduce the heat meter, the player needs to dodge the fireballs. Dodging the fireballs will reduce 7% of the forced progress speed gained.\n- The Flameslasher could only be caught once per account, and is immune to all forms of fish duplication.\n- Upon catching or trading a Flameslasher, it will be automatically favorited in the inventory.\n- The Flameslasher could only be caught with the Starshell Rod."
 }
 },
 "Flashlight": {
@@ -28541,7 +28598,7 @@
 "wiki": {
 "About": "Friend Fish is a Secret fish which can only be caught with the Friendly Rod.",
 "Description": "Bestiary Entry: MY BEST FRIEND!",
-"Obtainment": "Bestiary Hint: A very friendly fish...\nThe Friend Fish can only be caught when using the Friendly Rod, at a fixed 10% chance.\nAdditionally, it can very rarely be caught using the Stardust passive on the Astralhook Rod.",
+"Obtainment": "Bestiary Hint: A very friendly fish...\nThe Friend Fish can only be caught when using the Friendly Rod with a friend or verified user in the same server, at a fixed 10% chance.\nAdditionally, it can very rarely be caught using the Stardust passive on the Astralhook Rod.",
 "Catch Quips": "MY BEST FRIEND! / TRUE FRIENDSHIP! / YAY! / FRIENDSHIP SECURED! / GOTCHA, PAL! / HUG ATTACK! / YOU'RE MINE NOW, BFF! / SNAGGED A FRIEND! / NO TAKEBACKS! / CAUGHT A WILD FRIEND! / FRIENDSHIP LEVEL: MAX! / BESTIES FOREVER! / GRABBED THE GREATEST! / CLOSE ENCOUNTER OF THE FRIEND KIND! / WELCOME TO THE FRIEND ZONE (the good kind)! / EMOTIONAL DAMAGE-IN A GOOD WAY! / TAG, YOU'RE MY BESTIE! / HEARTS INTERLOCKED! / WE'RE A TEAM NOW! / POWER OF FRIENDSHIP ACHIEVED!",
 "Gameplay Note": "- When in the same server as any user on the player's Roblox friends list, or any Verified user, the Friend Fish will change to look like the avatar of that user.\n  - This causes the fish's face to change to the user's avatar's face, as well as the fish's color to change and any of the user's equipped accessories will appear on the fish.\n  - If this applies to a Verified user, the fish will gain an additional \"Verified\" tag in the inventory.\n- When this fish is caught with a Mutation, the mutation will be ignored and will not apply to the fish, nor will it have its sell value increased.\n- The Friend Fish cannot be Appraised.",
 "Trivia": "- It is the only fish in the game which is strictly exclusive to a specific rod when catching via normal means.\n- It is the only fish in the game which can have variations without having a Mutation."
@@ -28666,7 +28723,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nFrightful Relic is a Limited Relic obtained from the Flying Dutchman and Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: A stone filled with the blessing of the Pumpkin King. Returning it to its throne under the Statue of Sovereignty will result in your currently equipped rod being engulfed in its power.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nThe Frightful Relic can be obtained from Trick-or-Treating at a ~0.49% chance.\nAdditionally, it can be bought from the Flying Dutchman (NPC) for 2,000 Candy, and rewarded 1 by the Witch (NPC) after giving them 15 Witches Ingredients.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nThe Frightful Relic could be obtained from Trick-or-Treating at a ~0.49% chance.\nAdditionally, it could be bought from the Flying Dutchman (NPC) for 2,000 Candy, and rewarded 1 by the Witch (NPC) after giving them 15 Witches Ingredients.",
 "Usage": "Frightful Relics can be used at the Keepers Altar to enchant a rod with the Frightful Enchantment.\nThe Frightful Enchantment provides the following effects:\n- 10% chance for Frightful\n- +50% Progress Speed\n- -20% Resilience",
 "Catch Quips": "This is like a normal relic but I get a sense of frightfulness.. / Woah.. A Frightful Relic?? / Yippie A Frightful Relic!!"
 }
@@ -32542,7 +32599,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nGravy Boat is a Limited fish found in any body of water during the Fischgiving 3.",
 "Description": "Bestiary Entry: A porcelain boat filled to the brim with warm, golden gravy, somehow still afloat. Nobody knows who keeps setting these adrift, but Pilgrim will gladly take them off your hands.",
-"Obtainment": "The Gravy Boat can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/100 chance.\nBestiary Hint: Only obtainable during Fischgiving 3. Can be fished up anywhere!",
+"Obtainment": "The Gravy Boat could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/100 chance.\nBestiary Hint: Only obtainable during Fischgiving 3. Can be fished up anywhere!",
 "Catch Quips": "A Gravy Boat! / It's still warm! / Don't spill it!"
 }
 },
@@ -32809,6 +32866,7 @@
 "About": "Greater White Shark is a FishInfobox fish found rarely in Shark Hunts.",
 "Description": "Bestiary Entry: Superior in all manners of hunting, a true demon beneath the surface. Its exceptional speed allows it to chase down even the fastest prey with ease. There is no escape, not anymore...",
 "Obtainment": "Bestiary Hint: Only rarely spotted in the oceans during a rare Shark Hunt variant.",
+"Gameplay Notes": "- When catching a Greater White Shark, a red bar will spawn below the player's progress bar that gradually increases while the fish is not on the control bar.\n  - If this bar is filled, the fish icon will disappear. Progress can still be gained in this state.",
 "Catch Quips": "WOAH!! I CAUGHT A GREATER WHITE! / A GREATER WHITE?? / HOLY.. A GREATER WHITE?? / I CAN'T FEEL MY SPINE!!"
 }
 },
@@ -32999,7 +33057,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nGrim Relic is a Limited fish found in Frightful Pools or obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: A stone infused with grim power, obtainable from Grim Frightful Pools or Beatrix.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Rare reward from Grim Frightful Pools or Rituals!\n- The Grim Relic can be obtained from fishing in Grim Frightful Pools and Eldritch Frightful Pools at a 1% chance.\n- Additionally, the Grim Relic can be obtained from Trick-or-Treating at a 0.5% chance upon choosing the \"Treat!\" option and receiving an Event fish.\n- The Grim Relic can also be obtained by catching a ghost at a Haunted House at a 15% chance.\n- The Grim Relic can also be obtained by opening frightful caskets at a 0.033% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Rare reward from Grim Frightful Pools or Rituals!\n- The Grim Relic could be obtained from fishing in Grim Frightful Pools and Eldritch Frightful Pools at a 1% chance.\n- Additionally, the Grim Relic could be obtained from Trick-or-Treating at a 0.5% chance upon choosing the \"Treat!\" option and receiving an Event fish.\n- The Grim Relic can also be obtained by catching a ghost at a Haunted House at a 15% chance.\n- The Grim Relic can also be obtained by opening frightful caskets at a 0.033% chance.",
 "Usage": "Grim Relics can be used at the Keepers Altar to enchant a rod with the Grim Enchantment.\nThe Grim Enchantment provides the following effects:\n- +15% Starting Progress\n- -10% Resilience\n- 10% chance for Grim",
 "Catch Quips": "A grim stone radiating dark energy.. / Woah.. A Grim Relic?? / The shadows grow colder."
 }
@@ -33034,7 +33092,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nGrim Skull is a Limited fish found in Frightful Pools during the FischFright 3 event.",
 "Description": "Bestiary Entry: A frost-bitten skull pulled from a Grim Frightful Pool.",
-"Obtainment": "- The Grim Skull can be obtained from fishing in Grim Frightful Pools and Eldritch Frightful Pools at a fixed 0.5% chance.\n- The Grim Skull can also be obtained by catching a ghost at a Haunted House at an 8% chance.\n- The Grim Skull can also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Fished from Grim Frightful Pools!",
+"Obtainment": "- The Grim Skull could be obtained from fishing in Grim Frightful Pools and Eldritch Frightful Pools at a fixed 0.5% chance.\n- The Grim Skull could also be obtained by catching a ghost at a Haunted House at an 8% chance.\n- The Grim Skull could also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Fished from Grim Frightful Pools!",
 "Catch Quips": "Cold and unforgiving. / A grim reminder of the depths."
 }
 },
@@ -33174,7 +33232,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nGummy Guppy is a Limited fish obtained from Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: A chewy guppy made entirely of gummy candy.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Gummy Guppy can be obtained from Trick-or-Treating at a ~12.2% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Gummy Guppy could be obtained from Trick-or-Treating at a ~12.2% chance.",
 "Catch Quips": "Gummy Guppy! Chewy delight. / Candy fish! / Sweet catch."
 }
 },
@@ -33656,7 +33714,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nHaunted Eyeball is a Limited fish fish found in any body of water during the FischFright 3 event.",
 "Description": "Bestiary Entry: It's always watching... rolling around in the tide.",
-"Obtainment": "The Haunted Eyeball can be obtained from fishing in any body of water at a fixed 1/150 chance during the FischFright 3 event.\nBestiary Hint: Only obtainable during FischFright 3; Global catch anywhere during the event!",
+"Obtainment": "The Haunted Eyeball could be obtained from fishing in any body of water at a fixed 1/150 chance during the FischFright 3 event.\nBestiary Hint: Only obtainable during FischFright 3; Global catch anywhere during the event!",
 "Catch Quips": "Stop staring at me! / An eyeball from the deep."
 }
 },
@@ -33849,7 +33907,7 @@
 "wiki": {
 "About": "Event-only fish (Valentides 2), now unobtainable.\nHeart Balloon is a Limited fish found in any body of water during the Valentides 2 event.",
 "Description": "Bestiary Entry: A floating heart-shaped balloon that drifted out to sea, still bouyant and full of Valentine's cheer.",
-"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere.\nThe Heart Balloon can be obtained from fishing in any body of water during the Valentides 2 event at a fixed 1/200 (0.5%) chance.",
+"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere.\nThe Heart Balloon could be obtained from fishing in any body of water during the Valentides 2 event at a fixed 1/200 (0.5%) chance.",
 "Catch Quips": "Up, up and away! / Float my heart! / Balloon of love! / Be mine forever!"
 }
 },
@@ -34338,7 +34396,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nHiker Turkey is a Limited fish found in Northern Summit during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Bundled up with a backpack twice its size, this determined turkey is always halfway up a mountain. It packs trail mix, a map it can't read and endless gobbles.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Northern Summit, and seems to take a liking to pinecones!\nAdditionally, Hiker Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Northern Summit, and seems to take a liking to pinecones!\nAdditionally, Hiker Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Hiker Turkey! / Nice backpack! / It made it to the summit!"
 }
 },
@@ -34354,7 +34412,7 @@
 "value": 5000.0,
 "weight": 10000.0,
 "xp": 5000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.9,
 "resilience": -100.0,
 "difficulty": "Extreme",
@@ -34571,10 +34629,10 @@
 "Northern Starfall (3% chance)"
 ],
 "wiki": {
-"About": "Holiday Relic is a Limited Relic obtained by fishing during Fischmas 3 event.",
+"About": "Holiday Relic is a Limited Relic obtained by fishing or purchasing during the Fischmas 3 event.",
 "Description": "Bestiary Entry: An ancient seasonal relic humming with warm winter magic.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nThe Holiday Relic can be caught by using a Fishing Rod in any body of water during the Fischmas 3 event at a fixed 1/500 (0.2%) chance and is unaffected by the Scavenger Enchantment.\nAdditionally, Holiday Relics can be purchased for 2000 each at Snowfall Village (17289, 140, -14254).",
-"Usage": "Holiday Relics can be used at the Keepers Altar to enchant a rod with the Holiday Enchantment.\nThe Holiday Enchantment provides the following effects:\n- 20% chance for Holly or Holiday\n- +40% Agility\n- +40% Fish Size",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nAdditionally, Holiday Relics can be purchased for 2000 each at Snowfall Village ((coordinates 17289, 140, -14254)).",
+"Usage": "Holiday Relics can be used at the Keepers Altar to enchant a rod with the Holiday Enchantment.\nThe Holiday Enchantment provides the following effects:\n- 10% chance for Holly\n- 10% chance for Holiday\n- +40% Agility\n- +40% Fish Weight",
 "Catch Quips": "A Holiday Relic! / Timeless treasure! / Holiday heirloom!"
 }
 },
@@ -36464,7 +36522,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nJack-o-Lantern is a Limited fish found in any body of water during the FischFright 2025 event.",
 "Description": "Bestiary Entry: Someone carved this and threw it into the ocean for you to catch...",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nJack-o-Lanterns can be obtained by fishing in any body of water during FischFright 2025.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nJack-o-Lanterns could be obtained by fishing in any body of water during FischFright 2025.",
 "Catch Quips": "HELLOOO SPOOOKYYY MONTHH!! / Wait I knew who carved this??? / AAAAAAAAAAAAAAA!!!!!!"
 }
 },
@@ -36607,7 +36665,7 @@
 "value": 4100.0,
 "weight": 0.8,
 "xp": 3300.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Harpoon Gun",
 "weight_range": 0.6,
 "resilience": 10.0,
 "difficulty": "Hard",
@@ -36648,7 +36706,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nJawbreaker Jellyfish is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: Hard as a rock with layers of everlasting flavor.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Jawbreaker Jellyfish can be obtained from Trick-or-Treating at a 12% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Jawbreaker Jellyfish could be obtained from Trick-or-Treating at a 12% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Don't bite down too hard! / Layers of candy goodness. / Floating jawbreaker."
 }
 },
@@ -36818,7 +36876,7 @@
 "About": "Event-only fish (Fischmas 2), now unobtainable.\nJolly Bait Crate is a Limited Crate found in the Glacial Ridge during the Fischmas 2 event.",
 "Description": "Bestiary Entry: Crate of jolly bait that swims. Bait that catches itself? Cheater!",
 "Obtainment": "Bestiary Hint: Only can be caught during Fischmas25.",
-"Purchasing": "Jolly Bait Crates can be bought at the following location for C$1,150 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Jolly Bait Crate Location\n! Location !! Image\n|-\n| Next to the merchant at Northstar Village\n((coordinates -7816.3, 169.9, -17640))\n| \n|}",
+"Purchasing": "Jolly Bait Crates could be bought at the following location for C$1,150 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Jolly Bait Crate Location\n! Location !! Image\n|-\n| Next to the merchant at Northstar Village\n((coordinates -7816.3, 169.9, -17640))\n| \n|}",
 "Catch Quips": "A Jolly Bait Crate! / I'm feeling JOLLY! / I wonder what could be inside!"
 }
 },
@@ -38416,7 +38474,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nLicorice Lamprey is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: A chewy, sweet-toothed lamprey obtained through trick-or-treating.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Licorice Lamprey can be obtained from Trick-or-Treating at a 24.7% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Licorice Lamprey could be obtained from Trick-or-Treating at a 24.7% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Sweet and slimy! / A licorice-loving parasite. / Tasty terror."
 }
 },
@@ -38443,7 +38501,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nLicorice Leech is a Limited fish obtained from Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: This creature's favorite candy is licorice, who would've guessed.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Licorice Leech can be obtained from Trick-or-Treating at a ~17% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Licorice Leech could be obtained from Trick-or-Treating at a ~17% chance.",
 "Catch Quips": "What do you think this thing tastes like? / Licorice with a side of... Leech?? / Didn't know a candy could have teeth like that."
 }
 },
@@ -39409,7 +39467,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nLumberjack Turkey is a Limited fish found in the Boreal Pines during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: Dressed in flannel and never far from its little axe, this hard-working bird spends all autumn chopping timber in the pines. It has never once yelled timber. Only gobble.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Boreal Pines, and seems to take a liking to pinecones!\nAdditionally, Lumberjack Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Boreal Pines, and seems to take a liking to pinecones!\nAdditionally, Lumberjack Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Lumberjack Turkey! / Is that flannel? / Timber! I mean, gobble!"
 }
 },
@@ -39457,7 +39515,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -40545,7 +40603,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nMarshmallow Mackerel is a Limited fish obtained from Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: A sweet mackerel that tastes like toasted marshmallows.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Marshmallow Mackerel can be obtained from Trick-or-Treating at a ~14.6% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Obtained through Trick-or-Treating!\nThe Marshmallow Mackerel could be obtained from Trick-or-Treating at a ~14.6% chance.",
 "Catch Quips": "Marshmallow Mackerel! Fluffy fish. / Sweet and spooky. / Campfire favorite."
 }
 },
@@ -40873,7 +40931,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 1), now unobtainable.\nMessage in a Bottle is a Limited fish found in the Fischfest 1 island.",
 "Description": "Bestiary Entry: A sealed bottle with a secret message inside, carried by summer currents from distant shores.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nAdditionally, Message In a Bottle can also be found along the Fischfest 1 shoreline.",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nAdditionally, Message In a Bottle could also be found along the Fischfest 1 shoreline.",
 "Catch Quips": "Woah, a Message in a Bottle! / Mysterious message caught! / Bottle with a note!"
 }
 },
@@ -41037,7 +41095,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nMine Turkey is a Limited fish found in Desolate Deep during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: A round, spiky turkey that drifts through the deep like a forgotten sea mine, crusted over with coral and algae. Handle with care. It probably won't go off.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Desolate Deep, and seems to take a liking to stuffing!\nAdditionally, Mine Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Desolate Deep, and seems to take a liking to stuffing!\nAdditionally, Mine Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "A Mine Turkey! / Mind the spikes! / Careful, it might go off!"
 }
 },
@@ -42108,7 +42166,7 @@
 "wiki": {
 "About": "Event-only fish (Jungle's Echo), now unobtainable.\nMossjaw Jaw is a Limited fish found in Moosewood during the Jungle's Echo event.",
 "Description": "Bestiary Entry: A rugged jawbone from an ancient beast, found in Moosewood Island's classic pond.",
-"Obtainment": "Bestiary Hint: Hidden somewhere at Moosewood Island...\nMossjaw Jaws can be obtained from an Abundance at (coordinates 536, 146, 322) at a fixed 3% chance.",
+"Obtainment": "Bestiary Hint: Hidden somewhere at Moosewood Island...\nMossjaw Jaws could be obtained from an Abundance at (coordinates 536, 146, 322) at a fixed 3% chance.",
 "Catch Quips": "I FOUND ITS JAW?"
 }
 },
@@ -42136,7 +42194,7 @@
 "wiki": {
 "About": "Event-only fish (Jungle's Echo), now unobtainable.\nMossjaw Scapula is a Limited fish found in Mushgrove Swamp during the Jungle's Echo event.",
 "Description": "Bestiary Entry: Some sturdy shoulder blades unearthed from Mushgrove Swamp's murky rivers.",
-"Obtainment": "Bestiary Hint: Hidden somewhere at Mushgrove Swamp...\nMossjaw Scapulas can be obtained from an Abundance at (coordinates 2698, 127, -714) at a fixed 3% chance.",
+"Obtainment": "Bestiary Hint: Hidden somewhere at Mushgrove Swamp...\nMossjaw Scapulas could be obtained from an Abundance at (coordinates 2698, 127, -714) at a fixed 3% chance.",
 "Catch Quips": "I FOUND ITS SCAPULA?"
 }
 },
@@ -42164,7 +42222,7 @@
 "wiki": {
 "About": "Event-only fish (Jungle's Echo), now unobtainable.\nMossjaw Skull is a Limited fish found in Forsaken Shores during the Jungle's Echo event.",
 "Description": "Bestiary Entry: A weathered, moss-laden skull discovered amidst Forsaken Shores' famous pond.",
-"Obtainment": "Bestiary Hint: Hidden somewhere at Forsaken Shores...\nMossjaw Skulls can be obtained from an Abundance at (coordinates -2691, 161, 1752) at a fixed 3% chance.",
+"Obtainment": "Bestiary Hint: Hidden somewhere at Forsaken Shores...\nMossjaw Skulls could be obtained from an Abundance at (coordinates -2691, 161, 1752) at a fixed 3% chance.",
 "Catch Quips": "I FOUND ITS SKULL?"
 }
 },
@@ -42192,7 +42250,7 @@
 "wiki": {
 "About": "Event-only fish (Jungle's Echo), now unobtainable.\nMossjaw Spine is a Limited fish found in Sunstone Island during the Jungle's Echo event.",
 "Description": "Bestiary Entry: A massive spine from a prehistoric creature, hidden nearby Sunstone Island.",
-"Obtainment": "Bestiary Hint: Hidden somewhere at Sunstone Island...\nMossjaw Spines can be obtained from an Abundance at (coordinates -697, 127, -1332) at a fixed 3% chance.",
+"Obtainment": "Bestiary Hint: Hidden somewhere at Sunstone Island...\nMossjaw Spines could be obtained from an Abundance at (coordinates -697, 127, -1332) at a fixed 3% chance.",
 "Catch Quips": "I FOUND ITS SPINE?"
 }
 },
@@ -42220,7 +42278,7 @@
 "wiki": {
 "About": "Event-only fish (Jungle's Echo), now unobtainable.\nMossjaw Tail is a Limited fish found in Roslit Bay during the Jungle's Echo event.",
 "Description": "Bestiary Entry: A heavy tailbone recovered from Roslit Bay's fresh waters.",
-"Obtainment": "Bestiary Hint: Hidden somewhere at Roslit Bay...\nMossjaw Tails can be obtained from an Abundance at (coordinates -1717, 145, 385) at a fixed 3% chance.",
+"Obtainment": "Bestiary Hint: Hidden somewhere at Roslit Bay...\nMossjaw Tails could be obtained from an Abundance at (coordinates -1717, 145, 385) at a fixed 3% chance.",
 "Catch Quips": "I FOUND ITS TAIL?"
 }
 },
@@ -44134,7 +44192,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nOakling Turkey is a Limited fish found in Everturn Forest during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: A little wooden turkey with bark for feathers and a fresh sprout growing out of its head. It stands perfectly still in the forest and hopes you mistake it for a small tree.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Everturn Forest, and seems to take a liking to pinecones!\nAdditionally, Oakling Turkey can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Most common around Everturn Forest, and seems to take a liking to pinecones!\nAdditionally, Oakling Turkey could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/1,000 chance.",
 "Catch Quips": "An Oakling Turkey! / I thought it was a bush! / Leaf me alone, it says!"
 }
 },
@@ -45777,7 +45835,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nParadise Relic is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: A relic that hums with the energy of paradise. Smells faintly of sweet drinks and secrets.",
-"Obtainment": "Bestiary Hint: Mostly only caught by fishing, or through purchases during Fischfest 2.\nThe Paradise Relic can be caught by using a Fishing Rod in any body of water during the Fischfest 2 event at a 1/1000 (0.1%) chance. It can also be found along the Fischfest 2 shoreline, or bought to Sunshell Merchant.",
+"Obtainment": "Bestiary Hint: Mostly only caught by fishing, or through purchases during Fischfest 2.\nThe Paradise Relic can be caught by using a Fishing Rod in any body of water during the Fischfest 2 event at a 1/1000 (0.1%) chance. It could also be found along the Fischfest 2 shoreline, or bought to Sunshell Merchant.",
 "Usage": "Paradise Relics can be used at the Keepers Altar to enchant a rod with the Paradise Enchantment, or the Paradise Affix.\nThe Paradise Enchantment gives the following effects:\n- 10% chance for the Paradise\n- +40% Fish Weight\n- +60% Luck\nThe Paradise Affix gives the following effects:\n- +15% Luck\n- +5% Fish Weight\n- 10% chance for Paradise\nAdditionally, using a Paradise Relic in the Limited Pillar adds the Paradise Affix when the player enchants with a Sovereign Relic during a Power Burst.",
 "Catch Quips": "Paradise Relic! / Now this is a flex! / Endless summer!"
 }
@@ -45794,7 +45852,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -46026,7 +46084,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nParty Popperfish is a Limited fish found during the New Years Countdown event.",
 "Description": "Bestiary Entry: Cheers to 2026; Happy New Years!",
-"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Party Popperfish can be obtained from any body of water at a fixed 1/2000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Party Popperfish could be obtained from any body of water at a fixed 1/2000 chance.",
 "Catch Quips": "HAPPY NEW YEARS! / 2026!!! / WOOHOO!!!!!!"
 }
 },
@@ -46055,7 +46113,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nParty Pufferfish is a Limited fish found during the New Years Countdown event.",
 "Description": "Bestiary Entry: Cheers to 2026; Happy New Years!",
-"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Party Pufferfish can be obtained from any body of water at a fixed 1/2000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Party Pufferfish could be obtained from any body of water at a fixed 1/2000 chance.",
 "Catch Quips": "HAPPY NEW YEARS! / 2026!!! / WOOHOO!!!!!!"
 }
 },
@@ -47174,7 +47232,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 2), now unobtainable.\nPilgrim Hat is a Limited fish found during the Fischgiving 2 event.",
 "Description": "Bestiary Entry: It seem's Pilgrim lost his hat at sea...",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 2\nPilgrim Hats can be obtained by fishing at any location at a fixed 0.25% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 2\nPilgrim Hats could be obtained by fishing at any location at a fixed 0.25% chance.",
 "Catch Quips": "I found his hat! / Can I wear it? / I'll return it to Pilgrim! / YAY THANKSGIVING!"
 }
 },
@@ -47683,7 +47741,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nPlastic Shovel is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: The flimsiest digging tool known to beachcombers. Breaks if you look at it wrong.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nPlastic Shovel can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nPlastic Shovel could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "A Plastic Shovel! / Time to dig a hole to the other side! / Hope it doesn't snap...",
 "Trivia": "- The Shiny variant of the Plastic Shovel resembles the Wooden Shovel from the Roblox game DIG."
 }
@@ -47821,7 +47879,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nPlush Nessie is a Limited+ fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: An adorable, huggable plush toy of the legendary monster.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Rare reward from Trick-or-Treating!\nThe Plush Nessie can be obtained through the following methods:\n- Trick-or-Treating at a 0.4% chance upon choosing the \"Treat!\" option and receiving an Event fish.\n- Beatrix's Cauldron as a reward for reaching 470 Hex Energy.\n- Opening Frightful Casket at a 0.033% chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Rare reward from Trick-or-Treating!\nThe Plush Nessie could be obtained through the following methods:\n- Trick-or-Treating at a 0.4% chance upon choosing the \"Treat!\" option and receiving an Event fish.\n- Beatrix's Cauldron as a reward for reaching 470 Hex Energy.\n- Opening Frightful Casket at a 0.033% chance.",
 "Catch Quips": "So soft and spooky! / A cuddly little monster. / Treasured plushie."
 }
 },
@@ -48172,7 +48230,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nPop-Rock Pufferfish is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: Crackles and pops continuously in the palm of your hand.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Pop-Rock Pufferfish can be obtained from Trick-or-Treating at a 10% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Pop-Rock Pufferfish could be obtained from Trick-or-Treating at a 10% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Snap, crackle, pop! / Fizzy spines! / Spooky fizz."
 }
 },
@@ -48201,7 +48259,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 1), now unobtainable.\nPopsicle is a Limited fish found in the Fischfest 1 island.",
 "Description": "Bestiary Entry: A melting popsicle lost in the water, a refreshing remnant of summer heatwaves.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nPopsicles can also be found along the Fischfest 1 shoreline.",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nPopsicles could also be found along the Fischfest 1 shoreline.",
 "Catch Quips": "Woah, a Popsicle! / Cool catch! / Popsicle from the ocean!"
 }
 },
@@ -48413,7 +48471,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nPortable Fan is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: Battery‑powered breeze that cuts through the summer heat like a cool whisper.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nPortable Fan can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nPortable Fan could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Portable Fan! / Whoosh! / Stay cool, my friend.",
 "Trivia": "- The Shiny variant of the Portable Fan resembles a Oscillating Fan."
 }
@@ -48585,7 +48643,7 @@
 "About": "Event-only fish (Fischmas 2), now unobtainable.\nPresent is a Limited Crate found in the Glacial Ridge during the Fischmas 2 event.",
 "Description": "Bestiary Entry: Gift-wrapped present bobbing along. Shake it to hear the mystery rattle.",
 "Obtainment": "Bestiary Hint: Only can be caught during Fischmas25.",
-"Purchasing": "Presents can be bought at the following location for 50 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Present Location\n! Location !! Image\n|-\n| Next to the merchant at Northstar Village\n((coordinates -7800.3, 170.5, -17624.2))\n| \n|}",
+"Purchasing": "Presents could be bought at the following location for 50 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Present Location\n! Location !! Image\n|-\n| Next to the merchant at Northstar Village\n((coordinates -7800.3, 170.5, -17624.2))\n| \n|}",
 "Catch Quips": "A Present! / What's inside? / Unwrap later!"
 }
 },
@@ -49778,7 +49836,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -50116,7 +50174,7 @@
 "About": "fish\nRedlip Batfish is a Limited fish found in the Luminescent Cavern.",
 "Description": "Bestiary Entry: A bizarre bottom-dweller with vivid red lips, waddling on cavern sands.",
 "Obtainment": "Bestiary Hint: ???\nRedlip Batfish can only be caught with MiguRod, with its mastery passive disabled, in the Luminescent Cavern, replacing all Bluelip Batfish.",
-"Gameplay Notes": "- It has a custom boss fight, with 6 knives and much less reaction time.\n- Slashing enchants will instantly lose the fish upon slashes.",
+"Gameplay Notes": "- It has a custom boss fight, with 6 knives and much less reaction time.\n- Any form of Slashing will instantly lose the fish upon a slash.",
 "Catch Quips": "What"
 }
 },
@@ -50743,8 +50801,8 @@
 "wiki": {
 "About": "Ribboned Relic is a Limited fish found in the waters of Fischmas 3.",
 "Description": "Bestiary Entry: A mysterious relic bound in ornate holiday ribbons that never seem to fray.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nAdditionaly, the Ribboned Relic can be found near the campfire on top of a fallen log in Tinsel Timberlands for 5,000.",
-"Usage": "Ribboned Relics may be used in the Keepers Altar to enchant a rod for the Ribboned secondary Enchantment.\nThe Ribboned Enchantment provides the following:\n- +10% progress speed.\n- 10% chance for Ribboned\n- 15% chance to share caught fish with another player nearby.",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischmas26.\nAdditionally, the Ribboned Relic can be found near the campfire on top of a fallen log in Tinsel Timberlands for 5,000.",
+"Usage": "Ribboned Relics may be used in the Keepers Altar to enchant a rod for the Ribboned secondary Enchantment.\nThe Ribboned Enchantment provides the following:\n- +10% Progress Speed\n- +10% chance for Ribboned\n- 15% chance to share caught fish with a nearby player\n  - Transfers Weight, Attributes, and Mutation.\n  - The player must be within a 16 stud radius and be Level 15 at minimum to receive the fish.",
 "Catch Quips": "A Ribboned Relic! / Timeless treasure! / Holiday heirloom!"
 }
 },
@@ -52474,7 +52532,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nSand Fort is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: A formidable fortress made of sand; moat not included but highly recommended.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nSand Fort can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nSand Fort could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Sand Fort acquired! / I shall defend this castle! / Pat pat pat...",
 "Trivia": "- The Shiny variant of the Sand Fort may be a reference to the Egyptian pyramids."
 }
@@ -52672,7 +52730,7 @@
 "About": "Event-only fish (Fischmas 2), now unobtainable.\nSanta's Present is a Limited Crate found in the Glacial Ridge during the Fischmas 2 event.",
 "Description": "Bestiary Entry: The big man's personal present. Naughty or nice? It's judging you!",
 "Obtainment": "Bestiary Hint: Only can be caught during Fischmas25.",
-"Purchasing": "Santa's Presents can be bought at the following location for 800 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Santa's Present Location\n! Location !! Image\n|-\n| Second floor of the Toy Factory in Northstar Village\n((coordinates -8085, 217, -17811))\n| \n|}",
+"Purchasing": "Santa's Presents could be bought at the following location for 800 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Santa's Present Location\n! Location !! Image\n|-\n| Second floor of the Toy Factory in Northstar Village\n((coordinates -8085, 217, -17811))\n| \n|}",
 "Catch Quips": "Santa's Present! / Ho ho holy cow! / Ultimate gift!"
 }
 },
@@ -52705,8 +52763,8 @@
 "wiki": {
 "About": "Event-only fish (Fischmas 2), now unobtainable.\nSanta's Relic is a Limited Relic obtained exclusively during Fischmas 2, it has a very low chance to be found when fishing in any location.",
 "Description": "Bestiary Entry: It seems Santa made some Relic's just for the Christmas occasion! It's absolutely packed with Fischmas spirit and pure joy; Merry Fischmas!",
-"Obtainment": "Bestiary Hint: Only can be obtained during Christmas Day.\nSanta's Relic can be fished up anywhere during Fischmas 2 at a 0.01% (1 in 10,000) chance and is unaffected by the Scavenger Enchantment.\nAdditionally, one is obtained for free from attending the Fischmas Live Event on Christmas Day 2025.",
-"Purchasing": "Santa's Relics can be bought at the following location for 45,000 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Santa's Relic Location\n! Location !! Image\n|-\n| First floor of the Toy Factory in Northstar Village\n((coordinates -8075, 191, -17823))\n| \n|}",
+"Obtainment": "Bestiary Hint: Only can be obtained during Christmas Day.\nSanta's Relic can be fished up anywhere during Fischmas 2 at a 0.01% (1 in 10,000) chance and is unaffected by the Scavenger Enchantment.\nAdditionally, one was obtained for free from attending the Fischmas Live Event on Christmas Day 2025.",
+"Purchasing": "Santa's Relics could be bought at the following location for 45,000 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Santa's Relic Location\n! Location !! Image\n|-\n| First floor of the Toy Factory in Northstar Village\n((coordinates -8075, 191, -17823))\n| \n|}",
 "Catch Quips": "Santa's Relic! / Timeless treasure! / Holiday heirloom!"
 }
 },
@@ -53193,7 +53251,7 @@
 "base_chance": 40.0,
 "luck_effect": "luck makes it rarer",
 "radar": [
-"20, 135, 750"
+"23, 98, 738"
 ],
 "crab_cages": [
 "Ocean - Scallop Abundance",
@@ -54508,7 +54566,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Spear, Harpoon Gun",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -55119,7 +55177,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 1), now unobtainable.\nShellphone is a Limited fish found in Fischfest 1 island.",
 "Description": "Bestiary Entry: A large conch shell that functions like a phone, echoing the sounds of summer waves and seagulls.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nAdditionally, Shellphones can also be found along the Fischfest 1 shoreline.",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nAdditionally, Shellphones could also be found along the Fischfest 1 shoreline.",
 "Catch Quips": "Woah, a Shellphone! / Shell yeah! / Caught a Shellphone!",
 "Trivia": "- The Shiny variant of the Shellphone adds an incrusted handset of a telephone. \n  - When interacted with, it plays a sound effect."
 }
@@ -57413,7 +57471,7 @@
 "About": "Event-only fish (Fischmas 2), now unobtainable.\nSnowy Present is a Limited Crate found in the Glacial Ridge during the Fischmas 2 event.",
 "Description": "Bestiary Entry: Present dusted in snow. Cold shoulder to your hook, but full of surprises.",
 "Obtainment": "Bestiary Hint: Only can be caught during Fischmas25.",
-"Purchasing": "Snowy Presents can be bought at the following location for 200 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Snowy Present Location\n! Location !! Image\n|-\n| In an igloo at Glacial Ridge\n((coordinates -7123.6, 152.1, -18072.4))\n| \n|}",
+"Purchasing": "Snowy Presents could be bought at the following location for 200 each during Fischmas 2:\n{| class=\"wikitable tdc mw-collapsible\"\n|+ Snowy Present Location\n! Location !! Image\n|-\n| In an igloo at Glacial Ridge\n((coordinates -7123.6, 152.1, -18072.4))\n| \n|}",
 "Catch Quips": "A Snowy Present! / Frosty gift! / Chilled cheer!"
 }
 },
@@ -57630,7 +57688,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nSour Patch Salmon is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: First you're sour, then you're swimming.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Sour Patch Salmon can be obtained from Trick-or-Treating at a 20% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Sour Patch Salmon could be obtained from Trick-or-Treating at a 20% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Sour then sweet! / A colorful candy salmon. / Zingy flavor!"
 }
 },
@@ -57677,7 +57735,7 @@
 "weight": 75.0,
 "xp": 15000.0,
 "not_a_fish": true,
-"source": "Fishing Rod, Developer Gift, Elder Kaito",
+"source": "Fishing Rod, Developer Gift, Elder Kaito, Keeper Warden",
 "weight_range": 0.0,
 "resilience": 100.0,
 "difficulty": "Very Easy",
@@ -57692,7 +57750,7 @@
 "wiki": {
 "About": "Sovereign Relic is a Relic primarily found inside of Sovereign Beam Pool during Sovereign Surge, Sovereign Storm or Sovereign Reckoning.",
 "Description": "An ancient stone radiating with the authority of the Keepers. Its power seems to answer the Statue of Sovereignty itself; allowing rods to be bound with forces never meant to be held for long.",
-"Obtainment": "Sovereign Relic can be obtained from:\n- Any body of water at a fixed 1/10,000 (0.01%) chance\n  - The odds of fishing them up can be increased by the following:\n  - Fishing inside of Lucky Pools (2×)\n- In Sovereign Beam Pool during Sovereign Surge, Sovereign Storm and Sovereign Reckoning at a 1/150 (~0.67%) chance This can further be increased to 1/75 (~1.33%) chance with the Relic Construct Companion or Rod Of The Exalted One Mastery Enhancement, and 1/39 (~2.56%) chance when combine both of it\n- Purchasing from the Rare Goods Dealer for 5,000 S$\n- From the Daily Challenger at a 1/50 (2%) chance\n- From the Weekly Challenger at a 1/12.5 (8%) chance\n- Can be purchased at the Kaito's Weekly Shop for C$500000 at a 3.37% chance\n- From Developer Gift",
+"Obtainment": "Sovereign Relic can be obtained from:\n- Any body of water at a fixed 1/10,000 (0.01%) chance\n  - The odds of fishing them up can be increased by the following:\n  - Fishing inside of Lucky Pools (2×)\n- In Sovereign Beam Pool during Sovereign Surge, Sovereign Storm and Sovereign Reckoning at a 1/150 (~0.67%) chance This can further be increased to 1/75 (~1.33%) chance with the Relic Construct Companion or Rod Of The Exalted One Mastery Enhancement, and 1/39 (~2.56%) chance when combine both of it\n- Purchasing from the Rare Goods Dealer for 5,000 S$\n- From the Daily Challenger at a 1/50 (2%) chance\n- From the Weekly Challenger at a 1/12.5 (8%) chance\n- Can be purchased at the Kaito's Weekly Shop for C$500000 at a 3.37% chance\n- Completing Keeper Warden's third quest, rewarding Sovereign Relic x1\n- From Developer Gift",
 "Usage": "Sovereign Relics can be used when a power burst is active at the Keepers Altar to apply the following Enchantments to a Fishing Rod.\nsovereign-relic-enchants",
 "Catch Quips": "SO MUCH POWER!! / WOAH!! A Sovereign Relic?? / A SOVEREIGN RELIC!!",
 "Trivia": "- add trivia if its a reference to something idk\n-->"
@@ -57842,7 +57900,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nSparkler Sardine is a Limited fish found during the New Years Countdown event.",
 "Description": "Bestiary Entry: Cheers to 2026; Happy New Years!",
-"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Sparkler Sardines can be obtained from any body of water at a fixed 1/2000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Sparkler Sardines could be obtained from any body of water at a fixed 1/2000 chance.",
 "Catch Quips": "HAPPY NEW YEARS! / 2026!!! / WOOHOO!!!!!!"
 }
 },
@@ -57871,7 +57929,7 @@
 "wiki": {
 "About": "This fish can no longer be caught (unobtainable).\nSparkling Corkfin is a Limited fish found during the New Years Countdown event.",
 "Description": "Bestiary Entry: Cheers to 2026; Happy New Years!",
-"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Sparkling Corkfin can be obtained from any body of water at a fixed 1/2000 chance.",
+"Obtainment": "Bestiary Hint: Only obtainable during New Years\nAdditionally, Sparkling Corkfin could be obtained from any body of water at a fixed 1/2000 chance.",
 "Catch Quips": "HAPPY NEW YEARS! / 2026!!! / WOOHOO!!!!!!"
 }
 },
@@ -58425,7 +58483,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 2), now unobtainable.\nSpooky Relic is a Limited Relic obtained from the Flying Dutchman and Trick-or-Treating during the FischFright 2025 event.",
 "Description": "Bestiary Entry: A stone filled with the blessing of the Vampire King. Returning it to its throne under the Statue of Sovereignty will result in your currently equipped rod being engulfed in its power.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nThe Spooky Relic can be obtained from Trick-or-Treating at a ~0.49% chance.\nAdditionally, it can be bought from the Flying Dutchman (NPC) for 2000, and rewarded 1 by the Witch (NPC) after giving them 25 Witches Ingredients.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright; Caught while fishing anywhere during the event!\nThe Spooky Relic could be obtained from Trick-or-Treating at a ~0.49% chance.\nAdditionally, it could be bought from the Flying Dutchman (NPC) for 2000, and rewarded 1 by the Witch (NPC) after giving them 25 Witches Ingredients.",
 "Usage": "Spooky Relics can be used at the Keepers Altar to enchant a rod with the Spooky Enchantment.\nThe Spooky Enchantment provides the following effects:\n- 10% chance for the Spooky\n- +0.1 Control\n- 30% chance per fish movement to slash for +3% progress",
 "Catch Quips": "This is like a normal relic but scarier.. / Woah.. A Spooky Relic?? / Yippie A Spooky Relic!!"
 }
@@ -60884,7 +60942,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nSunscreen Spray is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: SPF 50; because sunburns are not a vibe. Keep yourself protected from the harsh summer rays.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nSunscreen Spray can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nSunscreen Spray could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Sunscreen Spray! / Protect that skin! / Psssshhhh!",
 "Trivia": "- When interacted with, it plays a spraying sound effect."
 }
@@ -61621,7 +61679,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nTaffy Trout is a Limited fish obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: Stretchable, chewy, and tasting strongly of artificial fruit.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Taffy Trout can be obtained from Trick-or-Treating at a 17% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Obtained through Trick-or-Treating!\nThe Taffy Trout could be obtained from Trick-or-Treating at a 17% chance upon choosing the \"Treat!\" option and receiving an Event fish.",
 "Catch Quips": "Stretchy scales! / Chew with caution. / Sweet river trout."
 }
 },
@@ -61648,7 +61706,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nTanning Oil is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: For that golden glow. Apply generously and let the sun do its work.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nTanning Oil can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nTanning Oil could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Tanning Oil! / Get that tan! / Swoosh...",
 "Trivia": "- When interacted with Tanning Oil, it plays a shaking-liquid sound effect.\n- The Shiny variant of the Tanning Oil resembles a Cooking-Oil bottle."
 }
@@ -62181,7 +62239,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nThankful Bait Crate is a Limited fish found in any body of water during the Fischgiving 3.",
 "Description": "Bestiary Entry: A sturdy wooden crate packed with Fischgiving leftovers that fish can't resist. Somebody was thankful enough to share! Opening it might reveal an assortment of seasonal baits.",
-"Obtainment": "The Thankful Bait Crate can be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/100 chance.\nBestiary Hint: Only obtainable during Fischgiving 3. Can be fished up anywhere or purchased!",
+"Obtainment": "The Thankful Bait Crate could be obtained from fishing in any body of water during the Fischgiving 3 at a fixed 1/100 chance.\nBestiary Hint: Only obtainable during Fischgiving 3. Can be fished up anywhere or purchased!",
 "Catch Quips": "A Thankful Bait Crate! / A Crate! / Leftovers! / I'm thankful for this!"
 }
 },
@@ -62214,7 +62272,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nThe Content Turkey is a Limited fish found in the Ocean during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: he real big",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Very rarely appears in the middle of the Ocean every hour!\nThe Content Turkey can be obtained from The Content Turkey Hunt during the Fischgiving 3 event.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Very rarely appears in the middle of the Ocean every hour!\nThe Content Turkey could be obtained from The Content Turkey Hunt during the Fischgiving 3 event.",
 "Catch Quips": "THE CONTENT TURKEY! / GOBBLE GOBBLE! / That's one HUGE bird!"
 }
 },
@@ -62280,7 +62338,7 @@
 "wiki": {
 "About": "Event-only fish (Fischgiving 3), now unobtainable.\nThe Great Turkey is a Limited fish found in the Ocean during the Fischgiving 3 event.",
 "Description": "Bestiary Entry: The biggest bird the sea has ever seen. It waddles into the Ocean once an hour, pecks at anything that dares to hook it and is far too large for any oven. It is just the right size for Pilgrim's table.",
-"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Appears in the middle of the Ocean every hour!\nThe Great Turkey can be obtained from The Great Turkey Hunt that occurs every real-life hour during the Fischgiving 3 event.",
+"Obtainment": "Bestiary Hint: Only obtainable during Fischgiving 3. Appears in the middle of the Ocean every hour!\nThe Great Turkey could be obtained from The Great Turkey Hunt that occurs every real-life hour during the Fischgiving 3 event.",
 "Catch Quips": "THE GREAT TURKEY! / GOBBLE GOBBLE! / That's one BIG bird!"
 }
 },
@@ -62812,7 +62870,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 1), now unobtainable.\nTidepopper is a Limited fish found in the Fischfest 1 island.",
 "Description": "Bestiary Entry: A energetic fish that bursts from the tides, thriving in the dynamic waves of summer shores.",
-"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nAdditionally, Tidepoppers can also be found along the Fischfest 1 shoreline.",
+"Obtainment": "Bestiary Hint: Only can be caught during Fischfest by the shoreline or by fishing.\nAdditionally, Tidepoppers could also be found along the Fischfest 1 shoreline.",
 "Catch Quips": "Woah, a Tidepopper! / Popped a Tidepopper! / Tidepopper caught!"
 }
 },
@@ -63742,7 +63800,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nTropical Relic is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: A relic that hums with tropical energy. Smells faintly of coconut and secrets.",
-"Obtainment": "Bestiary Hint: Mostly only caught by fishing, or through purchases during Fischfest 2.\nThe Tropical Relic can be caught by using a Fishing Rod in any body of water during the Fischfest 2 event at a 1/1000 (0.1%) chance. It can also be found along the Fischfest 2 shoreline, or bought to Sunshell Merchant.",
+"Obtainment": "Bestiary Hint: Mostly only caught by fishing, or through purchases during Fischfest 2.\nThe Tropical Relic can be caught by using a Fishing Rod in any body of water during the Fischfest 2 event at a 1/1000 (0.1%) chance. It could also be found along the Fischfest 2 shoreline, or bought to Sunshell Merchant.",
 "Usage": "Tropical Relics can be used at the Keepers Altar to enchant a rod with the Tropical Primary Enchantment.\nThe Tropical Enchantment gives the following effects:\n- 35% chance per fish movement to slash for +7% progress, stunning the fish for 0.4 seconds\n- 10% chance for Tropical\n- +10% Forced Progress Speed\nThe Tropical Affix gives the following effects:\n- +5% Forced Progress Speed\n- 10% chance for Tropical\nAdditionally, using a Tropical Relic in the Limited Pillar adds the Tropical Affix when you enchant with a Sovereign Relic during a Power Burst.",
 "Catch Quips": "Tropical Relic! / Aloha vibes! / It glows softly!"
 }
@@ -63984,7 +64042,7 @@
 "value": 60000.0,
 "weight": 10000.0,
 "xp": 20000.0,
-"source": "Fishing Rod",
+"source": "Fishing Rod, Harpoon Gun, Spear",
 "weight_range": 9999.0,
 "resilience": -50.0,
 "difficulty": "Extreme",
@@ -64417,7 +64475,7 @@
 "wiki": {
 "About": "Event-only fish (Fischfest 2), now unobtainable.\nUmbrella Urchin is a Limited fish found in Fischfest 2.",
 "Description": "Bestiary Entry: An urchin that brought its own shade. Do NOT hold it unless you enjoy pain.",
-"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nUmbrella Urchin can be found along the Fischfest 2 shoreline.",
+"Obtainment": "Bestiary Hint: Can be picked up near the shoreline during Fischfest 2.\nUmbrella Urchin could be found along the Fischfest 2 shoreline.",
 "Catch Quips": "Umbrella Urchin! / Ouch. / At least it's not sunburned."
 }
 },
@@ -64512,7 +64570,7 @@
 "wiki": {
 "About": "Event-only fish (Valentides 2), now unobtainable.\nValentine's Relic is a Limited Relic obtained from fishing in any body of water, rewarded from the Wishing Well, or purchased during the Valentides 2 event.",
 "Description": "Bestiary Entry: An extra-lovely relic created by Cupid; pulsing with intensified Valentine's magic",
-"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere; or purchased.\nThe Valentine's Relic can be obtained from fishing in any body of water during the Valentides 2 event at a 1/10,000 (0.01%) chance.\nValentine's Relics are rewarded from the Wishing Well at a 3% chance.\nAdditionally, Valentine's Relics can be purchased for 45,000 next to a tree in Behind Waterfall.",
+"Obtainment": "Bestiary Hint: Only can be caught during Valentides 2 from anywhere; or purchased.\nThe Valentine's Relic could be obtained from fishing in any body of water during the Valentides 2 event at a 1/10,000 (0.01%) chance.\nValentine's Relics are rewarded from the Wishing Well at a 3% chance.\nAdditionally, Valentine's Relics could be purchased for 45,000 next to a tree in Behind Waterfall.",
 "Usage": "Valentine's Relics can be used at the Keepers Altar to enchant a rod with the Valentine's Primary Enchantment.\nThe Valentine's Enchantment provides the following effects:\n- 15% chance for Lovely\n- 15% chance for Sweet\n- 15% chance for Candy\n- +10% Resilience\n- +30% Progress Speed",
 "Catch Quips": "A VALENTINE'S RELIC!"
 }
@@ -64698,7 +64756,7 @@
 "About": "Veiled Charybdis is an Apex fish found in Obsidian Trench of Mariana's Veil.",
 "Description": "Bestiary Entry: A colossal vortex given form; Charybdis devours all who draw near. Said to have once been a goddess cursed to hunger eternally, her swirling maw still consumes ships, storms, and even the sea itself.",
 "Obtainment": "The minigame to catch the Veiled Charybdis can be initiated through catching a Charybdis inside of the Obsidian Trench.",
-"Gameplay Notes": "- This fish cannot be caught via the Tranquility Rod or Silly Fun Happy Rod, except during the Terminus Challenge, or the Bellona's Waraxe.",
+"Gameplay Notes": "- This fish cannot be caught via the Tranquility Rod or Silly Fun Happy Rod, except during the Terminus Challenge, or the Bellona's Waraxe.\n- Every 4–8 seconds, summons a whirlpool for 4 seconds that takes up 15% of the minigame area.\n  - Control is gradually reduced by up to 0.15 while the bar is on the whirlpool. Leaving the whirlpool early will stop the Control reduction while gradually regaining Control lost.\n  - Progress loss is reduced by 50% while the whirpool exists.\n- There will be a visible meter below the fishing bar.\n  - The meter will gradually gain charge while gaining progress. Charge gained will be amplified by 2&times; while the fishing bar is in the whirlpool. Anything that pauses the fish movement will not stop the meter from gaining charge.\n  - Warning signs will appear on both ends of the fishing bar when the charge meter is 85% full, indicating imminent death.",
 "Catch Quips": "A VEILED CHARYBDIS???",
 "Trivia": "- The music played during the second phase is \"tiny fire rat (battle)\" by AZALI."
 }
@@ -65017,7 +65075,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nVile Relic is a Limited fish found in Frightful Pools or obtained from Trick-or-Treating during the FischFright 3 event.",
 "Description": "Bestiary Entry: A noxious relic pulsing with vile corruption.",
-"Obtainment": "- The Vile Relic can be obtained from fishing in Vile Frightful Pools and Eldritch Frightful Pools at a 1% chance.\n- Additionally, the Vile Relic can be obtained from Trick-or-Treating at a 0.5% chance upon choosing the \"Treat!\" option and receiving an Event fish.\n- The Vile Relic can also be obtained by catching a ghost at a Haunted House at a 15% chance.\n- The Vile Relic can also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Found in Vile Frightful Pools or high-tier rewards!",
+"Obtainment": "- The Vile Relic could be obtained from fishing in Vile Frightful Pools and Eldritch Frightful Pools at a 1% chance.\n- Additionally, the Vile Relic could be obtained from Trick-or-Treating at a 0.5% chance upon choosing the \"Treat!\" option and receiving an Event fish.\n- The Vile Relic could also be obtained by catching a ghost at a Haunted House at a 15% chance.\n- The Vile Relic could also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Found in Vile Frightful Pools or high-tier rewards!",
 "Usage": "Vile Relics can be used at the Keepers Altar to enchant a rod with the Vile Secondary Enchantment.\nThe Vile Enchantment provides the following effects:\n- 10% chance for Vile\n- +10% Forced Progress Speed\n- -10% Fish Weight",
 "Catch Quips": "This smells thoroughly unpleasant. / Woah.. A Vile Relic?? / Corrupted to the core."
 }
@@ -65052,7 +65110,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nVile Skull is a Limited fish found in Frightful Pools during the FischFright 3 event.",
 "Description": "Bestiary Entry: A sickly green skull fished straight from a Vile Frightful Pool.",
-"Obtainment": "- The Vile Skull can be obtained from fishing in Vile Frightful Pools and Eldritch Frightful Pools at a fixed 0.5% chance.\n- The Vile Skull can also be obtained by catching a ghost at a Haunted House at an 8% chance.\n- The Vile Skull can also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Fished from Vile Frightful Pools!",
+"Obtainment": "- The Vile Skull could be obtained from fishing in Vile Frightful Pools and Eldritch Frightful Pools at a fixed 0.5% chance.\n- The Vile Skull could also be obtained by catching a ghost at a Haunted House at an 8% chance.\n- The Vile Skull could also be obtained by opening frightful caskets at a 0.033% chance.\nBestiary Hint: Only obtainable during FischFright 3; Fished from Vile Frightful Pools!",
 "Catch Quips": "It drips with toxic residue. / A vile skull in hand."
 }
 },
@@ -66647,7 +66705,7 @@
 "wiki": {
 "About": "Event-only fish (FischFright 3), now unobtainable.\nWooden Stake is a Limited fish fish found in any body of water during the FischFright 3 event.",
 "Description": "Bestiary Entry: Carved sharp and ready to ward off nocturnal nuisances.",
-"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Global catch anywhere during the event!\nThe Wooden Stake can be obtained from fishing in any body of water at a fixed 1/150 chance during the FischFright 3 event.",
+"Obtainment": "Bestiary Hint: Only obtainable during FischFright 3; Global catch anywhere during the event!\nThe Wooden Stake could be obtained from fishing in any body of water at a fixed 1/150 chance during the FischFright 3 event.",
 "Catch Quips": "Vampire repellent! / A sharply whittled wooden stake."
 }
 },
@@ -68020,6 +68078,7 @@
 "weight": 21.0,
 "xp": 0.0,
 "not_a_fish": true,
+"source": "Horatio",
 "weight_range": 0.0,
 "resilience": 100.0,
 "difficulty": "Very Easy",
@@ -68029,8 +68088,8 @@
 "wiki": {
 "About": "Reliquia Caloris Vivi is a Relic fish found in Frozen Furnace.",
 "Description": "Bestiary Entry: A relic that still holds the warmth of something living. The cold seems to keep its distance.",
-"Obtainment": "TBA",
-"Usage": "TBA",
+"Obtainment": "Reliquia Caloris Vivi can be obtained from the following sources:\n- Completing Horatio's quest (repeatable)",
+"Usage": "Reliquia Caloris Vivi can be used at Keepers Altar to enchant a rod with the Calor Vitae Secondary Enchantment.\nThe Calor Vitae Enchantment grants the following effects:\n- +15 Agility\n- -10% Resilience\n- Makes the rod Warm.",
 "Catch Quips": "It's still warm.. / A RELIQUIA CALORIS VIVI!!"
 }
 },
@@ -68087,7 +68146,7 @@
 "wiki": {
 "About": "Sub-Zero Relic is a Relic fish found in Frozen Furnace.",
 "Description": "Bestiary Entry: The Eye of Zero, bound into stone by the Keeper Warden. Its cold turns anything beside it brittle.",
-"Obtainment": "TBA",
+"Obtainment": "Sub-Zero Relic can be obtained by talking and completing Keeper Warden’s quest after completing Yorick’s quest and completing every Eye of Zero Quest to get the Refined Eye of Zero.",
 "Usage": "TBA",
 "Catch Quips": "I can't feel my hands.. / A SUB-ZERO RELIC!!"
 }
@@ -69216,7 +69275,7 @@
 "Show the Boulder [tasks: Show a Boulder to Dave]"
 ],
 "gps": "(coordinates 1078, 306, -1244)",
-"npc_about": "Dave is an NPC located at The Arch. They can be found on top of the The Arch. A roaring sound plays every time the player interacts with Dave.",
+"npc_about": "Dave is an NPC located at The Arch. They can be found on top of The Arch. A roaring sound plays every time the player interacts with Dave.",
 "notes": "- -->"
 },
 "??? (Dave (NPC))": {
@@ -69226,7 +69285,7 @@
 "Find the Final Rock [tasks: Bring the last Rock to Dave]"
 ],
 "gps": "(coordinates 1078, 306, -1244)",
-"npc_about": "Dave is an NPC located at The Arch. They can be found on top of the The Arch. A roaring sound plays every time the player interacts with Dave.",
+"npc_about": "Dave is an NPC located at The Arch. They can be found on top of The Arch. A roaring sound plays every time the player interacts with Dave.",
 "notes": "- -->"
 },
 "Dead Mans Tale": {
@@ -69245,7 +69304,7 @@
 "Corin's next line glows in the dark. [tasks: Catch 2 Radiant or Bioluminescent fish; Obtain 25 Prism Scale for Stylist Corin]",
 "Return to Stylist Corin on the Central Promenade."
 ],
-"npc_about": "Stylist Corin is an NPC located at the Deep City.",
+"npc_about": "Stylist Corin is an NPC located on the Central Promenade of the Deep City, within The Deep.",
 "notes": "- -->"
 },
 "The Deep: Brass Restoration": {
@@ -69255,7 +69314,7 @@
 "Old brass, new shine. [tasks: Obtain 35 Salvage Scrap for Stylist Corin; Obtain 20 Chitin Plate for Stylist Corin]",
 "Return to Stylist Corin on the Central Promenade."
 ],
-"npc_about": "Stylist Corin is an NPC located at the Deep City.",
+"npc_about": "Stylist Corin is an NPC located on the Central Promenade of the Deep City, within The Deep.",
 "notes": "- -->"
 },
 "The Deep: Relic Engraving": {
@@ -69265,7 +69324,7 @@
 "Corin's masterpiece needs a subject worth engraving. [tasks: Obtain 3 Radiant Prism Scale for Stylist Corin; Catch 1 Big or larger Shiny or Sparkling fish in The Deep]",
 "Return to Stylist Corin on the Central Promenade."
 ],
-"npc_about": "Stylist Corin is an NPC located at the Deep City.",
+"npc_about": "Stylist Corin is an NPC located on the Central Promenade of the Deep City, within The Deep.",
 "notes": "- -->"
 },
 "Giving Quests: Turkey Giving": {
@@ -70353,7 +70412,7 @@
 "Bring Felina 5 Skrunkly Opalescent Catfish, including 2 Shiny ones. [tasks: Catch and Return 5 Opalescent Catfish; Catch and Return 2 Opalescent Catfish]",
 "Bring them to Felina."
 ],
-"npc_about": "Felina is an NPC located at Underground Music Venue. She can be found on top of table in the middle of the place."
+"npc_about": "NPC\nFelina was an NPC located at Underground Music Venue. She could be found on top of table in the middle of the place."
 },
 "Colossal Collection": {
 "npc": "Felina",
@@ -70362,7 +70421,7 @@
 "Bring Felina 10 Fabulous Colossal Squid, including 7 Big ones. [tasks: Catch and Return 10 Colossal Squid; Catch and Return 7 Colossal Squid]",
 "Bring them to Felina."
 ],
-"npc_about": "Felina is an NPC located at Underground Music Venue. She can be found on top of table in the middle of the place."
+"npc_about": "NPC\nFelina was an NPC located at Underground Music Venue. She could be found on top of table in the middle of the place."
 },
 "Ducky Discovery": {
 "npc": "Felina",
@@ -70371,7 +70430,7 @@
 "Bring Felina 17 Big Glowy Rubber Ducky and 11 Giant Rubber Ducky. [tasks: Catch 17 Rubber Ducky; Catch and Return 11 Rubber Ducky]",
 "Bring them to Felina."
 ],
-"npc_about": "Felina is an NPC located at Underground Music Venue. She can be found on top of table in the middle of the place."
+"npc_about": "NPC\nFelina was an NPC located at Underground Music Venue. She could be found on top of table in the middle of the place."
 },
 "Baby Oakling Bonanza": {
 "npc": "Felina",
@@ -70380,7 +70439,7 @@
 "Bring Felina 22 Nova Baby Oakling, including 7 Sparkling ones. [tasks: Catch and Return 22 Baby Oakling; Catch and Return 7 Baby Oakling]",
 "Bring them to Felina."
 ],
-"npc_about": "Felina is an NPC located at Underground Music Venue. She can be found on top of table in the middle of the place."
+"npc_about": "NPC\nFelina was an NPC located at Underground Music Venue. She could be found on top of table in the middle of the place."
 },
 "Ethereal Endeavor": {
 "npc": "Felina",
@@ -70389,7 +70448,7 @@
 "Bring Felina 3 Bubblegum Colossal Ethereal Dragons, including 2 Big or Giant ones. [tasks: Catch and Return 3 Colossal Ethereal Dragon; Catch 2 Colossal Ethereal Dragon]",
 "Bring them to Felina."
 ],
-"npc_about": "Felina is an NPC located at Underground Music Venue. She can be found on top of table in the middle of the place."
+"npc_about": "NPC\nFelina was an NPC located at Underground Music Venue. She could be found on top of table in the middle of the place."
 },
 "Blight Specimen": {
 "npc": "Felix",
@@ -70474,7 +70533,7 @@
 "Marcus is machining a reel that will not seize at depth. [tasks: Obtain 30 Chitin Plate for Forge Hand Marcus; Obtain 12 Salvage Scrap for Forge Hand Marcus]",
 "Return to Forge Hand Marcus in the Scrapper District."
 ],
-"npc_about": "Forge Hand Marcus is an NPC located at the Deep City.",
+"npc_about": "Forge Hand Marcus is an NPC located at the Deep City. He can be found in the Scrapper District near the forge area.",
 "notes": "- -->"
 },
 "The Deep: Scrappy Aesthetic": {
@@ -70484,7 +70543,7 @@
 "Marcus insist scrap can look good. Prove him right. [tasks: Obtain 40 Salvage Scrap for Forge Hand Marcus; Obtain 2 Broken Flashlight for Forge Hand Marcus]",
 "Return to Forge Hand Marcus in the Scrapper District."
 ],
-"npc_about": "Forge Hand Marcus is an NPC located at the Deep City.",
+"npc_about": "Forge Hand Marcus is an NPC located at the Deep City. He can be found in the Scrapper District near the forge area.",
 "notes": "- -->"
 },
 "Forgemaster Torin: The Ancient Idol Rod": {
@@ -70670,11 +70729,11 @@
 ],
 "npc_about": "Fudo Idol is an Ancient Idol located at Skycrest. It can be found next to Lookout Suzu."
 },
-"Fudo Idol: Weight Endurance - Raging Ascension": {
+"Fudo Idol: Weighty Endurance - Raging Ascension": {
 "npc": "Fudo Idol",
 "where": "",
 "steps": [
-"Show your ability to withstand larger catches... [tasks: Directly Catch 10 Giant fish at Skycrest during a Raging Squall]"
+"Show your ability to withstand larger catches... [tasks: Directly Catch 15 Giant fish at Skycrest during a Raging Squall]"
 ],
 "npc_about": "Fudo Idol is an Ancient Idol located at Skycrest. It can be found next to Lookout Suzu."
 },
@@ -71698,6 +71757,35 @@
 "npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
 "notes": "- -->"
 },
+"Keeper Guidance: The Offering": {
+"npc": "Keeper Warden",
+"where": "",
+"steps": [
+"No hand can bind an eye. It takes an enhancement, light, sand, song, what cannot be broken, and a warmth that still lives. [tasks: Obtain 1 Refined Eye of Zero for the Keeper Warden; Obtain 1 Magical or Sovereign Enchant Relic for the Keeper Warden; Obtain 1 Singularity Radiant Crystal for the Keeper Warden; Obtain 1 Dune Relic for the Keeper Warden; Obtain 1 Song of the Deep for the Keeper Warden; Obtain 1 Invincible Relic for the Keeper Warden; Obtain 1 Reliquia Caloris Vivi for the Keeper Warden]",
+"Bring every offering to the Keeper Warden."
+],
+"npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
+"notes": "- -->"
+},
+"Keeper Guidance: The Binding": {
+"npc": "Keeper Warden",
+"where": "",
+"steps": [
+"The Keeper works best unwatched. Let the Sun rise once, by its own will or by yours. [tasks: Wait 1 Fisch day]",
+"Collect the Sub-Zero Relic from the Keeper Warden."
+],
+"npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
+"notes": "- -->"
+},
+"The Zero Point": {
+"npc": "Keeper Warden",
+"where": "",
+"steps": [
+"Let ice take place of every Relic, from the faintest to the coldest. When the Altar surges, let Nevermoor drink. [tasks: Enchant Nevermoor with Sub-Zero]"
+],
+"npc_about": "Keeper Warden is an NPC located at Enchanted Crevice. They can be found near the zone's pond.",
+"notes": "- -->"
+},
 "Keeper of the Sky: Echoes of the Idols": {
 "npc": "Keeper of the Sky",
 "where": "",
@@ -72369,6 +72457,16 @@
 "steps": [
 " [tasks: Catch and return 1 Stabilizer Core; Catch and return 1 Unstable Crystal; Catch and return 1 Umbral Matrix; Catch and return 1 Singularity Control Unit; Catch and return 1 Stellar Wiring]",
 "You have every piece. Bring them back to Merlin."
+],
+"gps": "(coordinates -950, 222, -990)",
+"npc_about": "Merlin is an NPC located at the top of Sunstone Island. They are found outside the under construction shack after climbing the ladder up to Rhea. Merlin sells Enchant Relics for C$11,000. These offers are only for players above Level 30."
+},
+"Questions To Bestow: Older Magic": {
+"npc": "Merlin",
+"where": "Sunstone Island",
+"steps": [
+"Still time upon Nevermoor, and still its warmth. Then bring one eye that magic has touched, and one that it need not. [tasks: Enchant Nevermoor with Chronos; Enchant Nevermoor with Cryogenic; Catch and return 1 Magical Eye of Zero; Catch and return 1 Eye of Zero]",
+"Bring both eyes to Merlin."
 ],
 "gps": "(coordinates -950, 222, -990)",
 "npc_about": "Merlin is an NPC located at the top of Sunstone Island. They are found outside the under construction shack after climbing the ladder up to Rhea. Merlin sells Enchant Relics for C$11,000. These offers are only for players above Level 30."
@@ -74468,7 +74566,28 @@
 "npc": "Sno",
 "where": "Snowcap Island",
 "steps": [
-"Sno wants to see you handle both light and dark. Catch Blessed or Nice fish, then Sunken or Naughty fish, then fish up the Halo of Divinity. [tasks: Directly Catch 25 Blessed or Nice fish (0/25); Perfect Catch 25 Sunken or Naughty fish (0/25); Obtain 1 Halo of Divinity for Sno (0/1)]"
+"Sno wants to see you handle both light and dark. Catch Blessed or Nice fish, then Sunken or Naughty fish, then fish up the Halo of Divinity. [tasks: Directly Catch 25 Blessed or Nice fish; Perfect Catch 25 Sunken or Naughty fish; Obtain 1 Halo of Divinity for Sno]",
+"Bring the Halo of Divinty to Sno."
+],
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
+},
+"The Unholy Trial": {
+"npc": "Sno",
+"where": "Snowcap Island",
+"steps": [
+"Sno is done with halos. Prove yourself against the unholy and show Sno something truly devilish. [tasks: Directly catch 1 Manatee; Catch 1 Monstrous Cusk; Show Sno an Olympian Devil, or a Krampus KrakenOlympian DevilKrampus Kraken]",
+"Return to Sno."
+],
+"gps": "(coordinates 2878, 355, 2657)",
+"npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
+},
+"The Divine Trial": {
+"npc": "Sno",
+"where": "Snowcap Island",
+"steps": [
+"One last trial. Bring Sno a Shiny or Sparkling Blessed Blobfish to earn the Fallen Divinity. [tasks: Directly Catch 10 Shiny fish; Perfect Catch Heavenly fish during the day (0/50); Catch and return 1 Shiny or Sparkling Blobfish]",
+"Give the Blobfish to Sno."
 ],
 "gps": "(coordinates 2878, 355, 2657)",
 "npc_about": "Not to be confused with Leprechaun Sno, his Shamrock Seas' event NPC variant."
@@ -75733,7 +75852,7 @@
 "steps": [
 "\"The spiders are spinning a web of fate across the village buildings. If you want access to their weaving grounds, you'll have to prove your cast can pierce the web.\" [tasks: Trick-or-Treat once at every house; Catch 10 Webbed fish in the Webridden Cavern; Give 15 Cobweb Cod to Webby Winston]"
 ],
-"npc_about": "NPC\nWebby Winston was a quest NPC located at Caustic Hallow. He stood outside the entrance to the Webridden Cavern.",
+"npc_about": "NPC\nWebby Winston was a quest NPC located at Caustic Hallow. He stood inside to the left of the entrance to the Webridden Cavern.",
 "notes": "- The 15 Cobweb Cod are taken from the player's inventory when the quest is turned in to Webby Winston.\n- The Webweaver Rod pedestal inside the cavern is hidden until the quest is finished, and disappears again once the rod has been purchased. The rod's own requirement message reads \"The webs tightly bind the rod...\"."
 },
 "Weekly Challenge:": {
@@ -75812,7 +75931,7 @@
 "steps": [
 " [tasks: Obtain 2 Wreath Wahoo For Wreath Weaver Willa; Obtain 3 Mistletoe Mullet for Wreath Weaver Willa]"
 ],
-"npc_about": "Wreath Weaver Willa is an NPC located at Tinsel Timberlands. They can be found behind atop a rock behind a snowman."
+"npc_about": "Wreath Weaver Willa is an NPC located at Tinsel Timberlands. They can be found behind atop a rock near Timber Scout Teddy."
 },
 "Walmart Quest": {
 "npc": "Wren",
@@ -75837,8 +75956,7 @@
 "steps": [
 " [tasks: Obtain 1 Ginger Snapper for Ginger Grandpa]"
 ],
-"npc_about": "Ginger Grandpa is an NPC located at Gingerbread Town. They can be found on the right side of the train station.",
-"notes": "- -->"
+"npc_about": "Ginger Grandpa is an NPC located at Gingerbread Town. They can be found on the right side of the train station."
 },
 "Fischmas 2026: Lumberjack Larch": {
 "npc": "Lumberjack Larch",
@@ -75852,7 +75970,7 @@
 "npc": "Yorick",
 "where": "",
 "steps": [
-"Witness the nights Yorick once saw, and return the heirlooms they leave behind. [tasks: Witness a Moonlit Mirage; Catch and return 1 Moonfish; Witness a Blue Moon; Catch and return one Moon Idol; Witness Absolute Darkness in The Depths]",
+"Witness the nights Yorick once saw, and return the heirlooms they leave behind. [tasks: Witness a Moonlit Mirage; Catch and return 1 Moonfish; Witness a Blue Moon; Catch and return one Moon Idol; Witness Absolute Darkness in The Depths; Catch and return 1 Blue Moon or Moon-kissed Ancient Depth Serpent]",
 "Talk to Yorick."
 ],
 "npc_about": "Yorick is an NPC located at Nevermoor.",
@@ -75897,6 +76015,575 @@
 ],
 "npc_about": "Yorick is an NPC located at Nevermoor.",
 "notes": "- -->"
+},
+"Fischmas 2026: Baker Barley": {
+"npc": "Baker Barley",
+"where": "",
+"steps": [
+" [tasks: Obtain 5 Molasses Cookie for Baker Barley]"
+],
+"npc_about": "Baker Barley is an NPC located at Gingerbread Town. They can be found not so far from Cinnamon Cindy."
+},
+"Fischmas 2026: Candy Constable": {
+"npc": "Candy Constable",
+"where": "",
+"steps": [
+" [tasks: Obtain 2 Jackfish in a Box for Candy Constable]"
+],
+"npc_about": "Candy Constable is an NPC located at Gingerbread Town. They can be found right in front of the Northstar Station."
+},
+"Fischmas 2026: Cinnamon Cindy": {
+"npc": "Cinnamon Cindy",
+"where": "",
+"steps": [
+" [tasks: Obtain 5 Cinnamon Cod for Cinnamon Cindy]"
+],
+"npc_about": "Cinnamon Cindy is an NPC located at Gingerbread Town. They can be found near the Gingerbread Bridge."
+},
+"Frozen Furnace Discovery": {
+"npc": "Dr. Isbert",
+"where": "",
+"steps": [
+"Bring Dr. Isbert one heated resource to drill through the Packed Ice. [tasks: Bring Dr. Isbert ONE of these:; Catch and return 1 Inferno Hide; Catch and return 1 Inferno Wood; Catch and return 1 String; Catch and return 1 Resin]"
+],
+"npc_about": "Dr. Isbert is an NPC located at Frozen Furnace.",
+"notes": "- -->"
+},
+"Scoria Reach Research Required": {
+"npc": "Dr. Isbert",
+"where": "",
+"steps": [
+"Dr. Isbert is designing a suit for any climate. Bring him samples from Scoria Reach to study the heat. [tasks: Bring Dr. Isbert 10 different fish from Scoria Reach; Obtain 1 Infernal Fragment, Obsidian Fragment or Sulfur Fragment for Dr. Isbert]"
+],
+"npc_about": "Dr. Isbert is an NPC located at Frozen Furnace.",
+"notes": "- -->"
+},
+"Research Required": {
+"npc": "Dr. Isbert",
+"where": "",
+"steps": [
+"Dr. Isbert has the heat figured out. Help him to finish studying the cold of Frozen Furnace. [tasks: Obtain Advanced Oxygen Tank to show Dr. Isbert; Complete the Frozen Furnace Bestiary; Catch and return 1 Furred Salmon or Furred Trout; Catch and return 1 Packed Ice; Catch and return 1 Dry Ice]"
+],
+"npc_about": "Dr. Isbert is an NPC located at Frozen Furnace.",
+"notes": "- -->"
+},
+"Crafting the Multi-Explorer Suit": {
+"npc": "Dr. Isbert",
+"where": "",
+"steps": [
+"Dr. Isbert's research is finished. Pay for the materials and the Multi-Explorer Suit is yours. [tasks: Pay Dr. Isbert C$200,000]"
+],
+"npc_about": "Dr. Isbert is an NPC located at Frozen Furnace.",
+"notes": "- -->"
+},
+"Questions To Bestow: A Second Opinion": {
+"npc": "Dr. Isbert",
+"where": "",
+"steps": [
+"TBA [tasks: Obtain 1 Eye of Zero for Dr. Isbert]"
+],
+"npc_about": "Dr. Isbert is an NPC located at Frozen Furnace.",
+"notes": "- -->"
+},
+"Fischmas 2026: Frosting Fiona": {
+"npc": "Frosting Fiona",
+"where": "",
+"steps": [
+" [tasks: Obtain 1 Sugar Cookie for Frosting Fiona]"
+],
+"npc_about": "Frosting Fiona is an NPC located at Gingerbread Town. They can be found on the path that leads to the upper part of the town, next to a Snowman."
+},
+"Fischmas 2026: Gumdrop Gail": {
+"npc": "Gumdrop Gail",
+"where": "",
+"steps": [
+" [tasks: Obtain 4 Peppermint Swirl for Gumdrop Gail]"
+],
+"npc_about": "Gumdrop Gail is an NPC located at Gingerbread Town. They can be spotted after arriving to the upper part of the map."
+},
+"Fischmas 2026: Hermit Holly": {
+"npc": "Hermit Holly",
+"where": "",
+"steps": [
+" [tasks: Obtain 1 St. Nautilus for Hermit Holly]"
+],
+"npc_about": "Hermit Holly is an NPC located at Tinsel Timberlands. They can be found at the front of a cabin, on the upper part of the map."
+},
+"A Warmth That Still Lives": {
+"npc": "Horatio",
+"where": "",
+"steps": [
+"Horatio needs a Permafrost Hydra to wake a relic that is still warm. [tasks: Catch and return 1 Permafrost Hydra]",
+"Bring the Permafrost Hydra to Horatio."
+],
+"npc_about": "Horatio is an NPC located at Frozen Furnace.",
+"notes": "- -->"
+},
+"Fischmas 2026: Icing Ivan": {
+"npc": "Icing Ivan",
+"where": "",
+"steps": [
+" [tasks: Obtain 3 Marshmallow Mahi for Icing Ivan]"
+],
+"npc_about": "Icing Ivan is an NPC located at Gingerbread Town. They can be found not so far from Gave and its campfire."
+},
+"Fischmas 2026: Little Crumb": {
+"npc": "Little Crumb",
+"where": "",
+"steps": [
+" [tasks: Obtain 1 Christmas-Starfish for Little Crumb]"
+],
+"npc_about": "Little Crumb is an NPC located at Gingerbread Town. They can be found on the other side of the chocolate river, next to a giant pink present."
+},
+"Questions To Bestow: Fallen Stones": {
+"npc": "Meteoriticist",
+"where": "",
+"steps": [
+"One that shines, one that glitters, one that has changed and one that need not. For eyes for someone who ever looks up. [tasks: Catch and return 1 Shiny Eye of Zero; Catch and return 1 Sparkling Eye of Zero; Catch and return 1 Mutated Eye of Zero; Catch and return 1 Eye of Zero]",
+"Bring both eyes to the Meteoriticist."
+],
+"npc_about": "The Meteoriticist is an NPC located at Ancient Isle. They can be found across the river near the Merchant's area."
+},
+"Questions To Bestow: Fallen Stones (Meteoriticist)": {
+"npc": "Meteoriticist",
+"where": "",
+"steps": [
+"Stones keep their secrets for a while. Let the sun rise five times, by its own will or by yours. [tasks: Wait 5 Fisch days]",
+"Talk to the Meteoriticist to hear the results."
+],
+"npc_about": "The Meteoriticist is an NPC located at Ancient Isle. They can be found across the river near the Merchant's area."
+},
+"Fischmas 2026: Sleigh Mechanic Sven": {
+"npc": "Sleigh Mechanic Sven",
+"where": "",
+"steps": [
+" [tasks: Obtain 4 Sleigh Bell for Sleigh Mechanic Sven]"
+],
+"npc_about": "Sleigh Mechanic Sven is an NPC located at Tinsel Timberlands. They can be found at the bottom of the staircases at the back of the map."
+},
+"Fischmas 2026: Sprinkle Sam": {
+"npc": "Sprinkle Sam",
+"where": "",
+"steps": [
+" [tasks: Obtain 3 Figgy Flounder for Sprinkle Sam; Obtain 1 Flying Fruitcake Fish for Sprinkle Sam]"
+],
+"npc_about": "Sprinkle Sam is an NPC located at Gingerbread Town. They can be spotted on the other side of the chocolate river."
 }
+},
+"mutations": {
+"67": 0.67,
+"Abaia's Spite": 10.5,
+"Abyssal": 5.5,
+"Acidic": 7.3,
+"Aether": 15.0,
+"Albino": 1.5,
+"Alien": 8.0,
+"Alpha": 2.5,
+"Amber": 1.2,
+"Amped": 4.0,
+"Anomalous": 5.55,
+"Apollo's Infliction": 3.2,
+"Ascended": 12.0,
+"Ashen Fortune": 5.0,
+"Astraeus": 9.6,
+"Astral": 3.0,
+"Atlantean": 4.0,
+"Atomic": 8.0,
+"Aureate": 2.5,
+"Aurelian": 2.0,
+"Aureolin": 3.5,
+"Aurora": 6.5,
+"Aurous": 1.5,
+"Aurulent": 3.0,
+"Awesome": 3.0,
+"Banana": 6.5,
+"Barnacle": 5.0,
+"Bathyal": 7.0,
+"Batty": 2.5,
+"Baubled": 5.0,
+"Beach Ball": 3.5,
+"Beached": 6.0,
+"Beachy": 2.0,
+"Bedazzled": 3.5,
+"Bellona's Fury": 7.0,
+"Bellona's Infliction": 3.0,
+"Bioluminescent": 6.0,
+"Birthday": 8.0,
+"Birthday Candle": 8.0,
+"Black Ice": 6.0,
+"Blackwater": 4.5,
+"Blarney": 4.5,
+"Blessed": 8.5,
+"Blighted": 3.0,
+"Bliss": 7.0,
+"Bloom": 6.0,
+"Blossomed": 4.6,
+"Blue": 1.0,
+"Blue Ice": 8.0,
+"Blue Moon": 4.0,
+"Blueberry": 6.5,
+"Boglin": 6.0,
+"Boreal": 4.0,
+"Botanic": 2.5,
+"Bouka": 8.01,
+"Breezed": 8.6,
+"Brined": 3.5,
+"Brother": 3.0,
+"Brown Wood": 3.0,
+"Bubblegum": 4.0,
+"Bunny": 4.5,
+"Candied": 7.8,
+"Candy": 2.0,
+"Carrot": 5.0,
+"Celestial": 4.0,
+"Cement": 1.5,
+"Chaotic": 6.2,
+"Charred": 0.5,
+"Chilled": 6.0,
+"Chlorowoken": 8.0,
+"Chocolate": 2.5,
+"Clockwork": 5.25,
+"Clover": 4.5,
+"Colossal Ink": 5.0,
+"Contraband": 9.088,
+"Cookie": 5.0,
+"Coral": 1.8,
+"Corn": 1.02,
+"Corvid": 5.0,
+"Cosmos": 8.55,
+"Counterfeit": 8.0,
+"Cracked": 4.0,
+"Cragged": 7.0,
+"Creamsicle": 5.0,
+"Crimson": 4.0,
+"Crimsonwrath": 8.0,
+"Crystalized": 3.5,
+"Crystalline": 7.1,
+"Cursed": 4.0,
+"Cursed Touch": 6.5,
+"Darkened": 1.5,
+"Darkheart": 11.8,
+"Darkness": 9.4,
+"Decayed": 0.45,
+"Departed": 10.5,
+"Despotism": 8.9,
+"Dirty": 0.3,
+"Distraught": 8.5,
+"Diurnal": 7.0,
+"Doomed": 6.0,
+"Doomsday": 4.0,
+"Doomsekkar": 8.0,
+"Dreaming": 3.5,
+"Dry Ice": 10.0,
+"Dune": 6.0,
+"Dutchman's Curse": 9.0,
+"Easter": 4.0,
+"Eerie": 6.0,
+"Eldritch": 7.0,
+"Electric": 2.1,
+"Electric Shock": 5.0,
+"Electrified": 4.9,
+"Ember": 3.0,
+"Emberflame": 5.0,
+"Embraced": 9.1,
+"Empyrean": 9.0,
+"Energy": 10.85,
+"Entrenched": 4.0,
+"Evil": 8.5,
+"Exploded": 0.1,
+"Fabricated": 1.0,
+"Fabulous": 9.6,
+"Fallen": 6.0,
+"Feeding Frenzy": 7.4,
+"Female": 1.0,
+"Festive": 2.4,
+"Firework": 4.0,
+"Fixer": 1.25,
+"Floatie": 3.0,
+"Flora": 10.0,
+"Floral": 8.4,
+"Flowed": 6.5,
+"Fluttering": 7.0,
+"Forest Spirit": 7.5,
+"Forgotten": 2.0,
+"Fortune": 6.0,
+"Fossilized": 3.3,
+"Fragmented": 8.0,
+"Frightful": 6.0,
+"Frostbite": 6.0,
+"Frostbitten": 9.0,
+"Frostnova": 8.0,
+"Frosty the": 5.0,
+"Frozen": 1.5,
+"Fruit-Crowned": 6.7,
+"Fungal": 4.0,
+"Fury": 11.7,
+"Galactic": 5.0,
+"Galaxy": 8.0,
+"Gemstone": 5.0,
+"Ghastly": 3.0,
+"Gifted": 2.5,
+"Gingerbread": 5.0,
+"Glacial": 8.0,
+"Gleebous": 8.0,
+"Glitched": 0.0,
+"Glossy": 1.6,
+"Glowy": 8.0,
+"Glyphed": 5.2,
+"Golden": 2.0,
+"Golden Part": 11.0,
+"Gravitas": 9.81,
+"Gravy": 6.0,
+"Greedy": 5.0,
+"Green": 1.0,
+"Green Leaf": 3.0,
+"Grim": 6.0,
+"Guiltbound": 6.0,
+"Gusty": 7.5,
+"Hadal": 11.0,
+"Hades' Curse": 11.1,
+"Hades' Infliction": 4.0,
+"Harmonized": 4.2,
+"Haunted": 6.0,
+"Heartburst": 8.0,
+"Heavenly": 6.0,
+"Hexed": 3.0,
+"Holiday": 7.0,
+"Holly": 6.0,
+"Honey": 2.6,
+"Honked": 2.0,
+"Husk": 0.14,
+"Icicled": 5.0,
+"Idol": 8.01,
+"Idol's Spirit": 5.0,
+"Igneous": 8.65,
+"Ignited": 8.6,
+"Infernal": 10.0,
+"Jack's Curse": 8.5,
+"Jack-o'": 9.5,
+"Jackpot": 7.77,
+"Jingle Bell": 8.0,
+"Jolly": 2.2,
+"Kaito's Blessing": 2.8,
+"King's Blessing": 5.5,
+"Lavender": 6.5,
+"Lemon": 6.5,
+"Levitas": 5.0,
+"Liberty": 7.42026,
+"Light": 7.2,
+"Lightened": 1.01,
+"Lightning": 2.0,
+"Lime": 6.5,
+"Lobster": 5.0,
+"Lost": 4.5,
+"Lovely": 8.0,
+"Lovestruck": 4.0,
+"Lucid": 3.5,
+"Lucky Gold": 6.14,
+"Luminescent": 6.5,
+"Luminous": 9.0,
+"Lumpy": 4.0,
+"Lunar": 2.5,
+"Lustrous": 7.0,
+"Mace": 2.0,
+"Madness": 8.0,
+"Magical": 7.2,
+"Mango": 7.0,
+"Marrow": 4.0,
+"Marshmallow": 2.5,
+"Mastered": 8.0,
+"Mayhem": 8.0,
+"Melody": 8.18,
+"Merry": 5.0,
+"Mesmerized": 3.2,
+"Midas": 2.5,
+"Minty": 3.2,
+"Miraculous": 12.25,
+"Mission Specialist": 1.25,
+"Monstrous": 9.0,
+"Moon-Kissed": 4.0,
+"Mosaic": 1.5,
+"Mossy": 8.7,
+"Mother Nature": 3.0,
+"Mourned": 7.5,
+"Myriapodic": 10.0,
+"Mythical": 5.5,
+"Naughty": 2.5,
+"Nebula": 9.2,
+"Necrotic": 7.4,
+"Negative": 1.3,
+"Neon": 1.0,
+"Nevermoor": 12.0,
+"New Years": 2.6,
+"Nice": 5.2,
+"Nico's Nyantics": 5.0,
+"Nightmare": 8.8,
+"Noctic": 8.5,
+"Nocturnal": 9.0,
+"Northstar": 10.0,
+"Northstarry": 12.0,
+"Nova": 6.0,
+"Noxious": 0.3,
+"Nuclear": 6.0,
+"Nullified": 5.0,
+"Nutty": 5.0,
+"Oak": 2.3,
+"Oblivion": 8.5,
+"Obsidian": 8.3,
+"Ocean's Apex": 11.0,
+"Ocean's Ruin": 10.2,
+"Olympian": 10.0,
+"Olympian Infliction": 5.0,
+"Omniscient": 10.6,
+"Oppressed": 11.2,
+"Oscar": 6.4,
+"Otherworldly": 8.0,
+"Paleontologist": 1.25,
+"Pancake": 0.0,
+"Paradise": 8.0,
+"Paranormal": 5.0,
+"Part": 0.01,
+"Patriotic": 7.4,
+"Peppermint": 5.0,
+"Permafrost": 9.5,
+"Petrified": 8.0,
+"Phantom": 4.5,
+"Photical": 10.0,
+"Pink": 1.0,
+"Pirouette": 3.0,
+"Plagued": 10.0,
+"Poisoned": 0.9,
+"Popsicle": 8.16,
+"Poseidon's Blessing": 9.55,
+"Poseidon's Infliction": 3.5,
+"Possessed": 0.666,
+"Prism": 8.0,
+"Prismatic": 6.5,
+"Prismize": 6.5,
+"Pumpkin": 4.0,
+"Purgatorial": 11.2,
+"Purified": 2.5,
+"Puritas": 8.7,
+"Quiet": 3.0,
+"Radiant": 8.0,
+"Rainbow": 6.0,
+"Rainbow Cluster": 5.0,
+"Reality-Torn": 9.35,
+"Red": 1.0,
+"Refined": 6.5,
+"Refracted": 7.0,
+"Relic": 6.5,
+"Requies": 9.8,
+"Revitalized": 4.0,
+"Rewind": 4.0,
+"Rhythmic": 11.0,
+"Ribboned": 5.5,
+"Rockstar": 4.0,
+"Rooted": 0.66,
+"Rose": 4.5,
+"Rotting": 0.88,
+"Royal": 9.4,
+"Rusty": 0.7,
+"Sacratus": 7.0,
+"Sanctified": 9.5,
+"Sand Castled": 6.0,
+"Sandstormy": 5.0,
+"Sandy": 1.2,
+"Sanguine": 5.0,
+"Santa": 8.5,
+"Scalded": 9.0,
+"Scavenged": 3.0,
+"Scorched": 3.0,
+"Seamphonic": 11.5,
+"Seasonal": 1.0,
+"Serene": 8.5,
+"Shady": 2.0,
+"Shiny": 1.85,
+"Shrouded": 7.0,
+"Silver": 1.8,
+"Singularity": 10.618,
+"Sinister": 2.9,
+"Siren's Spite": 6.66,
+"Sizes": 0.5,
+"Skeletal": 5.0,
+"Skrunkly": 2.5,
+"Sleet": 2.4,
+"Sludged": 2.5,
+"Smurf": 2.0,
+"Snowman": 6.0,
+"Snowy": 10.0,
+"Solar": 5.3,
+"Solarblaze": 3.5,
+"Soulless": 0.66,
+"Soultorn": 8.5,
+"Soultouched": 7.5,
+"Sour": 8.0,
+"Sovereign": 8.5,
+"Sparkling": 1.85,
+"Spectral": 8.0,
+"Spicy": 8.0,
+"Spirit": 5.2,
+"Splashed": 2.5,
+"Split": 9.0,
+"Spooky": 6.0,
+"Squalled": 6.0,
+"Stardust": 4.0,
+"Starshell": 7.0,
+"Stitched": 8.8,
+"Stone": 1.1,
+"Stormy": 8.6,
+"Strawberry": 6.5,
+"Studded": 1.8,
+"Subspace": 6.4,
+"Summer": 6.2,
+"Sunken": 6.3,
+"Sunlit": 6.8,
+"Super-Tanned": 10.0,
+"Supersonic": 8.01,
+"Suppression": 7.0,
+"Surreal": 0.0,
+"Sweet": 7.0,
+"Synth": 8.8,
+"Tainted": 6.5,
+"Tanned": 1.5,
+"Tentacle Surge": 7.8,
+"Terra": 8.6,
+"Terro": 5.0,
+"Thalassic": 9.0,
+"Thankful": 5.0,
+"Tidal": 7.0,
+"Tidal Surge": 8.5,
+"Tiki": 4.0,
+"Titanium": 9.0,
+"Tormented": 6.66,
+"Toxic": 6.0,
+"Translucent": 1.3,
+"Tropical": 7.0,
+"Tryhard": 10.0,
+"Umbra": 9.0,
+"Unlucky": 0.5,
+"Unsellable": 0.0,
+"Unstable": 7.0,
+"Upside-Down": 1.0,
+"Veilfallen": 7.0,
+"Venomous": 6.5,
+"Verdant": 9.5,
+"Vile": 6.0,
+"Vined": 3.5,
+"Vitalic": 8.0,
+"Webbed": 2.5,
+"Wicked": 7.7,
+"Wired": 9.77,
+"Wisp": 5.5,
+"Withered": 9.5,
+"Wonderstruck": 8.0,
+"Wrath": 4.5,
+"Xperimental": 7.0,
+"Yellow": 1.0,
+"Zeus's Infliction": 3.8,
+"Zeus's Storm": 9.3,
+"Angelic": 11.0,
+"Demonic": 6.0,
+"Merrylit": 8.0
 }
 }

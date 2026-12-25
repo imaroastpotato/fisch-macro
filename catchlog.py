@@ -159,6 +159,133 @@ def _prices():
     return _PRICES
 
 
+SIZES = ("Big", "Giant", "Baby", "Tiny", "Small")
+ATTRS = {"Shiny": 1.85, "Sparkling": 1.85, "Alpha": 2.5}
+_NAMES = None
+SEEN = Counter()     # mutation words read exactly in earlier catches: break ties between look-alikes
+SEEN_F = Counter()   # the same for fish names (Frozen @artish: the Oarfish caught before, not Fangfish)
+
+
+def _close_mod(w, low_m):
+    """Best known word for a misread one ('wastered' -> mastered), or None. Look-alikes within a
+    few % of each other: the one already caught before wins (Wagtered: Mastered, not Withered)."""
+    cand = difflib.get_close_matches(w, low_m, 4, 0.75)
+    if not cand:
+        return None, 0.0
+    rs = [(difflib.SequenceMatcher(None, w, c).ratio(), c) for c in cand]
+    top = max(r for r, _ in rs)
+    r, c = max(((r + 0.001 * min(SEEN[low_m[c]], 50)), c) for r, c in rs if r >= top - 0.06)
+    return low_m[c], min(r, 1.0)
+
+
+def _fish_ok(rest, name):
+    """A forgiving fish match must keep the words: same number of words (or one merged word
+    for two), each word still alike - no 'Mern Oarfish' -> 'Sovereign Oarfish'."""
+    a, b = rest.split(), name.split()
+    if len(a) == len(b):
+        return all(difflib.SequenceMatcher(None, x, y).ratio() >= 0.5 for x, y in zip(a, b))
+    return abs(len(a) - len(b)) == 1 and rest.replace(" ", "")[:2] == name.replace(" ", "")[:2] \
+        or (len(a) == 1 and len(b) == 2)          # one word misread as two, or two as one
+
+
+def _names():
+    """Every fish (name -> C$ per kg) and every mutation/attribute/size word (name -> value
+    multiplier) the macro knows: the Guide's wiki data (1,800+ fish, 400+ mutations), with
+    prices.json as the fallback for copies without it."""
+    global _NAMES
+    if _NAMES is None:
+        P = _prices()
+        fish = dict(P.get("fish_per_kg", {}))
+        mods = {**P.get("mutations", {}), **P.get("attributes", {}), **ATTRS}
+        try:
+            g = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                            "guide_data.json")))
+            for n, f in g.get("fish", {}).items():
+                if f.get("value") and f.get("weight"):
+                    fish[n] = f["value"] / f["weight"]   # = the wiki's price per kg
+                else:
+                    fish.setdefault(n, None)
+            mods.update(g.get("mutations", {}))
+            mods.update(ATTRS)
+        except (OSError, ValueError):
+            pass
+        for z in SIZES:
+            mods[z] = 1.0                              # size words don't change the price
+        low_f = {k.lower(): k for k in fish}
+        low_m = {k.lower(): k for k in mods}
+        _NAMES = (fish, mods, low_f, low_m)
+    return _NAMES
+
+
+def _plain(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def parse_name(raw):
+    """'Wastered Bluetin vuna' (a misread catch message) -> ('Mastered Bluefin Tuna',
+    'Bluefin Tuna', ['Mastered']). Words before the fish are mutations/attributes/sizes; every
+    part is matched to the wiki's names, forgiving a few misread letters. None if no fish fits."""
+    fish, mods, low_f, low_m = _names()
+    # letters the text reader mixes up: '@artish' (Oarfish), 'B0g' (Big)
+    words = re.sub(r"(?<=[A-Za-z])0|0(?=[A-Za-z])", "o", _plain(raw).replace("@", "O")).replace("/", " ").split()
+    if not words:
+        return None
+    fish_l = list(low_f)
+    best = None
+    for i in range(len(words)):
+        # the words before the fish: each a known word (or two: "Black Ice", "Ocean's Apex")
+        pre, j, ok, pre_score = [], 0, True, 0.0
+        while j < i:
+            two = " ".join(words[j:j + 2]).lower() if j + 1 < i else None
+            if two and two in low_m:
+                pre.append(low_m[two]); j += 2; pre_score += 1.0; continue
+            w = words[j].lower()
+            if w in low_m:
+                pre.append(low_m[w]); pre_score += 1.0
+            else:
+                c, r_ = _close_mod(w, low_m)
+                if c is None:
+                    ok = False; break
+                pre.append(c)
+                pre_score += r_
+            j += 1
+        if not ok:
+            continue
+        rest = " ".join(words[i:]).lower()
+        if rest in low_f:
+            f, r = low_f[rest], 1.0
+        else:
+            m = [c for c in difflib.get_close_matches(rest, fish_l, 5, 0.75) if _fish_ok(rest, c)]
+            if not m:
+                continue
+            rs = [(difflib.SequenceMatcher(None, rest, c).ratio(), c) for c in m]
+            top = rs[0][0]
+            r, c = max((r_ + 0.001 * min(SEEN_F[low_f[c]], 50), c) for r_, c in rs if r_ >= top - 0.08)
+            f, r = low_f[c], min(r, 1.0)
+        score = (r * len(rest) + pre_score * 5) / (len(rest) + 5 * len(pre))
+        if best is None or score > best[0] + 1e-9:
+            best = (score, f, pre)
+        if r == 1.0 and pre_score == len(pre):
+            break                                      # everything exact: done
+    if best is None:
+        return None
+    _, f, pre = best
+    for w in _plain(raw).split():
+        if w in pre:
+            SEEN[w] += 1                               # read exactly: remember it
+    if _plain(raw).endswith(f):
+        SEEN_F[f] += 1
+    return " ".join(pre + [f]), f, pre
+
+
+def clean_name(raw):
+    """The catch name with misread letters fixed (or as read, if nothing fits)."""
+    p = parse_name(raw)
+    return p[0] if p else raw
+
+
 def _match(word, options, cutoff):
     m = difflib.get_close_matches(word.lower(), [o.lower() for o in options], 1, cutoff)
     if not m:
@@ -167,40 +294,20 @@ def _match(word, options, cutoff):
 
 
 def value(name, kg):
-    """Estimated sell value in C$ of one catch, or None if the fish isn't in prices.json.
-    Names look like 'Big Gleebous Shiny Sawfish': size/mutation/attribute words, then the fish."""
-    P = _prices()
-    fish = P["fish_per_kg"]
-    words = name.replace("/", " ").split()
-    mult = 1.0
-    mods = list(P["mutations"]) + list(P["attributes"]) + list(P["sizes"])
-
-    def is_mod(w):
-        return _match(w, mods, 0.8) is not None
-
-    base, i0 = None, None
-    for exact in (True, False):              # exact fish names first, then forgiving matches
-        for i in range(len(words)):
-            if not all(is_mod(w) for w in words[:i]):
-                break
-            rest = " ".join(words[i:])
-            hit = (next((f for f in fish if f.lower() == rest.lower()), None) if exact
-                   else _match(rest, list(fish), 0.8))
-            if hit:
-                base, i0 = hit, i
-                break
-        if base:
-            break
-    if base is None or kg is None:
+    """Estimated sell value in C$ of one catch, or None if the fish has no price on the wiki.
+    Names look like 'Big Gleebous Shiny Sawfish': size/mutation/attribute words, then the fish.
+    Price = the wiki's C$ per kg x weight x every mutation/attribute multiplier."""
+    p = parse_name(name)
+    if p is None or kg is None:
         return None
-    for w in words[:i0]:
-        at = _match(w, list(P["attributes"]), 0.8)
-        mu = _match(w, list(P["mutations"]), 0.8)
-        if at:
-            mult *= P["attributes"][at]
-        elif mu:
-            mult *= P["mutations"][mu]
-    return math.ceil(math.ceil(fish[base] * kg) * mult)
+    fish, mods, _, _ = _names()
+    per_kg = fish.get(p[1])
+    if not per_kg:
+        return None
+    mult = 1.0
+    for w in p[2]:
+        mult *= mods.get(w, 1.0)
+    return math.ceil(math.ceil(per_kg * kg) * mult)
 
 
 def value_lines(named):

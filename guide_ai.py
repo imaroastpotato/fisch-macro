@@ -265,6 +265,35 @@ def _quest_fact(d, key):
     return line
 
 
+def _plan_facts(rod, cap=2500):
+    """The Guide's linked 'how to get it' plan as facts: each fish needed (bestiary or quest)
+    with where / when / bait, and the word-match guesses for riddle tasks."""
+    try:
+        import guide_ui
+        items = guide_ui.rod_obtain_plan(rod)
+    except Exception:
+        return []
+    lines, task, size = [], None, 0
+    for it in items:
+        if it[0] == "kind":
+            ln = f"{rod} – {it[1]}:"
+        elif it[0] == "task":
+            task = it[1]
+            continue
+        elif it[0] == "guess" and task:
+            ln = f"RIDDLE '{task}': wiki doesn't say; word-match guess (unsure): {it[1][7:]}"
+        elif it[0] == "fishreq":
+            _, fn, rarity, where, when, bait = it
+            ln = f"FISH {fn} ({rarity}): {where}; {when or 'any time'}; bait {bait or 'any'}"
+        else:
+            continue
+        size += len(ln)
+        if size > cap:
+            break
+        lines.append(ln)
+    return lines
+
+
 def _quest_facts(d, question, rods, low_q):
     """The quests a question is about: by quest name, by NPC, or by the rod they unlock."""
     qs = d.get("quests") or {}
@@ -283,6 +312,7 @@ def _quest_facts(d, question, rods, low_q):
         ob = d["rods"].get(r, {}).get("obtain")
         if ob and asks:
             out.append(f"HOW TO GET {r}: " + ob.replace("\n", " "))
+            out += _plan_facts(r)
             for n in _mentions(ob, npcs, 2):
                 if n not in hit_npcs:
                     hit_npcs.append(n)

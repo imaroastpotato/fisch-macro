@@ -46,6 +46,7 @@ class Screen:
                 methods.append("mss")
             if os.environ.get("WAYLAND_DISPLAY") and shutil.which("grim"):
                 methods.append("grim")
+        _disp_cache.clear()                    # the window may have moved to another monitor
         res = {}
         for m in methods:
             cls.method = m
@@ -135,13 +136,37 @@ def _quartz_safe(region, limit=0.5):
         return None
 
 
+_disp_cache = {}
+
+
+def _display_for(region):
+    """The display the region is on, and that display's top-left corner (global points).
+    CGDisplayCreateImageForRect wants the rect relative to that display: with the game on a
+    second monitor, grabbing the main display would show the wrong place. (Cached: cheap.)"""
+    import Quartz
+    key = (region["left"], region["top"], region["width"], region["height"])
+    hit = _disp_cache.get(key)
+    if hit is not None:
+        return hit
+    cx, cy = region["left"] + region["width"] / 2, region["top"] + region["height"] / 2
+    err, ids, n = Quartz.CGGetDisplaysWithPoint(Quartz.CGPointMake(cx, cy), 4, None, None)
+    disp = ids[0] if (err == 0 and n) else Quartz.CGMainDisplayID()
+    b = Quartz.CGDisplayBounds(disp)
+    hit = (disp, b.origin.x, b.origin.y)
+    if len(_disp_cache) > 64:
+        _disp_cache.clear()
+    _disp_cache[key] = hit
+    return hit
+
+
 def _quartz_grab(region):
     try:
         import Quartz
     except ImportError:
         return None
-    rect = Quartz.CGRectMake(region["left"], region["top"], region["width"], region["height"])
-    img = Quartz.CGDisplayCreateImageForRect(Quartz.CGMainDisplayID(), rect)
+    disp, ox, oy = _display_for(region)
+    rect = Quartz.CGRectMake(region["left"] - ox, region["top"] - oy, region["width"], region["height"])
+    img = Quartz.CGDisplayCreateImageForRect(disp, rect)
     if img is None:
         return None
     w, h = Quartz.CGImageGetWidth(img), Quartz.CGImageGetHeight(img)
